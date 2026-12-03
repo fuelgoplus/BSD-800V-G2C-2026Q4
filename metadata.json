@@ -1,5 +1,8 @@
 {
   "name": "HVDC 全解",
   "description": "AI 資料中心 800V 高壓直流供電（HVDC）技術與台股供應鏈研究筆記：為什麼 54V 撐不住、從電網到 GPU 的架構分層、±400V vs 800V 路線之爭、Kyber 時程與延後爭議、台廠受惠鏈一環一張表。",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

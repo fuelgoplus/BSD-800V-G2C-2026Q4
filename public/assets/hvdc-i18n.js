@@ -629,6 +629,8 @@
     '在這一環的定位': 'Role in This Layer',
     '最新時程／重點': 'Latest Timeline / Highlights',
     '詳情 ▾': 'Details ▾',
+    '＋詳情': '+ Details',
+    '－收合': '− Collapse',
     '產品／技術': 'Product / Tech',
     '量化數字': 'Key Figures',
     '最新進展／時程': 'Latest Updates / Timeline',

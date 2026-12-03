@@ -922,41 +922,47 @@ button.more{font-size:12px;padding:4px 8px}
 /* ===== Backbone (#plab) + Back to Grid to Chip navigation ===== */
 #plab{scroll-margin-top:24px;transition:box-shadow .35s ease}
 #plab.plab-flash{box-shadow:0 0 0 3px rgba(194,104,63,.35),0 14px 34px rgba(184,134,59,.18)}
-.rail a.rail-gtc{color:#fff;background:var(--copper-d);border-radius:8px;padding:8px 10px;margin:0 12px 10px 0;border-right:none;border-bottom:none;font-size:12.5px;font-weight:800;letter-spacing:.02em;justify-content:flex-start;gap:7px;box-shadow:0 4px 12px rgba(138,95,34,.2)}
-.rail a.rail-gtc:hover{background:var(--ink);color:#fff}
-.rail a.rail-gtc i{color:#f0b23c;width:auto;font-size:13px;font-weight:800}
+.rail a.rail-gtc{color:var(--ink);background:linear-gradient(180deg,#fffdf9,#f5ead6);border:1px solid #d5b98a;border-radius:8px;padding:7px 9px;margin:0 12px 10px 0;font-size:12px;font-weight:800;letter-spacing:.02em;justify-content:flex-start;gap:6px;box-shadow:0 4px 12px rgba(138,95,34,.12);transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}
+.rail a.rail-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink);box-shadow:0 5px 14px rgba(138,95,34,.18)}
+.rail a.rail-gtc i{color:var(--copper-d);width:auto;font-size:12.5px;font-weight:800}
+.rail a.rail-gtc:hover i{color:var(--rust)}
+.gtc-logo-wrap{display:inline-flex;align-items:center;justify-content:center;background:transparent;padding:0;border-radius:0;flex-shrink:0;line-height:0}
+.gtc-logo{display:block;height:13px;width:auto;max-width:72px;object-fit:contain;flex-shrink:0;background:transparent}
+.rail a.rail-gtc .gtc-logo{height:12px}
 .ch-head{flex-wrap:wrap}
 .ch-head .ch-tt{flex:1;min-width:220px}
 .lh-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
 .lh-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-a.gtc-link{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--copper-d);background:#fbf6ea;border:1px solid var(--rule2);border-radius:999px;padding:5px 12px;white-space:nowrap;letter-spacing:.02em;transition:.15s;flex-shrink:0}
-a.gtc-link:hover{background:var(--copper-d);border-color:var(--copper-d);color:#fff}
+a.gtc-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--ink);background:linear-gradient(180deg,#fffdf9,#f5ead6);border:1px solid #d5b98a;border-radius:999px;padding:4px 11px 4px 9px;white-space:nowrap;letter-spacing:.02em;transition:.15s;flex-shrink:0}
+a.gtc-link:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)}
+a.gtc-link .gtc-logo,a.btn-gtc .gtc-logo{height:12px;padding:0;border-radius:0;background:transparent}
 a.deep-link{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:12px;font-weight:700;color:#fff;background:var(--rust);border:1px solid var(--rust);border-radius:999px;padding:5px 12px;white-space:nowrap;letter-spacing:.02em;transition:.15s;flex-shrink:0}
 a.deep-link:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 a.comp-link{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:12px;font-weight:700;color:#fff;background:var(--green);border:1px solid var(--green);border-radius:999px;padding:5px 12px;white-space:nowrap;letter-spacing:.02em;transition:.15s;flex-shrink:0}
 a.comp-link:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .ch-head a.gtc-link{margin-left:auto;align-self:center}
 .gtc-foot{display:flex;justify-content:flex-end;margin-top:16px;padding-top:10px;border-top:1px dashed var(--rule)}
-a.btn-gtc{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--copper-d);background:var(--panel);border:1px solid var(--rule2);border-radius:999px;padding:6px 14px;letter-spacing:.02em;transition:.15s}
-a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#fff}
-.fab-gtc{position:fixed;right:22px;bottom:22px;z-index:80;display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#f7f3ec;border:1px solid rgba(240,178,60,.45);border-radius:999px;padding:10px 16px;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.02em;box-shadow:0 10px 26px rgba(29,24,20,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,background .15s ease,border-color .15s ease}
+a.btn-gtc{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink);background:linear-gradient(180deg,#fffdf9,#f5ead6);border:1px solid #d5b98a;border-radius:999px;padding:5px 13px 5px 10px;letter-spacing:.02em;transition:.15s}
+a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)}
+.fab-gtc{position:fixed;right:22px;bottom:22px;z-index:80;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#fffdf9,#f5ead6);color:var(--ink);border:1.5px solid var(--copper);border-radius:999px;padding:8px 15px 8px 11px;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.02em;box-shadow:0 10px 26px rgba(29,24,20,.16);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease}
+.fab-gtc .gtc-logo{height:13.5px}
 .fab-gtc.show{opacity:1;transform:translateY(0);pointer-events:auto}
-.fab-gtc:hover{background:var(--copper-d);border-color:var(--copper);color:#fff}
-.fab-gtc .fab-ic{color:#f0b23c;font-size:14px;line-height:1}
-.fab-gtc:hover .fab-ic{color:#fff}
+.fab-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink);box-shadow:0 12px 28px rgba(138,95,34,.22)}
+.fab-gtc .fab-ic{color:var(--copper-d);font-size:14px;line-height:1}
+.fab-gtc:hover .fab-ic{color:var(--rust)}
 @media(max-width:1000px){
   .lh-r{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start}
-  .rail a.rail-gtc{margin:0 6px 4px 0;padding:6px 12px}
+  .rail a.rail-gtc{margin:0 6px 4px 0;padding:6px 10px;border:1px solid #d5b98a}
 }
 @media(max-width:600px){
   .mast-brand{margin-bottom:12px;padding-bottom:10px}
   .mast-logo{height:28px}
   .lang-toggle .lt-btn{padding:6px 10px;font-size:12px}
   #plab{scroll-margin-top:64px}
-  .rail a.rail-gtc{margin:6px 6px 6px 2px;min-height:36px;padding:0 12px;border-radius:999px;border-bottom:none;align-self:center;font-size:13px}
-  .ch-head a.gtc-link{margin-left:0;margin-top:4px;min-height:36px;padding:6px 13px;font-size:13px}
-  a.gtc-link,a.btn-gtc,a.deep-link,a.comp-link{min-height:40px;padding:8px 14px;font-size:13.5px}
-  .fab-gtc{right:14px;bottom:14px;padding:10px 14px;font-size:13px}
+  .rail a.rail-gtc{margin:6px 6px 6px 2px;min-height:36px;padding:0 11px;border-radius:999px;border:1px solid #d5b98a;align-self:center;font-size:13px}
+  .ch-head a.gtc-link{margin-left:0;margin-top:4px;min-height:36px;padding:6px 12px;font-size:13px}
+  a.gtc-link,a.btn-gtc,a.deep-link,a.comp-link{min-height:40px;padding:8px 13px;font-size:13.5px}
+  .fab-gtc{right:14px;bottom:14px;padding:9px 14px 9px 10px;font-size:13px}
 }
 #plab .lab-h{align-items:center}
 #plab .lab-h b{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1198,7 +1204,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
 
 <div class="wrap page">
 <aside class="rail" id="rail">
-  <a href="#plab" class="rx rail-gtc" data-back-gtc><i>↑</i>Back to Grid to Chip</a>
+  <a href="#plab" class="rx rail-gtc" data-back-gtc aria-label="Back to Top"><span class="gtc-logo-wrap"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"></span><i>↑</i><span>Back to Top</span></a>
   <div class="rail-h">跟著電走</div>
   <a href="#amp" class="rx"><i>※</i>電流才是瓶頸</a>
   <a href="#why" class="rx"><i>00</i>為什麼 800V</a>
@@ -1237,7 +1243,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="ch-head rv">
     <div class="ch-no">※</div>
     <div class="ch-tt"><div class="en">CURRENT, NOT VOLTAGE</div><h2>真正的瓶頸是電流，不是電壓</h2></div>
-    <a class="gtc-link" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a>
+    <a class="gtc-link" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a>
   </div>
   <p class="lede rv">把電壓拉高，目的不是電壓本身，<b>是把電流壓下來</b>。800V 的每一項設計都從這一點推出來。</p>
 
@@ -1263,7 +1269,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
       <p>村田把電容整合進基板（<b>iPaS</b>）、供電改由<b>晶片正下方垂直進入</b>，2027 年量產。<b>垂直供電（縮短路徑）與提高電壓（降低電流）是兩條可以並行的路線</b>，不是二選一——這是<a href="#L7">第 7 站</a>「水平 → 垂直供電」那條路線上的另一個解法。</p>
     </div>
   </div>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <!-- ══════════ 01 ══════════ -->
@@ -1271,7 +1277,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="ch-head rv">
     <div class="ch-no">00</div>
     <div class="ch-tt"><div class="en">WHY 800V</div><h2>為什麼 54V 撐不住，非得跳到 800V</h2></div>
-    <a class="gtc-link" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a>
+    <a class="gtc-link" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a>
   </div>
 
   <div class="why rv">
@@ -1480,14 +1486,14 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     <figcaption><span class="fno">圖 1</span><span class="ft">800V 電源櫃 BOM 拆解——AC/DC Power Shelf 是最大塊，BBU 與超級電容合計逾三成</span><span class="fs">GS · 國泰 · 富邦 · MS · Bernstein</span></figcaption>
     </figure>
   </details>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <section class="layer" id="L1">
   <div class="lh rv">
     <div class="volt"><span>13.8～34.5kV AC</span></div>
     <div class="lt"><div class="ln">STATION 1 · GRID · TIME-TO-POWER</div><h2>電網接入與自備電力</h2><div class="plain">先要有電，而且要快。</div></div>
-    <div class="lh-r"><div class="lk">接電 3～7 年</div><a class="gtc-link" href="#plab" data-back-gtc data-station="0">↑ Back to Grid to Chip</a></div>
+    <div class="lh-r"><div class="lk">接電 3～7 年</div><a class="gtc-link" href="#plab" data-back-gtc data-station="0"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>資料中心要先從公用電網把中壓交流電（13.8～34.5kV）拉進來；接不上電，後面買再多 GPU 都沒用。這一站真正的瓶頸叫 <b>Time-to-Power</b>：從申請到真的通電要等多久。</div>
@@ -1498,14 +1504,14 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="lnews rv"><div class="nh"><span class="ntag">券商資料庫補充</span>接電有多難，2026 年 9 月的數字<span class="ncnt">10 則</span></div><ul class="nlist"><li><b>變壓器交期還在惡化</b>發電機升壓變壓器交期從 2024 年平均 <b>143 週</b> 拉長到 2026 Q1 的 <b>逾 160 週</b>；高壓斷路器從 2023 年 77 週增到 2025 下半年 <b>125 週</b>。<span class="nsrc">富邦 2026/9/10</span></li><li><b>排隊的不只是變壓器</b>截至 2025 年底全美仍有 <b>2,061GW</b> 發電與儲能等待併網、中位商轉時間超過 5 年；ERCOT 到 2026 年 6 月追蹤的大型負載申請逾 <b>438GW</b>，其中近 <b>89% 是資料中心</b>（⚠ 申請量不等同最終落地需求）。<span class="nsrc">富邦 2026/9/10</span></li><li><b>燃氣渦輪也塞住了</b>2025 年底全球燃氣渦輪訂單 <b>110GW</b>，但製造產能只有 60～70GW<span class="cit">（Wood Mackenzie）</span>。GE Vernova 在手加時段保留合計 <b>116GW</b>、三菱重工大型機組已簽到 <b>2031～2034 年</b>交機<span class="cit">（富邦圖表八）</span>。這才是燃料電池能賣溢價的原因。<span class="nsrc">富邦 2026/9/10<span class="cit">（Wood Mackenzie）</span></span></li><li><b>Bloom 的貨怎麼疊上去</b>65kW 電力模組 → 5 個成 <b>325kW Energy Server</b> → 10 台成 <b>3.25MW Power Stamp</b> → 8 個成 <b>26MW Power Block</b>；場地就緒後每組 Power Stamp 約 <b>1～2 天</b>裝好試車。⚠ 原文註明這是<b>設備端的安裝節奏，不是完整專案前置期</b>（同報告估整體約 9～15 個月）。Oracle 首批設備 <b>55 天</b>交付（原定 90 天）。<span class="nsrc">富邦 2026/9/10</span></li><li><b>SOFC 的物理與風險</b>運轉溫度 <b>600～1,000°C</b>、發電效率約 60%、配汽電共生總效率最高約 <b>90%</b>；高溫加快材料劣化、限制冷啟動，<b>scandium 等特種陶瓷材料</b>的供應與價格是要盯的風險。<span class="nsrc">富邦 2026/9/10</span></li><li><b>需求端的分母</b>美國資料中心用電 2024 年 192TWh → 2030 年基準情境 <b>649TWh</b>，占全美用電 4.7% → <b>11.8%</b>，AI 伺服器約占 2030 年資料中心用電的 55%。2026～2032 年<b>表後（用電側）</b>新增裝機約 115GW＝燃氣 41GW＋光伏 49GW＋儲能 26GW，其中<b>燃料電池 10GW</b>；再計入電力業的現場發電專案（+5GW）後，燃料電池合計 <b>15GW</b>，對應收入池約 <b>600 億美元</b>（以每瓩 4,000 美元估）。<span class="nsrc">富邦 2026/9/10<span class="cit">（LBNL／EIA）</span></span></li><li class="bsn"><b>Oracle 發不可抗力通知</b>Oracle 對 <b>2.45GW</b> 的 Project Jupiter 發出不可抗力通知：Bloom 燃料電池要用的天然氣管線因監管許可延到 <b>2027 年 2 月</b>完工，空氣品質許可還沒核准。⚠ 市場傳整案可能延一年，Oracle 仍維持 2028 年上線。<span class="nsrc">康和 2026/9/29</span></li><li class="bsn"><b>民意反對變成新瓶頸</b>蓋洛普 3 月民調（原報告未標年份）：<b>71%</b> 美國人反對住家附近蓋資料中心。Data Center Watch：2026 Q1 至少 <b>75 個</b>專案受阻、總值 1,300 億美元。Currence：2026 Q2 延後、取消的容量各季增 25%、66%。<span class="nsrc">元大 2026/10/1<span class="cit">（Gallup、Data Center Watch、Currence）</span></span></li><li class="bsn"><b>儲能進了 NVIDIA 認證</b>NVIDIA 2026/9/21 推出 DSX Ready，首批儲能認證只有 Hitachi Energy、LGES、Tesla；不管電池容量與化學，要求 AI 負載爬升追蹤誤差 <b>≤2%</b>。國泰估 AI 儲能 2027 年約 5GW、2030 年約 <b>30GW</b>。<span class="nsrc">國泰證期 2026/10/1</span></li><li class="bsn"><b>台達 SOFC 擴產還沒定</b>華南 2026/9/29 訪談：台達電 SOFC <b>尚未做最終擴產決定</b>，主因投資回收期與商業把握度不夠、價格比其他電力方案高。⚠ 同券商 10/2 週刊仍寫 <b>2026 年底前</b>完成試產線、2027 年完成新生產線，但那段是例行推薦理由，可能沿用舊文。<span class="nsrc">華南 2026/9/29、10/2</span></li></ul></div>
   
   <div class="chainseg" data-seg="10"></div>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="0">↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="0"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <section class="layer" id="L2">
   <div class="lh rv">
     <div class="volt"><span>480V AC</span></div>
     <div class="lt"><div class="ln">STATION 2 · TRANSFORMER · SWITCHGEAR</div><h2>變壓器・重電・開關設備</h2><div class="plain">把電網的高壓降成機房能用的低壓；現在缺貨、交期最長。</div></div>
-    <div class="lh-r"><div class="lk">缺口約 30%</div><a class="gtc-link" href="#plab" data-back-gtc data-station="1">↑ Back to Grid to Chip</a></div>
+    <div class="lh-r"><div class="lk">缺口約 30%</div><a class="gtc-link" href="#plab" data-back-gtc data-station="1"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>電磁式變壓器用線圈把中壓交流降成 <b>480V 三相交流</b>，再送進 UPS 不斷電系統與配電盤分給各區。這是重電廠（華城、中興電、士電）的主場，賣的是傳統設備。</div>
@@ -1516,14 +1522,14 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="lnews rv"><div class="nh"><span class="ntag">券商資料庫補充</span>台廠重電的實數：在手訂單、產能與交期<span class="ncnt">7 則</span></div><ul class="nlist"><li><b>士電 1503</b>在手訂單<b>逾 600 億元</b>、電力級變壓器交期 2～3 年；T3 投產後產能 10 → <b>15GVA</b>（稼動率約 90%），T4 再加 5GVA 到 <b>20GVA</b> 並升規到 <b>345kV／200MVA</b>，2028 下半年開始貢獻。重電占營收比重從 2021 年 56% 升到 <b>72%</b>。中信買進、目標價 330 元，2026／2027 年 EPS 估 9.01／11.00 元。<span class="nsrc">中信 2026/9/11</span></li><li><b>中興電 1513</b>在手訂單 <b>431 億元</b>、2026 年新接單目標 260 億元（約 65% 來自台電）；<b>已取得台積電設備認證、預計 2027 年開始出貨</b>。<span class="nsrc">中信 2026/7/14</span></li><li><b>華城 1519 的實體瓶頸</b>在手逾 200 億元、交期 2.5～3 年，已開始接 <b>2029～2030 年</b>的 AI 資料中心訂單；2026 Q2 營收低於預期，主因部分外銷大型變壓器受<b>美國鐵路板車調度不足</b>影響出貨遞延。<span class="nsrc">中信 2026/7/14</span></li><li><b>亞力 1514／東元 1504</b>亞力在手訂單 7 月是 <b>120 億元</b>、9 月已逾 <b>130 億元</b>，產能滿載、能見度到 <b>2029 年</b>，半導體相關訂單今年估成長約 30%；統一估 2026 年變壓器營收年增 20%，產品漲價 10～15%、2026 Q3 起反映（⚠ 8 月營收 7.74 億元、年減 26.5%）。東元 2026 年馬來西亞與泰國 AI 資料中心接單目標 <b>25 億元</b>、2027 年迎認列高峰。<span class="nsrc">中信 2026/7/14</span></li><li class="bsn"><b>變壓器價格累計漲 81%</b>變壓器價格從 2021 年到 2026 年 7 月累計漲 <b>81%</b>；大型電力變壓器與升壓變壓器交期 <b>150～200 週</b>，疫情前是 40～50 週。美國電力變壓器需求 2019 年至今累計成長逾 119%、配電變壓器 34%。<span class="nsrc">富邦 2026/9/30</span></li><li class="bsn"><b>電價凍漲、台電標案沒縮</b>電價審議會 2026/9/18 決議 2026/10～2027/3 平均電價維持 3.7823 元／度（連兩次凍漲）；台電 2026 年前 7 月虧損 <b>214 億元</b>、累計虧損約 3,722 億元。但台電標案 2026 年到 9/21 已達 <b>1,500 億元</b>。<span class="nsrc">富邦 2026/9/21</span></li><li class="bsn"><b>士電獲利預估出現分歧</b>富邦 9/14 把士電 2026 年 EPS 由 9.5 元下修到 <b>8.04 元</b>（2027 年 9.33 元）、未評等；第一金 9/18 估 9.3／10.46 元、目標價 <b>260 元</b>（中信 9/11 是 330 元）。2026/10/2 收盤 197 元。<span class="nsrc">富邦 2026/9/14、第一金 2026/9/18</span></li></ul></div>
   
   <div class="chainseg" data-seg="9"></div>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="1">↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="1"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <section class="layer" id="L3">
   <div class="lh rv">
     <div class="volt"><span>AC → 800V DC</span></div>
     <div class="lt"><div class="ln">STATION 3 · RECTIFIER · SOLID-STATE TRANSFORMER</div><h2>整流器／SST：交流變 800V 直流</h2><div class="plain">把交流變成 800V 直流；整個架構最關鍵的一級。</div></div>
-    <div class="lh-r"><div class="lk">SST 普及要等 2029</div><a class="gtc-link" href="#plab" data-back-gtc data-station="2">↑ Back to Grid to Chip</a></div>
+    <div class="lh-r"><div class="lk">SST 普及要等 2029</div><a class="gtc-link" href="#plab" data-back-gtc data-station="2"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>交流電要先變成 800V 直流才能往下送，做這件事的機器叫<b>整流器</b>。第一～三階段用 MW 級整流器把 480V（或 415V）交流變 800V 直流；終極版是 <b>SST 固態變壓器</b>：一台吃 13.8～35kV 中壓、直接吐 800V 直流，把「低壓變壓器＋整流器＋UPS」三層合成一層；由於出來就是直流，上一站那組交流配電盤也換成直流母線槽（這一步在第三階段就先發生，見下方四階段表）。</div>
@@ -1546,14 +1552,14 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   </table>
 </div>
   <div class="chainseg" data-seg="8"></div>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="2">↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="2"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <section class="layer" id="L4">
   <div class="lh rv">
     <div class="volt"><span>800V DC 匯流</span></div>
     <div class="lt"><div class="ln">STATION 4 · BUSWAY · SSCB · POWER WHIP</div><h2>直流匯流排・斷路保護・連接線束</h2><div class="plain">電從機房送到每一列機櫃；直流的電弧不會自己熄，保護元件全部要重做。</div></div>
-    <div class="lh-r"><div class="lk">電弧不自熄</div><div class="lh-acts"><a class="deep-link" href="#L4-prot" data-deep-dive title="跳至 4.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L4-matrix" data-comp-view title="跳至第 4 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="3">↑ Back to Grid to Chip</a></div></div>
+    <div class="lh-r"><div class="lk">電弧不自熄</div><div class="lh-acts"><a class="deep-link" href="#L4-prot" data-deep-dive title="跳至 4.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L4-matrix" data-comp-view title="跳至第 4 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="3"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>800V 直流沿著機櫃列上方的 <b>Busway 母線槽</b>（或液冷銅排）送到每一列，再用 <b>Power Whip</b> 電纜或 DC cross cable 接進電源櫃和 GPU 櫃。</div>
@@ -1768,14 +1774,14 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     <div class="callout rv l4-sum"><span class="cl-k">第 4 站總結</span>第 4 站是 800V 直流從電力廠區進入 IT 運算白區的<b>「降流減阻動脈」與「安全防火牆」</b>。它的做工機制體現於以 800V 高電壓將龐大電流壓低至 750A 級距以大幅抑制發熱；而其設備分工則形成了一套<b>「固態斷路器微秒級切斷 → 磁吹接觸器無弧實體隔離 → 高壓快速熔斷器最後防線 → HVIL 長短針防帶載誤拔」</b>的縱深防禦體系。</div>
   </div>
   <div class="chainseg" data-seg="4"></div><div class="chainseg" data-seg="6"></div>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="3">↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="3"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <section class="layer" id="L5">
   <div class="lh rv">
     <div class="volt"><span>800V → 電源櫃</span></div>
     <div class="lt"><div class="ln">STATION 5 · POWER RACK · BBU · CAPACITOR</div><h2>電源櫃 Sidecar：Power Shelf＋BBU＋超級電容</h2><div class="plain">電源從 GPU 櫃搬出來、自己一櫃；台達、光寶做的就是這一塊。</div></div>
-    <div class="lh-r"><div class="lk">單櫃 3.6 → 40 萬美元</div><div class="lh-acts"><a class="deep-link" href="#L5-deep" data-deep-dive title="跳至 5.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L5-matrix" data-comp-view title="跳至第 5 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="4">↑ Back to Grid to Chip</a></div></div>
+    <div class="lh-r"><div class="lk">單櫃 3.6 → 40 萬美元</div><div class="lh-acts"><a class="deep-link" href="#L5-deep" data-deep-dive title="跳至 5.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L5-matrix" data-comp-view title="跳至第 5 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="4"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>800V 世代把電源從 GPU 機櫃裡搬出來，獨立成一座 660kW 的<b>電源櫃（Sidecar 邊櫃）</b>：6 層 Power Shelf 電源層架（每層 6 顆 18.3kW PSU 電源供應器）＋ <b>BBU</b> 電池備援模組＋超級電容櫃，供應旁邊 1～4 個運算櫃。</div>
@@ -1973,14 +1979,14 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     <div class="callout rv l5-sum"><span class="cl-k">第 5 站總結</span>第 5 站透過「空間解耦＋MW 級集中整流＋CBU／BBU 多時間維度儲能＋全液冷」，把電源從附屬零組件升格為單價 <b>35 萬～40 萬美元的獨立系統櫃</b>；對產業鏈而言，上層由<b>台達電、光寶科</b>掌握系統整合定價權，下層則由 <b>1,200V SiC、牛角鋁電容（金山電）、NP0 諧振 MLCC（禾伸堂）、大電流盲插端子（凡甲）與陶瓷密封接觸器（松川）</b>承接結構性的量價齊揚紅利。</div>
   </div>
   <div class="chainseg" data-seg="1"></div><div class="chainseg" data-seg="2"></div><div class="chainseg" data-seg="5"></div><div class="chainseg" data-seg="11"></div>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="4">↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="4"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <section class="layer" id="L6">
   <div class="lh rv">
     <div class="volt"><span>800V → 50V／12V</span></div>
     <div class="lt"><div class="ln">STATION 6 · DC-DC · SiC · GaN · Si</div><h2>機櫃入口降壓：DC-DC 與功率半導體</h2><div class="plain">800V 進機櫃先降到 50V；功率半導體從這裡開始換材料。</div></div>
-    <div class="lh-r"><div class="lk">GaN 先、SiC 後</div><div class="lh-acts"><a class="deep-link" href="#L6-deep" data-deep-dive title="跳至 6.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L6-matrix" data-comp-view title="跳至第 6 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="5">↑ Back to Grid to Chip</a></div></div>
+    <div class="lh-r"><div class="lk">GaN 先、SiC 後</div><div class="lh-acts"><a class="deep-link" href="#L6-deep" data-deep-dive title="跳至 6.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L6-matrix" data-comp-view title="跳至第 6 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="5"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>800V 進到 GPU 機櫃後，先用 800V→50V 的 <b>DC-DC</b> 電源層架降到 50V 級，讓現有的 54V 板上電源（IBC／VRM）繼續用，這是 Vera Rubin 世代的過渡設計。到 Kyber 機櫃，800V 直接送進運算托盤，每顆 GPU 配一顆 64:1 的 LLC 轉換器（800V ÷ 64 ≈ 12V，一顆晶片一次降完）。</div>
@@ -2157,14 +2163,14 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     <div class="callout rv l6-sum"><span class="cl-k">第 6 站總結</span>第 6 站透過「Vera Rubin 800V→50V 過渡層架」銜接「Kyber 64:1 LLC 板端一步直降」，正式拉開 <b>SiC 高壓輸入 × GaN 高頻諧振 × Si 低壓後級</b>的三代半導體分工序幕，推升單櫃 Power IC 產值暴增 <b>7.6 倍至 11.5 萬美元</b>；歐美 IDM 掌握核心晶片定價權，台灣供應鏈則憑藉 <b>Power Shelf 整合（台達、光寶）、GaN 代工與控制 IC（世界、立錡）、熱插拔 MOS 與磊晶（博盛、強茂、嘉晶）及高頻磁性／NP0 諧振電容（臺慶科、禾伸堂）</b>精準卡位高附加價值節點。</div>
   </div>
   <div class="chainseg" data-seg="3"></div>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="5">↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="5"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <section class="layer" id="L7">
   <div class="lh rv">
     <div class="volt"><span>12V → 0.8V</span></div>
     <div class="lt"><div class="ln">STATION 7 · ON-BOARD POWER · VPD</div><h2>板上電源：IBC・VRM・電感・封裝</h2><div class="plain">最後一段：12V 降到 0.8V、幾千安培送進 GPU。</div></div>
-    <div class="lh-r"><div class="lk">DrMOS 20 → 50 顆</div><div class="lh-acts"><a class="deep-link" href="#L7-deep" data-deep-dive title="跳至 7.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L7-matrix" data-comp-view title="跳至第 7 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="6">↑ Back to Grid to Chip</a></div></div>
+    <div class="lh-r"><div class="lk">DrMOS 20 → 50 顆</div><div class="lh-acts"><a class="deep-link" href="#L7-deep" data-deep-dive title="跳至 7.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L7-matrix" data-comp-view title="跳至第 7 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="6"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>50V／12V 再經 <b>IBC</b>（中間匯流排轉換器）與多相 <b>VRM</b>（電壓調節模組）變成 GPU 要的 0.8V 級、數千安培。Vera Rubin 兩顆 GPU 周圍有超過 150 顆 PMIC 電源晶片，仍是「水平供電」（電源放在晶片旁邊）；下一代改成「垂直供電」VPD，電源模組直接墊在 GPU 下面。</div>
@@ -2324,14 +2330,14 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     <div class="callout rv l7-sum"><span class="cl-k">第 7 站總結</span>第 7 站直面 0.8V 千安培級電流與微秒 d<i>i</i>/d<i>t</i> 瞬態考驗，與前段 800V 升壓形成互補的<b>「縮短路徑（VPD＋iPaS）」</b>解法。高階多相控制器與 DrMOS 價值爆發由 <b>MPS、Infineon、Vicor</b> 領銜，而每顆 GPU 獨立供電軌數倍增，則為台灣供應鏈在 <b>TLVR 電感（臺慶科、乾坤）、高容去耦 MLCC（國巨）與板端 TVS 陣列（德微）</b>打開結構性的乘數成長空間。</div>
   </div>
   <div class="chainseg" data-seg="7"></div>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="6">↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="6"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <section class="layer" id="L8">
   <div class="lh rv">
     <div class="volt"><span>0.8V · 數千安培</span></div>
     <div class="lt"><div class="ln">STATION 8 · CHIP · ODM · TEST</div><h2>GPU、整機與測試</h2><div class="plain">整櫃組起來、測完出貨；1GW 園區效率每多 1%，一年省約 1,300 萬美元電費。</div></div>
-    <div class="lh-r"><div class="lk">效率 82% → 87.4%</div><a class="gtc-link" href="#plab" data-back-gtc data-station="7">↑ Back to Grid to Chip</a></div>
+    <div class="lh-r"><div class="lk">效率 82% → 87.4%</div><a class="gtc-link" href="#plab" data-back-gtc data-station="7"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i><b>ODM</b> 代工廠（鴻海、廣達、緯創、緯穎）把電源櫃、GPU 櫃、液冷整合成 L11 整櫃（可直接上線的完整機櫃），測試設備驗完才出貨。電走到這裡可以算總帳：端到端效率有兩套口徑，<b>SemiAnalysis</b> 版是 54V 基準 82% → 800V 第二階段 86.5% → 第四階段 SST 終態 87.4%；<b>中信</b>版是 87.6% → 92% 以上。⚠ 兩套基準不同，不能交叉混用。</div>
@@ -2342,7 +2348,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="lnews rv"><div class="nh"><span class="ntag">券商資料庫補充</span>Kyber 的時程還算不算數<span class="ncnt">8 則</span></div><ul class="nlist"><li><b>大摩查核：Kyber 延後，等式可能斷在中間</b>摩根士丹利 2026/9/14 供應鏈查核稱 <b>Kyber 已延後，且 Rubin Ultra 預期不再使用該架構、焦點回到 Oberon</b>。若成立，本頁「Rubin Ultra ＝ Kyber ＝ 800V 放量」這條三段等式會斷在中間。統一投顧 2026/9/30 的調查同向，已有兩家券商；但華南 9/29 仍寫「2027 年 Rubin Ultra Kyber」，與富邦、國泰的口徑並陳。<span class="nsrc">摩根士丹利 2026/9/14</span></li><li><b>賣方在廣達報告裡的判斷</b>⚠ <b>這是富邦投顧研究員的判斷，不是廣達管理層發言</b>。報告認為 Kyber 會面臨網路、電力與散熱問題，尤其散熱：<b>單顆 Feynman GPU 可能達 6kW</b>，而 NVIDIA 打算在單一機架放 <b>144 或 288 顆 GPU</b>，「除非降低單櫃 GPU 數量，否則<u>我們</u>不會對 Kyber 進一步延遲甚至取消感到意外」（「我們」指富邦研究團隊）。但延遲<b>不影響代工廠</b>——客戶會繼續買 Oberon 機櫃。<span class="nsrc">富邦 2026/7/9</span></li><li><b>材料端的連鎖</b>Vera Rubin 平台導入 <b>44 層</b>電路板中介板，Kyber 架構進一步到 <b>78 層</b>；Kyber 下 M9 材料測試後無法滿足性能，材料提前往 <b>M10</b> 推進。電子布 78 層方案未來升級到 104～112 層、<b>單張價值約 4 萬美元、是普通伺服器背板的 10 倍以上</b>。<span class="nsrc">合庫 2026/7/13、上海證券 2026/9/14</span></li><li><b>Vertiv 的時程：2027 部署、2028 才到整個資料廳</b>Vertiv 執行長 7/29 法說：前段仍由交流饋入的 800VDC 架構 <b>2026 年客戶驗證、2027 年部署</b>；整個資料廳全直流的版本 2027 年驗證、2028 年部署。賣方 9/14 的整理則寫成「2027 下半年加速放量、2028 年量產」。Vertiv 另收購 UIG 強化電表後端能力，2030 年<b>調整後</b>營益率目標上調到 27% 以上。<span class="nsrc">台新引高盛 2026/9/14</span></li><li class="bsn"><b>Kyber 延後有第二家查核</b>統一調查：<b>Rubin Ultra 仍用 Oberon，Kyber 可能延到 Feynman 世代</b>，與大摩 9/14 查核同向。但 2027 下半年的 Rubin Ultra 電源<b>只剩高壓選項</b>（VR200 高低壓都有）。〔推論〕800V 放量不必等 Kyber。<span class="nsrc">統一 2026/9/30</span></li><li class="bsn"><b>機櫃出貨量各家口徑</b>2026 年 GB200／300 機櫃：大摩估 <b>8～8.5 萬櫃</b>，統一估 7～8 萬櫃，元大估 GB300 6.8 萬櫃；高盛用 NVL72 等效口徑，估 2026～2028 年 <b>5.5／10.5／16.3 萬櫃</b>。⚠ 各家口徑不同，不能直接比。<span class="nsrc">摩根士丹利 2026/9/9、統一 2026/9/30、元大 2026/9/23、高盛 2026/9/30</span></li><li class="bsn"><b>VR200 小量產晚一個月</b>元大：VR200 因晶片封裝段微調，小量產由 8～9 月延到 <b>9～10 月</b>，估 2026 年出貨 2,000 櫃。高盛：鴻海新一代機櫃比同業早 2～3 個月出貨，估涵蓋的 10 家台灣代工與品牌廠 9、10、11 月營收平均年增 <b>49%／57%／52%</b>。<span class="nsrc">元大 2026/9/23、高盛 2026/9/30</span></li><li class="bsn"><b>TPU v8 相容±400V</b>凱基：Google TPU v8 電源進到 10kW，<b>開始相容 ±400V 直流</b>（50V 仍是主流），單櫃 PSU 價值 2 萬 → 2.8～3 萬美元；出貨估 2026 年 402 萬顆 → 2027 年 <b>910 萬顆</b>。統一估 450／750 萬顆。<span class="nsrc">凱基 2026/9/30、統一 2026/9/30</span></li></ul></div>
   
   <div class="chainseg" data-seg="12"></div>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="7">↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="7"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <!-- ══════════ 03 ══════════ -->
@@ -2350,7 +2356,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="ch-head rv">
     <div class="ch-no">A</div>
     <div class="ch-tt"><div class="en">TECHNOLOGY BETS</div><h2>路線之爭：五個還沒定案的技術選擇</h2></div>
-    <a class="gtc-link" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a>
+    <a class="gtc-link" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a>
   </div>
   <p class="lede">同一個功能，業界有好幾種做法在競爭。點分頁看每一項的兩邊在爭什麼、目前誰領先、台廠站在哪一邊。</p>
 
@@ -2511,7 +2517,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     }));
   })();
   </script>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <!-- ══════════ 04 ══════════ -->
@@ -2519,7 +2525,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="ch-head rv">
     <div class="ch-no">B</div>
     <div class="ch-tt"><div class="en">ROADMAP &amp; THE PUSHOUT</div><h2>時程與「延後」爭議：2026、2027 還是 2028？</h2></div>
-    <a class="gtc-link" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a>
+    <a class="gtc-link" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a>
   </div>
   <p class="lede">這是本題材最大的投資變數。「800VDC 延後」其實是<b>路線分流</b>——CSP 主導的 <b>±400V</b> 2026 Q3 量產、Q4 小量出貨（部分案件因缺料延到 2027 年），仍是 2026 年 HVDC 出貨主體；被推遲成「選項」的是 NVIDIA 主導的<b>單端 800V</b>，它的放量繫在 Rubin Ultra／Kyber。2026 年對台達電的營收貢獻 &lt;1%，2027 年才 5～10%（華南 9/29 估 10～20%）。</p>
 
@@ -2604,7 +2610,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="callout rv" style="background:#fbf1ea;border-left:3px solid var(--red)"><span class="cl-k" style="color:var(--red)">判讀這張時程表的四個原則</span>
     ① <b>2026 是驗證年，不是收成年</b>：看的是認證、送樣、小量出貨的「有沒有」，不是營收。② <b>真正的營收引擎仍是 PSU＋液冷</b>：台達 2026 PSU 市占 55～65%、液冷 L2A 營收 2026 上半年 約 50 億 → 2026 下半年 約 120 億元；光寶 AI 營收占比 &gt;30%。③ <b>看 ASIC 不看 GPU</b>：±400V 給 CSP 自研晶片機櫃的量會先來，明年 ASIC 機架可達台達 HVDC 出貨的 1/3。④ <b>800V 放量要盯 Rubin Ultra，不一定是 Kyber</b>：原本的等式是「Kyber 出貨＝800V 放量」，多空最大分歧在「2027 上半年有沒有 Kyber」；但大摩、統一都稱 Kyber 可能延到 Feynman 世代，而 2027 下半年的 Rubin Ultra 沿用 Oberon、電源只有高壓選項，所以 800V 放量不必等 Kyber〔推論〕。
   </div>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <!-- ══════════ 05 ══════════ -->
@@ -2612,7 +2618,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="ch-head rv">
     <div class="ch-no">C</div>
     <div class="ch-tt"><div class="en">VALUE &amp; MONEY FLOW</div><h2>價值量：錢從哪裡搬到哪裡</h2></div>
-    <a class="gtc-link" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a>
+    <a class="gtc-link" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a>
   </div>
   <p class="lede">800V 對投資最重要的一點不是市場變大，而是錢換地方花：資料中心總電氣設備成本大致固定在每 MW 360～480 萬美元，但集中式 UPS（約 120 萬美元/MW）退場、HVDC 電源櫃（約 50 萬美元/MW）切入、最後 SST（約 100～150 萬美元/MW）取代低壓變壓器＋整流器。錢移到哪一類設備，哪一類廠商就受惠。</p>
 
@@ -2696,7 +2702,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
       <tr><td><b>C · 慢</b>（SemiAnalysis／UBS）</td><td class="wrap">Rubin／Rubin Ultra 維持 Oberon NVL72、原生 800V 量產推到 2028；1～2 年內 800V 只是選項</td><td class="wrap">Vertiv、Legrand、Schneider、ABB、Hammond 等灰區電氣＋UPS（LV 變壓器／開關／busway 不被吃掉）；架構中性的 Infineon／MLCC 四強／PSU 廠</td><td class="wrap">純寬能隙半導體失去近期催化；以 2027 Kyber 為前提的台達高目標價（GS 4,120；2026/7/30 由 4,500 下修）</td></tr>
     </tbody>
   </table>
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <!-- ══════════ 台股總覽 ══════════ -->
@@ -2704,7 +2710,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="ch-head rv">
     <div class="ch-no">D</div>
     <div class="ch-tt"><div class="en">TAIWAN STOCKS · WHO IS REALLY IN</div><h2>台股總覽：三條線、官方名單、買方判斷</h2></div>
-    <a class="gtc-link" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a>
+    <a class="gtc-link" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a>
   </div>
   <p class="lede">各站的公司總覽表已散在上面 8 站裡（點「＋詳情」看產品、數字、時程與買方觀點）。這裡把台股收攏起來看，分三步：先用三條線分「跟 800V 有多近」，再對 NVIDIA 的名單，最後看每家公司的買方判斷（題材占多少、股價反映多少）。</p>
   <table class="tbl wrapall rv">
@@ -2772,14 +2778,14 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   </table>
   <p class="figleg">證據強度：<b>官方名單</b>（NVIDIA 公布）＞ <b>券商</b>（分析師整理）＞ <b>技術對照文</b>（用規格推論，還沒有公司證實）＞ <b>弱</b>（只在受惠名單被點名）；<b>階段性</b>＝要等某個階段才受惠。</p>
 
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
   <section id="brokers" class="xsec">
   <div class="ch-head rv">
     <div class="ch-no">E</div>
     <div class="ch-tt"><div class="en">WHO COVERS WHAT · AS OF 2026/10/2</div><h2>券商怎麼看：62 檔標的、每檔最新一份</h2></div>
-    <a class="gtc-link" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a>
+    <a class="gtc-link" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a>
   </div>
   <p class="lede">資料來自本頁整理的券商報告庫（1,158 份報告、11,380 頁，另含 2,856 筆券商個股紀錄），範圍是本頁卡片上的公司裡、近 100 天有券商個股報告的。每檔<b>只列最新一份</b>，同一檔其他券商的目標價收在下方摺疊區。<b>⚠ 評等與目標價是券商的意見與估算，不是投資建議；同一檔不同券商的目標價可以差到兩倍，看數字前先看日期與券商。</b></p>
 
@@ -2919,7 +2925,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
 
   <div class="callout rv"><span class="cl-k">三個提醒</span>① <b>目標價的年份比數字重要</b>：多數報告已用 2027 年每股盈餘計算（強茂 30 倍、矽力-KY 35 倍、高力 46.2 倍），貿聯用 2027～28 年平均、力智仍用 2026 年，台達電大和版是未來一年的 49 倍、健策大和版是 73 倍；年份不同，目標價不能直接比。② <b>同檔差兩倍仍然常見</b>：台達電 16 家 1,930～4,120 元、國巨 14 家 688～1,450 元，最高都是最低的兩倍多。評等和目標價也會反向：宏致目標價由 110 調到 200 元卻降為區間持有，矽力-KY 由 738 降到 673 元卻升為強力買進。③ <b>「無評等」不等於不重要</b>：富鼎、台半、凱美、泰碩、恆勁只有法說或訪談紀要、沒有目標價，但講的最一手：泰碩以 800V 直流 CDU 首次進入 NVIDIA 背板、台半 Q3 末計劃調漲 10～15%、凱美電阻應用中 AI 資料中心占 8.2%。凡甲（7/6）、華城（7/14）、泰碩（7/20）、富鼎（7/29）最新一筆已是七月的報告。</div>
 
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 <!-- ══════════ 07 ══════════ -->
@@ -2927,7 +2933,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="ch-head rv">
     <div class="ch-no">F</div>
     <div class="ch-tt"><div class="en">RISKS &amp; COUNTERPOINTS</div><h2>反方觀點與風險清單</h2></div>
-    <a class="gtc-link" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a>
+    <a class="gtc-link" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a>
   </div>
   <p class="lede">這個題材聽起來很順，所以更要把反方講完整。</p>
 
@@ -3038,7 +3044,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     <div><b>官方稿</b> TI（2026/03/16 完整 800VDC 架構）、Navitas（800V→6V PDB）、Infineon（18kW PSU、30kW T-Type PFC）、Vertiv（PowerDirect 5000 sidecar 400～900kW）、Eaton 白皮書、Schneider 1MW rack、康舒 1MW HVDC、行競 BBx800</div>
   </div>
 
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
   <div class="disc">
     <b>免責聲明</b>　本頁為技術與供應鏈研究整理，技術與供應鏈內容多數整理於 2026 年 9 月；股價、券商看法與各公司的買方觀點更新到 2026 年 10 月 2 日。數字皆轉引自券商報告、公司公告與公開報導，未經獨立查核；不同來源口徑差異已盡量標註。內容不構成任何投資建議，投資人應自行判斷並承擔風險。所有公司名稱、商標屬各公司所有。
   </div>
@@ -3049,7 +3055,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="ch-head rv">
     <div class="ch-no">G</div>
     <div class="ch-tt"><div class="en">COMPONENT-LEVEL STUDY · ACTIVE &amp; PASSIVE SUPPLY PANORAMA</div><h2>從電網到晶片：800V HVDC 主／被動元件、對應設備與供應商全景</h2></div>
-    <a class="gtc-link" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a>
+    <a class="gtc-link" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a>
   </div>
   <p class="lede">當 AI 運算機櫃功耗由百千瓦（kW）邁向兆瓦（MW）級，傳統 54V 直流與中低壓交流遭遇不可逆的電氣物理極限。資料中心轉向 800V HVDC 不只是系統拓撲重組，更在底層對電子零組件發動規格重寫革命。本章依據最新產業查證與實測技術資料，從<b>主動元件（Active）</b>與<b>被動元件（Passive）</b>雙視角橫向對照 <b>Station 1 至 Station 8</b> 的對應核心設備與供應商商機，協助讀者直接交叉核對各站零組件升級價值。</p>
 
@@ -3226,7 +3232,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     </div>
   </div>
 
-  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a></div>
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
 </section>
 
 </main>
@@ -4519,9 +4525,7 @@ const bsHTML=(s,fold)=>{const b=bsOf(s); if(!b)return '';
         </div>`};
 document.addEventListener('click',e=>{const b=e.target.closest('button.bs-tg'); if(!b)return; const d=b.nextElementSibling; d.hidden=!d.hidden; b.textContent=(d.hidden?'展開':'收合')+b.dataset.n+(d.hidden?' ▾':' ▴')});
 /*BS-END*/
-const segHTML=chain.map((c,i)=>{
-  const tw=c.items.filter(x=>x.cls==='tw').length;
-  const rows=c.items.map((s,j)=>`
+const rowHTML=(s,j)=>`
       <tr class="sr${s.lead?' lead':''}" data-cls="${s.cls}"${s.lead?' data-lead="1"':''} data-i="${j}">
         <td class="st1">${s.lead?'<span class="star">★</span>':''}</td>
         <td class="st2"><b>${s.nm}</b><span class="tk ${s.cls}">${s.tk}</span>${bsTag(s)}</td>
@@ -4538,8 +4542,8 @@ const segHTML=chain.map((c,i)=>{
         </div>
         ${s.src?`<div class="src">${s.src}</div>`:''}
         ${bsHTML(s)}
-      </td></tr>`).join('');
-  const cards=c.items.map(s=>`
+      </td></tr>`;
+const cardHTML=s=>`
       <div class="sup${s.lead?' lead':''}" data-cls="${s.cls}"${s.lead?' data-lead="1"':''}>
         ${s.rk?`<span class="rk">${s.rk}</span>`:''}
         <div class="nm">${s.nm}<span class="tk ${s.cls}">${s.tk}</span></div>
@@ -4550,7 +4554,11 @@ const segHTML=chain.map((c,i)=>{
         ${s.hl?`<div class="hl2">${s.hl}</div>`:''}
         ${s.src?`<div class="src">${s.src}</div>`:''}
         ${bsHTML(s,1)}
-      </div>`).join('');
+      </div>`;
+const segHTML=chain.map((c,i)=>{
+  const tw=c.items.filter(x=>x.cls==='tw').length;
+  const rows=c.items.map(rowHTML).join('');
+  const cards=c.items.map(cardHTML).join('');
   return `
 <details class="acc">
   <summary>
@@ -4591,6 +4599,22 @@ flow.addEventListener('click',e=>{
 
 /* 膠囊 → 供應鏈資料（角色提示、篩選） */
 const byName=[]; chain.forEach(c=>c.items.forEach(it=>byName.push(it)));
+/* D 段買方判斷總表套用與各站一致的「檢視：總覽表／卡片／全部展開」與「＋詳情」互動架構 */
+document.querySelectorAll('#stocks details.bsumg').forEach(det=>{
+  const body=det.querySelector('.s-body'); if(!body)return;
+  const items=[...body.querySelectorAll('table.bsum tbody tr')].map(tr=>{
+    const nm=(tr.querySelector('td b')||{}).textContent;
+    return nm?byName.find(x=>x.nm===nm):null;
+  }).filter(Boolean);
+  if(!items.length)return;
+  body.innerHTML=`
+    <div class="segbar"><span>檢視</span><button class="vw on" type="button" data-v="tbl">總覽表</button><button class="vw" type="button" data-v="cards">卡片</button><button class="vw" type="button" data-v="all">全部展開</button></div>
+    <table class="tbl wrapall suptbl">
+      <thead><tr><th></th><th>公司</th><th>在這一環的定位</th><th>最新時程／重點</th><th></th></tr></thead>
+      <tbody>${items.map(rowHTML).join('')}</tbody>
+    </table>
+    <div class="sups" hidden>${items.map(cardHTML).join('')}</div>`;
+});
 const chipItem=t=>{const nm=t.replace(/（[^）]*）/g,'').replace(/\s+\d{4}(?:-KY)?$/,'').replace(/\s+SOFC$/,'').trim(); return byName.find(x=>x.nm===nm)||byName.find(x=>x.nm.startsWith(nm)||nm.startsWith(x.nm))||null};
 const tagRoles=root=>root.querySelectorAll('.who .chips span').forEach(sp=>{if(sp.dataset.k)return; const it=chipItem(sp.textContent); if(it&&it.ro){sp.classList.add('hasrole'); sp.dataset.k=it.nm; sp.dataset.def=strip(it.ro)+(it.lead?'（★ 重點）':''); sp.tabIndex=0; if(it.lead)sp.dataset.lead='1'}});
 window.hvdcTagRoles=tagRoles; tagRoles(document);
@@ -4604,6 +4628,8 @@ const applyFilter=f=>{
   document.querySelectorAll('#chainFilters .fl').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
   document.querySelectorAll('.chainseg tr.sr').forEach(tr=>{total++; const ok=f==='all'||(f==='tw'&&tr.dataset.cls==='tw')||(f==='lead'&&tr.dataset.lead); tr.hidden=!ok; if(!ok){tr.nextElementSibling.hidden=true} if(ok)shown++});
   document.querySelectorAll('.chainseg .sup').forEach(x=>{const ok=f==='all'||(f==='tw'&&x.dataset.cls==='tw')||(f==='lead'&&x.dataset.lead); x.style.display=ok?'':'none'});
+  document.querySelectorAll('#stocks details.bsumg tr.sr').forEach(tr=>{const ok=f==='all'||(f==='tw'&&tr.dataset.cls==='tw')||(f==='lead'&&tr.dataset.lead); tr.hidden=!ok; if(!ok){tr.nextElementSibling.hidden=true}});
+  document.querySelectorAll('#stocks details.bsumg .sup').forEach(x=>{const ok=f==='all'||(f==='tw'&&x.dataset.cls==='tw')||(f==='lead'&&x.dataset.lead); x.style.display=ok?'':'none'});
   document.querySelectorAll('table.brk tbody tr').forEach(tr=>{
     const isTW=!!tr.querySelector('.tk.tw'), isLead=tr.classList.contains('lead');
     const ok = f==='all' || (f==='tw'&&isTW) || (f==='lead'&&isLead);
@@ -4945,7 +4971,7 @@ try{
   if(mq){sw();if(mq.addEventListener)mq.addEventListener('change',sw)}
 })();
 </script>
-<a href="#plab" id="fabGtc" class="fab-gtc" data-back-gtc aria-label="Back to Grid to Chip"><span class="fab-ic" aria-hidden="true">↑</span><span class="fab-tx">Back to Grid to Chip</span></a>
+<a href="#plab" id="fabGtc" class="fab-gtc" data-back-gtc aria-label="Back to Top"><span class="gtc-logo-wrap"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"></span><span class="fab-ic" aria-hidden="true">↑</span><span class="fab-tx">Back to Top</span></a>
 <script id="gtc-js">
 (function(){
   const plab=document.getElementById('plab');
