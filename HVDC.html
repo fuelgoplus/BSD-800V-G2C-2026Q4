@@ -699,7 +699,7 @@ section.layer{margin-top:54px;scroll-margin-top:24px}
 .chainseg details.acc{margin-top:10px}
 /* cross-cutting sections */
 section.xsec{margin-top:60px;scroll-margin-top:24px}
-#why,#routes,#road,#value,#risk{scroll-margin-top:24px}
+#why,#routes,#road,#value,#risk,#comp{scroll-margin-top:24px}
 @media(max-width:1000px){
   .page{display:block}
   .rail{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--rule2);display:flex;flex-wrap:wrap;gap:2px 10px;padding-bottom:10px;margin-bottom:10px}
@@ -736,6 +736,7 @@ button.mo:hover{border-color:var(--rust)}
 #tip.on{display:block}
 #tip b{display:block;color:#f0b23c;margin-bottom:3px;font-size:12.5px;letter-spacing:.06em}
 #tip .tg{display:block;margin-top:6px;font-size:11.5px;color:#d8c7a6;cursor:pointer;text-decoration:underline dotted}
+#tip .g-ext{display:none}
 #gloss{position:fixed;inset:0;background:rgba(29,24,20,.55);z-index:998;display:none}
 #gloss.on{display:block}
 #gloss .gp{position:absolute;right:0;top:0;bottom:0;width:min(540px,94vw);background:#f7f3ec;overflow:auto;padding:22px 28px 30px;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
@@ -747,6 +748,11 @@ button.mo:hover{border-color:var(--rust)}
 #gloss dl{margin:10px 0 0}
 #gloss dt{font-weight:800;color:var(--ink);margin-top:12px;font-size:14px}
 #gloss dd{margin:2px 0 0;color:var(--body);font-size:13.5px;line-height:1.7}
+#gloss .g-ext{display:block;margin-top:6px}
+#gloss .g-sub{display:block;font-weight:700;color:var(--ink);margin:6px 0 2px}
+#gloss .g-ul{margin:2px 0 4px;padding-left:18px}
+#gloss .g-ul li{margin:2px 0}
+#gloss .g-em{font-weight:700;color:var(--ink)}
 .rail a.gl{color:var(--rust);font-weight:800}
 .acc .s-no{display:flex;flex-direction:column;align-items:center;line-height:1}
 .acc .s-no small{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;color:var(--faint);font-weight:800;margin-bottom:3px;white-space:nowrap}
@@ -922,8 +928,13 @@ button.more{font-size:12px;padding:4px 8px}
 .ch-head{flex-wrap:wrap}
 .ch-head .ch-tt{flex:1;min-width:220px}
 .lh-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.lh-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 a.gtc-link{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--copper-d);background:#fbf6ea;border:1px solid var(--rule2);border-radius:999px;padding:5px 12px;white-space:nowrap;letter-spacing:.02em;transition:.15s;flex-shrink:0}
 a.gtc-link:hover{background:var(--copper-d);border-color:var(--copper-d);color:#fff}
+a.deep-link{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:12px;font-weight:700;color:#fff;background:var(--rust);border:1px solid var(--rust);border-radius:999px;padding:5px 12px;white-space:nowrap;letter-spacing:.02em;transition:.15s;flex-shrink:0}
+a.deep-link:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+a.comp-link{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:12px;font-weight:700;color:#fff;background:var(--green);border:1px solid var(--green);border-radius:999px;padding:5px 12px;white-space:nowrap;letter-spacing:.02em;transition:.15s;flex-shrink:0}
+a.comp-link:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .ch-head a.gtc-link{margin-left:auto;align-self:center}
 .gtc-foot{display:flex;justify-content:flex-end;margin-top:16px;padding-top:10px;border-top:1px dashed var(--rule)}
 a.btn-gtc{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--copper-d);background:var(--panel);border:1px solid var(--rule2);border-radius:999px;padding:6px 14px;letter-spacing:.02em;transition:.15s}
@@ -944,7 +955,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   #plab{scroll-margin-top:64px}
   .rail a.rail-gtc{margin:6px 6px 6px 2px;min-height:36px;padding:0 12px;border-radius:999px;border-bottom:none;align-self:center;font-size:13px}
   .ch-head a.gtc-link{margin-left:0;margin-top:4px;min-height:36px;padding:6px 13px;font-size:13px}
-  a.gtc-link,a.btn-gtc{min-height:40px;padding:8px 14px;font-size:13.5px}
+  a.gtc-link,a.btn-gtc,a.deep-link,a.comp-link{min-height:40px;padding:8px 14px;font-size:13.5px}
   .fab-gtc{right:14px;bottom:14px;padding:10px 14px;font-size:13px}
 }
 #plab .lab-h{align-items:center}
@@ -958,8 +969,51 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
 .rail a.sub-rl{font-size:12px;color:var(--copper-d);padding:4px 10px 5px 8px;background:linear-gradient(90deg,transparent,rgba(184,134,59,.07))}
 .rail a.sub-rl em{font-size:10px;color:var(--rust);width:48px}
 .rail a.sub-rl:hover{color:var(--ink)}
-#L4-prot{scroll-margin-top:24px;margin-top:22px;padding-top:18px;border-top:1px dashed var(--rule2)}
-@media print{.fab-gtc,.gtc-foot,a.gtc-link,.rail a.rail-gtc,.lang-toggle{display:none!important}}
+#L4-prot,#L5-deep,#L6-deep,#L7-deep{scroll-margin-top:24px;margin-top:22px;padding-top:18px;border-top:1px dashed var(--rule2)}
+#L4-matrix,#L5-matrix,#L6-matrix,#L7-matrix{scroll-margin-top:24px;border-radius:6px;transition:background-color .25s ease}
+@keyframes matrixFlash{0%{box-shadow:0 0 0 0 rgba(47,122,90,.42);background:rgba(47,122,90,.12)}45%{box-shadow:0 0 0 8px rgba(47,122,90,.16);background:rgba(47,122,90,.09)}100%{box-shadow:0 0 0 0 rgba(47,122,90,0);background:transparent}}
+.matrix-flash{animation:matrixFlash 1.45s ease-out}
+@keyframes deepFlash{0%{box-shadow:0 0 0 0 rgba(194,104,63,.42);background:rgba(194,104,63,.12)}45%{box-shadow:0 0 0 8px rgba(194,104,63,.15);background:rgba(194,104,63,.08)}100%{box-shadow:0 0 0 0 rgba(194,104,63,0);background:transparent}}
+.deep-flash{border-radius:6px;animation:deepFlash 1.45s ease-out}
+#plabNodes .pn circle{transition:stroke-width .15s ease,filter .15s ease}
+#plabNodes .pn:hover circle{stroke:#c2683f;stroke-width:2.6;filter:drop-shadow(0 2px 6px rgba(194,104,63,.35))}
+#plabPop{position:fixed;z-index:1060;width:max-content;max-width:368px;background:#1e1915;color:#f6efe3;border:1px solid rgba(218,167,85,.42);border-radius:10px;padding:11px 14px 10px;box-shadow:0 14px 32px rgba(20,14,9,.32);pointer-events:none;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease,visibility .14s ease;font-family:var(--sans);font-size:12.5px;line-height:1.58}
+#plabPop.on{opacity:1;visibility:visible;transform:translateY(0)}
+#plabPop::before{content:"";position:absolute;left:var(--ax,50%);width:10px;height:10px;background:#1e1915;border-left:1px solid rgba(218,167,85,.42);border-top:1px solid rgba(218,167,85,.42);transform:translateX(-50%) rotate(45deg)}
+#plabPop.below::before{top:-6px}
+#plabPop.above::before{bottom:-6px;transform:translateX(-50%) rotate(225deg)}
+#plabPop .pp-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:6px;margin-bottom:7px;border-bottom:1px solid rgba(218,167,85,.22)}
+#plabPop .pp-t{font-family:var(--serif);font-size:13.5px;font-weight:800;color:#f5c26b;line-height:1.3}
+#plabPop .pp-v{font-size:10.5px;font-weight:700;color:#e7d5b5;background:rgba(218,167,85,.15);border:1px solid rgba(218,167,85,.28);border-radius:4px;padding:1px 6px;white-space:nowrap;flex-shrink:0}
+#plabPop .pp-row{display:grid;grid-template-columns:58px 1fr;gap:8px;margin-bottom:5px}
+#plabPop .pp-row:last-of-type{margin-bottom:0}
+#plabPop .pp-k{font-size:11px;font-weight:700;color:#e09b68;letter-spacing:.03em;padding-top:1px;white-space:nowrap}
+#plabPop .pp-b{color:#f2e9da}
+#plabPop .pp-ft{margin-top:6px;padding-top:5px;border-top:1px dashed rgba(218,167,85,.18);font-size:10.5px;color:#b8aa96;text-align:right}
+.comp-bar{background:var(--panel);border:1px solid var(--rule2);border-radius:10px;padding:12px 14px;margin:12px 0 14px;display:flex;flex-direction:column;gap:9px}
+.comp-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.comp-lbl{font-size:11.5px;font-weight:700;color:var(--faint);letter-spacing:.08em;margin-right:4px;white-space:nowrap}
+.cf-btn,.cs-btn{font:inherit;font-size:12px;font-weight:700;color:var(--mut);background:#fbf6ea;border:1px solid var(--rule2);border-radius:999px;padding:4px 11px;cursor:pointer;transition:.14s;white-space:nowrap}
+.cf-btn:hover,.cs-btn:hover{border-color:var(--copper-d);color:var(--ink)}
+.cf-btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cf-btn.on[data-type="active"]{background:var(--rust);border-color:var(--rust)}
+.cf-btn.on[data-type="passive"]{background:var(--green);border-color:var(--green)}
+.cs-btn.on{background:var(--copper-d);border-color:var(--copper-d);color:#fff}
+.comp-search-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.comp-search{flex:1;min-width:210px;font:inherit;font-size:13px;padding:6px 11px;border:1px solid var(--rule2);border-radius:8px;background:#faf7f0;color:var(--ink)}
+.comp-search:focus{outline:none;border-color:var(--copper-d);background:#fff}
+.comp-cnt{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
+.comp-reset{font:inherit;font-size:12px;font-weight:700;color:var(--copper-d);background:transparent;border:1px dashed var(--rule2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.comp-reset:hover{border-color:var(--copper-d);color:var(--ink)}
+.ctag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.ctag.act{color:#9a3f1d;background:#fdf0ea;border:1px solid rgba(194,104,63,.35)}
+.ctag.pas{color:#1f5c42;background:#ebf5f0;border:1px solid rgba(47,122,90,.35)}
+.cst{display:inline-block;font-family:var(--serif);font-size:11.5px;font-weight:800;color:var(--copper-d);background:#fbf6ea;border:1px solid var(--rule2);border-radius:6px;padding:1px 7px;margin-bottom:3px;white-space:nowrap}
+.cst-sub{display:block;font-size:11.5px;color:var(--mut);line-height:1.35}
+.comp-tbl td:first-child{width:88px;text-align:left;font-family:var(--sans);font-weight:700}
+.comp-eq{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--ink);background:#fbf6ea;border-left:3px solid var(--copper);padding:7px 12px;margin:8px 0;border-radius:0 6px 6px 0;letter-spacing:.02em}
+.comp-empty{text-align:center;color:var(--mut);padding:20px 12px!important;font-size:13.5px}
+@media print{.fab-gtc,.gtc-foot,a.gtc-link,a.deep-link,a.comp-link,.rail a.rail-gtc,.lang-toggle,#plabPop,.comp-bar{display:none!important}}
 </style>
 
 <header class="mast">
@@ -1066,7 +1120,74 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
       if(window.hvdcTagRoles)window.hvdcTagRoles(txt);
       if(window.hvdcApplyFilter)window.hvdcApplyFilter();
     }
-    document.querySelectorAll('#plabNodes .pn').forEach(g=>g.addEventListener('click',()=>go(+g.dataset.i)));
+    const POP_ZH=[
+      {t:'第 1 站｜電網進線與自備電力',v:'13.8–34.5kV AC / 800V DC',m:'以固態氧化物燃料電池（SOFC）透過電化學反應直接輸出 800V 直流電，繞過電網長達 3～7 年的排隊通電期（Time-to-Power）與多道交直流轉換損耗。',e:'SOFC 燃料電池系統、燃氣渦輪機組、中壓併網與微電網控制設備。'},
+      {t:'第 2 站｜變壓器・重電・開關設備',v:'中壓 → 480V/415V AC',m:'利用電磁感應將 13.8～34.5kV 中壓電網初級降壓為 480V/415V AC，在全面導入固態變壓器前維持機房既有絕緣與通用配電架構。',e:'電力與配電變壓器、氣體絕緣開關設備（GIS）、低壓主配電盤。'},
+      {t:'第 3 站｜整流器／SST：交流變 800V 直流',v:'AC → 800V DC',m:'透過集中整流器或固態變壓器（SST）將交流轉為 800V 直流母線，淘汰傳統機房集中式 UPS 並消除兩次交直流轉換的高額能效損耗。',e:'MW 級集中整流器、固態變壓器（SST）、高壓 EMI 濾波與平滑扼流模組。'},
+      {t:'第 4 站｜直流匯流排・斷路保護・線束',v:'800V DC 幹線傳輸',m:'以 800V 高壓將輸電電流壓低至 750A 以降低 219 倍導體線損，並針對直流無過零點電弧採用微秒級半導體開關與浮地對稱熔斷器重構動態滅弧防線。',e:'液冷母線槽（Busway）、固態斷路器（SSCB）、磁吹直流接觸器、主母線快速熔斷器、高壓互鎖（HVIL）線束。'},
+      {t:'第 5 站｜800V 電源櫃 Sidecar',v:'Power Shelf＋BBU＋CBU',m:'將電源自 GPU 機櫃移出獨立為 MW 級側櫃以釋放 IT 空間，並由直掛母線的機架級 BBU 與毫秒級超級電容（CBU）吸收負載階躍與瞬態尖峰。',e:'AC/DC 集中電源框（Power Shelf／液冷 PSU）、機架級 BBU 層架、超級電容櫃（CBU）、側櫃配電單元（PDB）。'},
+      {t:'第 6 站｜機櫃入口降壓：DC-DC 與功率半導體',v:'800V → 50V / 12V',m:'在機櫃入口或運算托盤以高頻軟開關 LLC 諧振架構執行大降壓比轉換，結合 SiC 高壓輸入與 GaN 高頻切換實現 >2,300 W/in³ 功率密度與 1 秒主動放電去能安全機制。',e:'64:1 LLC 諧振轉換模組、800V→50V DC-DC Power Shelf、托盤級隔離熱插拔保護板（TI LMI800PS）。'},
+      {t:'第 7 站｜板上電源：IBC・VRM・電感・封裝',v:'12V/50V → 0.8V',m:'以多相數位 VRM 分攤數千安培運算電流，並走向晶片正下方垂直供電（VPD）縮短 90% 走線路徑以消除 PCB 銅箔極限熱損。',e:'多相數位 PWM 控制器、DrMOS 功率級陣列、垂直供電模組（VPD / iPaS 基板）、TLVR 耦合電感、板端 TVS 防護陣列。'},
+      {t:'第 8 站｜GPU 晶片、整機與測試',v:'~0.8V · 數千安培',m:'電力在次 1V 核心兌現為運算算力並達成全鏈路 87.4% 端到端能效，出廠前以 MW 級雙向能量回生測試機台進行極限動態抽載驗證與高額機櫃資產防護。',e:'L11 整機櫃系統（運算托盤／交換機／側櫃／液冷分歧管）、超大功率雙向直流電源測試機台（100kW～1.8MW）。'}
+    ];
+    const POP_EN=[
+      {t:'Station 1｜Grid Entry & On-Site Power',v:'13.8–34.5kV AC / 800V DC',m:'Solid oxide fuel cells (SOFC) electrochemically output 800V DC directly, bypassing 3–7 year utility grid queues (Time-to-Power) and multi-stage AC/DC conversion losses.',e:'SOFC fuel cell systems, gas turbines, MV interconnection & microgrid controls.'},
+      {t:'Station 2｜Transformers & Switchgear',v:'MV → 480V/415V AC',m:'Steps 13.8–34.5kV medium voltage down to 480V/415V AC via electromagnetic induction, preserving facility insulation and standard distribution ahead of full SST adoption.',e:'Power & distribution transformers, gas-insulated switchgear (GIS), LV main switchboards.'},
+      {t:'Station 3｜Rectifier / SST: AC to 800V DC',v:'AC → 800V DC',m:'Centralized rectifiers or solid-state transformers (SST) convert AC to an 800V DC bus, retiring legacy Gray-Space UPS and eliminating double-conversion losses.',e:'MW-class centralized rectifiers, solid-state transformers (SST), HV EMI filters & smoothing chokes.'},
+      {t:'Station 4｜DC Busway, Protection & Whips',v:'800V DC Trunk Delivery',m:'800V cuts trunk current to 750A (219× lower I²R loss) while rebuilding arc defense around microsecond solid-state switches and floating-ground symmetrical fuses.',e:'Liquid-cooled busways, SSCBs, magnetic-blowout HVDC contactors, main-bus high-speed fuses, HVIL whips.'},
+      {t:'Station 5｜800V Power Sidecar',v:'Power Shelf + BBU + CBU',m:'Moves power out of GPU racks into a standalone MW-class Sidecar to free IT space, pairing bus-attached rack BBUs with millisecond CBU supercapacitors for step-load spikes.',e:'AC/DC Power Shelves (liquid-cooled PSUs), rack BBU shelves, supercapacitor shelves (CBU), Sidecar PDB.'},
+      {t:'Station 6｜Rack-Entry DC-DC & Power Semis',v:'800V → 50V / 12V',m:'High-frequency soft-switched LLC stages step down 800V using HV SiC input + GaN switching to hit >2,300 W/in³ density with 1-second active-discharge safety.',e:'64:1 LLC converter modules, 800V→50V DC-DC Power Shelves, tray isolated hot-swap boards (TI LMI800PS).'},
+      {t:'Station 7｜On-Board Power: IBC · VRM · VPD',v:'12V/50V → 0.8V',m:'Multi-phase digital VRMs split multi-kA compute current while vertical power delivery (VPD) directly beneath the die cuts trace length 90% to curb PCB copper loss.',e:'Multi-phase digital PWM controllers, DrMOS arrays, VPD / iPaS modules, TLVR inductors, board-level TVS.'},
+      {t:'Station 8｜GPU, Rack Integration & Testing',v:'~0.8V · Multi-kA',m:'Power converts into compute at sub-1V with 87.4% end-to-end efficiency; MW-class bidirectional regenerative testers validate dynamic load swings before shipment.',e:'L11 integrated racks (compute trays / switches / Sidecar / manifolds), 100kW–1.8MW bidirectional DC testers.'}
+    ];
+    const pop=document.createElement('div');
+    pop.id='plabPop';
+    pop.setAttribute('role','tooltip');
+    document.body.appendChild(pop);
+    let popNode=null;
+    const visBox=()=>{const v=window.visualViewport;return v?{L:v.offsetLeft,T:v.offsetTop,W:v.width,H:v.height}:{L:0,T:0,W:document.documentElement.clientWidth,H:innerHeight}};
+    function placePop(node){
+      const circ=node.querySelector('circle')||node;
+      const {L,T,W,H}=visBox();
+      pop.style.left='0px';pop.style.top='0px';pop.style.maxWidth='';
+      let pr=pop.getBoundingClientRect();
+      const z=pr.width/pop.offsetWidth||1;
+      const maxW=Math.min(368,Math.max(240,(W-24)/z));
+      pop.style.maxWidth=maxW+'px';
+      pr=pop.getBoundingClientRect();
+      const r=circ.getBoundingClientRect(), pw=pr.width, ph=pr.height, cx=r.left+r.width/2, pad=12;
+      let x=Math.max(L+pad,Math.min(cx-pw/2,L+W-pw-pad));
+      const idx=+node.dataset.i;
+      const preferAbove=idx>=4;
+      const spaceBelow=(T+H-pad)-(r.bottom+12), spaceAbove=(r.top-12)-(T+pad);
+      let above=preferAbove?(spaceAbove>=ph||spaceAbove>=spaceBelow):(spaceBelow<ph&&spaceAbove>spaceBelow);
+      let y=above?(r.top-ph-12):(r.bottom+12);
+      y=Math.max(T+pad,Math.min(y,T+H-ph-pad));
+      const ax=Math.max(18,Math.min(pw-18,cx-x))/z;
+      pop.classList.toggle('above',above);
+      pop.classList.toggle('below',!above);
+      pop.style.setProperty('--ax',ax+'px');
+      pop.style.left=(x/z)+'px';
+      pop.style.top=(y/z)+'px';
+    }
+    function showPop(node){
+      const i=+node.dataset.i;
+      const en=typeof window.hvdcGetLang==='function'&&window.hvdcGetLang()==='en';
+      const d=(en?POP_EN:POP_ZH)[i];
+      if(!d)return;
+      pop.innerHTML=`<div class="pp-hd"><span class="pp-t">${d.t}</span><span class="pp-v">${d.v}</span></div><div class="pp-row"><span class="pp-k">${en?'Mechanism':'運作機制'}</span><span class="pp-b">${d.m}</span></div><div class="pp-row"><span class="pp-k">${en?'Core Gear':'核心設備'}</span><span class="pp-b">${d.e}</span></div><div class="pp-ft">${en?'Click for overview · Double-click to jump ↓':'點擊看詳解 · 雙擊跳至本站 ↓'}</div>`;
+      popNode=node;
+      placePop(node);
+      pop.classList.add('on');
+    }
+    function hidePop(){pop.classList.remove('on');popNode=null;}
+    document.querySelectorAll('#plabNodes .pn').forEach(g=>{
+      g.addEventListener('click',()=>go(+g.dataset.i));
+      g.addEventListener('mouseenter',()=>showPop(g));
+      g.addEventListener('mouseleave',hidePop);
+    });
+    addEventListener('scroll',()=>{if(popNode)hidePop();},{passive:true});
+    addEventListener('resize',()=>{if(popNode)placePop(popNode);},{passive:true});
     window.hvdcGoStation=go;
     go(0);
   })();
@@ -1087,8 +1208,11 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <a href="#L4" class="rl"><em>800V</em>匯流排・保護・線束</a>
   <a href="#L4-prot" class="rl sub-rl"><em>↳ 4.1</em>6 大保護與互鎖裝置</a>
   <a href="#L5" class="rl"><em>800V</em>電源櫃 Sidecar</a>
+  <a href="#L5-deep" class="rl sub-rl"><em>↳ 5.1</em>Sidecar 元件與價值拆解</a>
   <a href="#L6" class="rl"><em>→50V</em>DC-DC・功率半導體</a>
+  <a href="#L6-deep" class="rl sub-rl"><em>↳ 6.1</em>DC-DC 與功率半導體拆解</a>
   <a href="#L7" class="rl"><em>→0.8V</em>板上電源</a>
+  <a href="#L7-deep" class="rl sub-rl"><em>↳ 7.1</em>板上電源與 VPD 拆解</a>
   <a href="#L8" class="rl"><em>GPU</em>晶片・整機・測試</a>
   <div class="rail-h">橫切主題</div>
   <a href="#routes" class="rx"><i>A</i>路線之爭</a>
@@ -1097,6 +1221,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <a href="#stocks" class="rx"><i>D</i>台股總覽</a>
   <a href="#brokers" class="rx"><i>E</i>券商看法</a>
   <a href="#risk" class="rx"><i>F</i>風險・反方</a>
+  <a href="#comp" class="rx"><i>G</i>主被動元件全景</a>
   <a href="#" class="rx gl" data-open-gloss><i>📖</i>名詞速查</a>
   <div class="rail-h">公司篩選</div>
   <div class="filters" id="chainFilters">
@@ -1428,7 +1553,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="lh rv">
     <div class="volt"><span>800V DC 匯流</span></div>
     <div class="lt"><div class="ln">STATION 4 · BUSWAY · SSCB · POWER WHIP</div><h2>直流匯流排・斷路保護・連接線束</h2><div class="plain">電從機房送到每一列機櫃；直流的電弧不會自己熄，保護元件全部要重做。</div></div>
-    <div class="lh-r"><div class="lk">電弧不自熄</div><a class="gtc-link" href="#plab" data-back-gtc data-station="3">↑ Back to Grid to Chip</a></div>
+    <div class="lh-r"><div class="lk">電弧不自熄</div><div class="lh-acts"><a class="deep-link" href="#L4-prot" data-deep-dive title="跳至 4.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L4-matrix" data-comp-view title="跳至第 4 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="3">↑ Back to Grid to Chip</a></div></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>800V 直流沿著機櫃列上方的 <b>Busway 母線槽</b>（或液冷銅排）送到每一列，再用 <b>Power Whip</b> 電纜或 DC cross cable 接進電源櫃和 GPU 櫃。</div>
@@ -1519,7 +1644,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
       </div>
     </div>
 
-    <h3 class="sub">四、800V DC 第 4 站保護元件設備：供應商、實際產品與主／被動元件整併對照表<span class="tag-en">CONSOLIDATED 6-DEVICE MATRIX</span></h3>
+    <h3 id="L4-matrix" class="sub">四、800V DC 第 4 站保護元件設備：供應商、實際產品與主／被動元件整併對照表<span class="tag-en">CONSOLIDATED 6-DEVICE MATRIX</span></h3>
     <table class="tbl wrapall protbl rv">
       <thead>
         <tr>
@@ -1650,7 +1775,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="lh rv">
     <div class="volt"><span>800V → 電源櫃</span></div>
     <div class="lt"><div class="ln">STATION 5 · POWER RACK · BBU · CAPACITOR</div><h2>電源櫃 Sidecar：Power Shelf＋BBU＋超級電容</h2><div class="plain">電源從 GPU 櫃搬出來、自己一櫃；台達、光寶做的就是這一塊。</div></div>
-    <div class="lh-r"><div class="lk">單櫃 3.6 → 40 萬美元</div><a class="gtc-link" href="#plab" data-back-gtc data-station="4">↑ Back to Grid to Chip</a></div>
+    <div class="lh-r"><div class="lk">單櫃 3.6 → 40 萬美元</div><div class="lh-acts"><a class="deep-link" href="#L5-deep" data-deep-dive title="跳至 5.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L5-matrix" data-comp-view title="跳至第 5 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="4">↑ Back to Grid to Chip</a></div></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>800V 世代把電源從 GPU 機櫃裡搬出來，獨立成一座 660kW 的<b>電源櫃（Sidecar 邊櫃）</b>：6 層 Power Shelf 電源層架（每層 6 顆 18.3kW PSU 電源供應器）＋ <b>BBU</b> 電池備援模組＋超級電容櫃，供應旁邊 1～4 個運算櫃。</div>
@@ -1659,7 +1784,194 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     <div class="lbox who"><i>誰在做</i><div class="chips"><b>台廠</b><span class="twc">台達電 2308</span><span class="twc">光寶科 2301</span><span class="twc">康舒 6282</span><span class="twc">旭隼 6409</span><span class="twc">群電 6412</span><span class="twc">順達 3211</span><span class="twc">AES-KY 6781</span><span class="twc">新盛力 4931</span><span class="twc">金山電 8042</span><span class="twc">禾伸堂 3026</span><span class="twc">信昌電 6173</span><span class="twc">奇鋐 3017</span><span class="twc">雙鴻 3324</span></div><div class="chips"><b>國際</b><span class="">Vertiv（PowerDirect 5000）</span><span class="">Flex</span><span class="">Schneider</span><span class="">Eaton</span><span class="">Megmeet</span><span class="">Lead Wealth</span><span class="">Panasonic（BBU 80%）</span><span class="">Samsung SDI</span></div></div>
   </div>
   <div class="lnews rv"><div class="nh"><span class="ntag">券商資料庫補充</span>電源櫃與 BBU：算式、客戶、最新排序<span class="ncnt">10 則</span></div><ul class="nlist"><li><b>BBU 每櫃價值是怎麼算出來的</b>花旗用「機櫃功率 ÷ 模組功率 × <b>5+1 冗餘</b>」推估：120kW 機櫃配 3kW 模組＝理論 40 顆、含冗餘 <b>48 顆</b>，3kW 模組 ASP 約 270 美元 → 單櫃約 <b>1.3 萬美元</b>。模組 ASP 假設：3kW 約 270、5kW 約 400、25kW 約 <b>1,200 美元</b>。<span class="nsrc">花旗 2026/7/7</span></li><li><b>誰供誰：BBU 三層拓樸</b>電芯（Panasonic／Murata／Samsung SDI／LG）→ 模組（Panasonic 直供四大雲端、<b>AES-KY 對 AWS</b>、<b>順達對 AWS 與 Meta</b>、<b>新盛力與系統電 5309 對 Google</b>）→ 電源系統整合（台達、光寶、Vertiv）。2026 年 BBU 營收（<b>花旗估計值</b>）：Panasonic 約 <b>30 億美元</b>、AES 約 4 億、順達約 3 億，台廠市占各不到 10%。<span class="nsrc">花旗 2026/7/7、2026/7/12</span></li><li><b>順達 3211 的轉單事件</b>某雲端客戶因<b>日系電池大廠的 8kW BBU 未通過測試認證</b>，把訂單轉給台灣電源大廠，與該電源廠合作的順達直接受惠，<b>估可拿下該客戶 50% 以上份額</b>；在不同電源廠搭配的專案中順達均占 40% 以上。BBU 產能年底翻倍。<span class="nsrc">華南 2026/7/9</span></li><li><b>光寶 800V 電源櫃的報價出現第二個口徑</b>統一稱光寶 800V 高壓直流<b>單價估 20～40 萬美元</b>；美國德州新廠具備<b>逾 10MW 電力容量、可生產系統產品與 BBU</b>。<span class="nsrc">統一 2026/7/14</span></li><li><b>賣方 2026 年 9 月的排序</b>統一把<b>光寶列為電源首選</b>（新增兩家雲端客戶、目標價 310 元）；台達仍是技術領頭羊，但<b>「400V 訂單能見度明確，800V 則需等終端客戶實際拉貨」</b>；旭隼「靜待 2027-2028 年 800V 產品開發」維持中立。台達 8 月營收 645.86 億元、年增 35%，但 <b>7-8 月達成率 63%、低於預期</b>。<span class="nsrc">統一 2026/9/14</span></li><li><b>另一種配置算式：8 個 Power Shelf</b>660kW 電源櫃內配 <b>8 個 Power Shelf</b>（⚠ 與本站前面「6 層 110kW」的 NVIDIA 參考設計口徑不同，出自一份產業會議紀錄，可能含冗餘配置或指不同廠商方案，兩者並陳）；一個 VR200 機櫃 TDP 220kW，所以一座 660kW 電源櫃可供兩櫃，<b>有些雲端客戶會改成 2 座電源櫃配 3 個運算櫃</b>。<b>機櫃達 400kW 以上就必須用高壓直流</b>；2027 年滲透率約 10～20%（樂觀 30%），BBU 約 20～30%（⚠ 與花旗以 AI 機櫃計的 2027 年 &gt;85% 相差很大，原紀錄沒寫分母）——原文並強調<b>「不會是所有新增機櫃都會使用高壓直流」</b>。<span class="nsrc">會議筆記 2026/7/11</span></li><li class="bsn"><b>高盛的 BBU 市場估算</b>高盛估 BBU 市場 2025 年 22 億 → 2030 年 <b>502 億美元</b>。搭載率：Rubin 55%、Rubin Ultra 60～65%、Feynman 逾 90%，出貨加權 2030 年才 95%。⚠ <b>低於花旗的 2027 年 &gt;85%</b>，口徑不同。<span class="nsrc">高盛 2026/9/24</span></li><li class="bsn"><b>台達：缺料與電容拖慢出貨</b>華南 9/29 訪談：台達今年 HVDC 以 400V 為主，因量小又缺料，<b>部分案件延到 2027 年出貨</b>；華南估 4Q26 營收貢獻不到 1%。元大 9/30：18kW PSU 因日系電容問題驗證不順，估 11 月恢復；HVDC <b>2027 下半年</b>才大量出貨。<span class="nsrc">華南 2026/9/29、元大 2026/9/30</span></li><li class="bsn"><b>電源櫃毛利率：元大估 50%</b>元大估台達兩個新產品（18kW PSU、HVDC 電源櫃）<b>毛利率都到 50%</b>，台達 3Q26 整體毛利率估 36.3%；統一也說光寶的 Power Rack 是自行設計、不是單純組裝，獲利表現佳。⚠ 多數賣方與公司自述（約 35%）仍認為整櫃毛利率低於零組件。<span class="nsrc">元大 2026/9/30、統一 2026/9/30</span></li><li class="bsn"><b>三相電源讓諧振電容變三倍</b>華南：PSU 改三相，每相都要一組 LLC 諧振線路，NP0 諧振電容用量是過去的 <b>3 倍</b>，高壓 BBU 也要用；為了 800V，規格從 33nF／1,000V 走向 <b>47nF／1,250V</b>。華南估禾伸堂 2027 年 NP0 與 X7R／X8R 市占仍過半。<span class="nsrc">華南 2026/9/21</span></li></ul></div>
-  
+  <div class="l5-deep rv" id="L5-deep">
+    <h3 class="sub">第 5 站深度拆解：物理做工、核心設備、主／被動元件與 10 倍價值躍升<span class="tag-en">STATION 5 DEEP DIVE · SIDECAR ARCHITECTURE &amp; COMPONENTS</span></h3>
+    <p class="lede" style="margin-top:2px">第 5 站 <b>800V 電源櫃 Sidecar（Power Shelf＋BBU＋超級電容）</b>是 AI 機櫃由傳統 54V／48V 邁向 800V HVDC 過程中，<b>「系統空間重構」與「單櫃價值量躍升最劇烈」</b>的樞紐環節。以下從<b>物理做工機制 → 4 大次系統設備 → 主／被動元件規格升級機會 → 設備／供應商／元件整併對照表 → 產業升級本質</b>，逐層拆解系統如何運作並落地到零組件商機。</p>
+
+    <h3 class="sub">一、這一階段的「做工」如何理解（四大物理運作機制）<span class="tag-en">PHYSICAL WORKING MECHANISMS</span></h3>
+    <div class="ampgrid rv l5-mech">
+      <div class="ampbox">
+        <div class="an">1</div>
+        <div class="at">空間解耦做工（運算空間與電源空間徹底分離）</div>
+        <p>若 1MW 機櫃沿用傳統 54V 供電，光是容納 PSU 電源層架就需吃掉 <b>64U 的龐大空間</b>（傳統 42U／48U 機櫃根本塞不下），且傳輸電流破萬安培、粗大銅排擠滿機架。第 5 站的物理做工是<b>「將電源正式從 GPU 機櫃中搬出」</b>，獨立為一座 <b>660kW～1MW 專用電源側櫃（Sidecar / Power Rack）</b>，集中供應相鄰 1～4 座 GPU 運算櫃，徹底釋放 IT 機櫃算力空間。</p>
+      </div>
+      <div class="ampbox">
+        <div class="an">2</div>
+        <div class="at">MW 級高壓交直流集中整流做工（AC/DC Rectification）</div>
+        <p>接收廠區送來的 480V／415V 三相交流電，透過集中電源框（Power Shelf）直接整流轉換為 <b>800V DC（或雙極性 ±400V DC）</b>直流母排輸出。單顆 PSU 模組輸出功率由傳統 3.3kW／5.5kW 放大至 <b>18.3kW 甚至 25kW～30kW</b>，整流轉換效率要求達到 <b>97.5%～98.5%</b>。</p>
+      </div>
+      <div class="ampbox">
+        <div class="an">3</div>
+        <div class="at">多時間維度儲能與瞬態動態解耦機制</div>
+        <p><b>毫秒級（1 ms 瞬態）：</b>GPU 進行 LLM 權重計算時瞬間抽載可暴增 300kW～500kW（高 d<i>i</i>/d<i>t</i>），側櫃內建<b>超級電容（CBU）</b>在毫秒內放電頂住電壓，防止母線欠壓宕機。<br><b>秒級至分鐘級（20 ms 維持至緊急備援）：</b>機架級 <b>BBU 直掛於 800V 直流母排</b>，使灰區龐大、高損耗的<b>集中式 UPS 完全退場</b>（消除 AC→DC→AC 兩次轉換的 4～10% 損耗），BBU 轉為必備標配。</p>
+      </div>
+      <div class="ampbox">
+        <div class="an">4</div>
+        <div class="at">極限熱負荷之全液冷做工</div>
+        <p>集中電源櫃內部熱流密度極高（單櫃達 MW 級），傳統風扇風冷散熱已達物理極限；Sidecar 內部之 Power Shelf、PSU、母排與輸出接頭必須全面升級為<b>全液冷冷板（Cold Plate）與液冷循環散熱</b>，才能在高功率密度下維持長期可靠性。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">二、哪些裝置設備擔負起工作（4 大核心次系統設備）<span class="tag-en">4 CORE SIDECAR SUBSYSTEMS</span></h3>
+    <div class="grid rv l5-devs" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
+      <div class="card" style="--cc:#b8863b"><span class="corner"></span>
+        <h4>1. 集中式 AC/DC 電源框與高功率模組</h4><div class="tagline">Power Shelf &amp; High-Power PSUs · 主力交直流整流核心</div>
+        <p><b>運作方式：</b>通常由 <b>6 層 110kW Power Shelf</b> 疊加（每層整合 6 顆 18.3kW PSU 模組），承擔主要 AC→800V DC 交直流整流、N+1 冗餘並聯與不斷電熱插拔供電。</p>
+        <div class="kd"><b>系統佔比與代表廠：</b>佔 880kW 側櫃 BOM 高達 <b>57%</b>；台達電（2308）、光寶科（2301）、Vertiv、XPC Power 主導。</div>
+      </div>
+      <div class="card" style="--cc:#2f7a5a"><span class="corner"></span>
+        <h4>2. 機架級高壓電池備援層架</h4><div class="tagline">Rack BBU Shelf · 取代灰區 UPS 的無縫備援</div>
+        <p><b>運作方式：</b>專為 800V／±400V 母線配置的高壓鋰電池組，直掛於直流母排，在市電斷電瞬間無縫放電，平滑切換至備用發電機的空窗期。</p>
+        <div class="kd"><b>系統佔比與代表廠：</b>佔側櫃 BOM <b>19%</b>；Panasonic（市占約 80%）、順達（3211）、AES-KY（6781）、台達／光寶整合層架。</div>
+      </div>
+      <div class="card" style="--cc:#c2683f"><span class="corner"></span>
+        <h4>3. 超級電容儲能櫃</h4><div class="tagline">CBU / Capacitor Backup Shelf · 毫秒級尖峰吸收</div>
+        <p><b>運作方式：</b>由超高功率雙電層電容（EDLC）或高能電容模組串並聯構成，專責微秒至毫秒級超高速充放電，平抑 GPU 運算階躍尖峰、穩定母排電壓。</p>
+        <div class="kd"><b>系統佔比與代表廠：</b>佔側櫃 BOM <b>15%</b>；Skeleton Technologies、DG Matrix、台達電、Vertiv 佈局。</div>
+      </div>
+      <div class="card" style="--cc:#8a5f22"><span class="corner"></span>
+        <h4>4. 側櫃內部配電單元與機櫃管理控制器</h4><div class="tagline">Sidecar PDU &amp; RMC · 配電保護與數位遙測中樞</div>
+        <p><b>運作方式：</b>整合立式直流銅排、模組輸出快速熔斷器、熱插拔盲插連接器，以及支援 <b>PMBus／Redfish</b> 協議的專屬管理控制器，即時監控各 PSU 與電池模組電壓、電流與健康度。</p>
+        <div class="kd"><b>系統佔比與代表廠：</b>連同結構線材佔 <b>9%</b>；Littelfuse、松川精密（7788）、凡甲（3526）、瀚荃（8103）卡位關鍵件。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">三、主動與被動元件深度拆解及規格升級機會<span class="tag-en">ACTIVE &amp; PASSIVE COMPONENT BREAKDOWN</span></h3>
+    <div class="ampgrid rv l5-comp">
+      <div class="ampbox">
+        <div class="an">A</div>
+        <div class="at">主動元件（Active Components）── 高耐壓寬能隙與數位智慧化</div>
+        <ul class="prot-list">
+          <li><b>碳化矽功率開關（1,200V SiC MOSFETs）：</b>用於單顆 18.3kW～30kW PSU 的一次側 PFC 高壓開關；單座 1MW 電源櫃 PFC 電路需配置約 <b>408 顆 1,200V SiC 開關</b>，全面取代傳統低壓矽 MOS。</li>
+          <li><b>高壓高速隔離閘極驅動 IC（Isolated Gate Drivers）：</b>提供高 CMTI（共模暫態抗干擾）與高壓隔離驅動訊號，精準控制高頻切換之 SiC／高壓矽開關。</li>
+          <li><b>數位電源控制器（Digital Power DSP / Controller ICs）：</b>如 TI C2000™ 或 Microchip dsPIC®，負責多相交錯 PFC 運算、三相 LLC 諧振調頻與多模組主動均流。</li>
+          <li><b>BBU／CBU 雙向充放電與主動均壓開關：</b>BBU 直掛 800V 母線須配雙向 DC-DC 開關，各抽屜電池入口配置高壓熱插拔保護 MOSFET（如<b>博盛 7712</b>）。</li>
+          <li><b>高壓電池管理晶片（High-Voltage BMS AFE ICs）：</b>高精度採樣電池芯電壓與溫度，提供主動過充、過放與熱失控隔離保護（ADI、TI）。</li>
+        </ul>
+      </div>
+      <div class="ampbox">
+        <div class="an">B</div>
+        <div class="at">被動元件與特殊材料（Passive Components）── 單櫃用量倍增與高壁壘</div>
+        <ul class="prot-list">
+          <li><b>大容量高壓牛角型鋁電解電容（Bulk Hold-up Capacitors）：</b>單顆 18kW+ PSU 須滿足 20ms 全載維持時間（單模組 <b>1,200 J</b> 儲能），牛角電容用量由低壓世代 5 顆<b>暴增至 20～25 顆</b>（代表：<b>金山電 8042</b>）。</li>
+          <li><b>高階 Class 1（NP0／C0G）MLCC 諧振電容：</b>三相高頻 LLC 拓撲承受高頻高壓 AC 紋波，要求極低 ESR／ESL 與溫度穩定度，帶動高壓 NP0 諧振電容<b>用量增加 3 倍</b>（代表：<b>禾伸堂 3026</b>）。</li>
+          <li><b>平面變壓器與大功率 PFC 磁芯（Planar Magnetics &amp; PFC Chokes）：</b>超薄平面變壓器將繞組埋入多層 PCB 直接貼附水冷板散熱，兼顧 800V 爬電距離與高頻轉換（臺慶科 3357、TDK）。</li>
+          <li><b>超級電容器單體（EDLC Cells）：</b>數千法拉容量、極低內阻，串聯耐壓達 800V，能在 1 毫秒內釋放數百千瓦瞬態能量。</li>
+          <li><b>模組級快速熔斷器（150A～225A HVDC Fuses）：</b>置於各 PSU 輸出端，與第 4 站 600A～1,000A 主母線熔斷器形成「上下游分工保護」（Littelfuse 主導）。</li>
+          <li><b>大電流盲插端子與內部連接器（Blind-Mate Contacts）：</b>PSU／BBU 插入立式母線槽須耐受單接點 <b>125A～140A</b> 持續大電流（如<b>凡甲 3526</b> BLADE Type，單點承載達 <b>4,200W</b>）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 id="L5-matrix" class="sub">四、第 5 站電源櫃設備：供應商、實際產品與主／被動元件整併對照表<span class="tag-en">CONSOLIDATED SIDECAR DEVICE &amp; COMPONENT MATRIX</span></h3>
+    <table class="tbl wrapall protbl rv l5-tbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>側櫃次系統設備類別<br><i class="sm">Subsystem / Equipment</i></th>
+          <th>主要供應商 ── 實際產品／系列名稱<br><i class="sm">Consolidated Supplier &amp; Actual Product/Series</i></th>
+          <th>應用的主動元件與供應商<br><i class="sm">Active Components &amp; Key Suppliers</i></th>
+          <th>應用的被動元件、材料與供應商<br><i class="sm">Passive Components, Materials &amp; Suppliers</i></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><b>AC/DC Power Shelf &amp; PSU</b><br>集中電源層架與高功率電源模組<span class="pnote">佔 880kW 側櫃 BOM 57%（約 19.6 萬美元）</span></td>
+          <td><ul class="prot-list">
+            <li><b>台達電（Delta 2308）──</b> <i>400V/800V 電源櫃系統 / 18.3kW–30kW 液冷 PSU</i></li>
+            <li><b>光寶科（Lite-On 2301）──</b> <i>660kW 全液冷 Sidecar 電源櫃</i></li>
+            <li><b>Vertiv（維諦技術）──</b> <i>PowerDirect 5000 集中電源櫃</i></li>
+            <li><b>XPC Power ──</b> <i>AX8-110 800V 高壓 Power Shelf</i></li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>Infineon / Wolfspeed：</b><i>1,200V CoolSiC™ MOSFETs</i>（PFC 一次側整流開關，單櫃約 408 顆）</li>
+            <li><b>Texas Instruments (TI) / STMicro：</b><i>高 CMTI 隔離驅動 IC、C2000™ 數位電源 DSP</i></li>
+            <li><b>Microchip：</b><i>dsPIC® 數位電源控制器</i></li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>金山電（8042）/ Nichicon：</b><i>大型高壓牛角型鋁電解電容</i>（單模組 20～25 顆，提供 1,200 J 儲能與 20ms 維持時間）</li>
+            <li><b>禾伸堂（3026）/ Murata：</b><i>高階 NP0/C0G 高壓諧振 MLCC</i>（三相 LLC 拓撲，用量增 3 倍）</li>
+            <li><b>臺慶科（3357）/ TDK：</b><i>PFC 功率電感與平面變壓器磁芯</i></li>
+          </ul></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><b>Rack BBU Shelf</b><br>機架級高壓電池備援層架<span class="pnote">佔側櫃 BOM 19%（約 6.6 萬美元）</span></td>
+          <td><ul class="prot-list">
+            <li><b>順達（3211）/ AES-KY（6781）──</b> <i>高壓 800V/±400V BBU 鋰電池模組</i></li>
+            <li><b>Panasonic（松下）──</b> <i>全球 BBU 電芯與模組方案（全球市占約 80%）</i></li>
+            <li><b>台達電 / 光寶科 ──</b> <i>整合型 BBU 備援層架</i></li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>ADI（亞德諾）/ TI：</b><i>高壓 BMS 電池管理 AFE 採樣監控晶片</i></li>
+            <li><b>博盛（Prosper 7712）/ onsemi：</b><i>Hot-Swap 保護 MOSFET、雙向充電控制開關</i></li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>Panasonic / AES-KY：</b><i>高倍率放電鋰電池芯</i></li>
+            <li><b>Yageo（國巨）/ Vishay：</b><i>精密充放電檢流電阻（Current Shunt）</i></li>
+            <li><b>KEMET / TDK：</b><i>高壓濾波電解電容與安全隔離元件</i></li>
+          </ul></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><b>CBU Shelf</b><br>超級電容儲能櫃<span class="pnote">佔側櫃 BOM 15%（約 5.3 萬美元）</span></td>
+          <td><ul class="prot-list">
+            <li><b>Skeleton Technologies / DG Matrix ──</b> <i>800VDC 快速響應超級電容儲能櫃</i></li>
+            <li><b>台達電 / Vertiv ──</b> <i>機架級 CBU 瞬態吸收單元</i></li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>TI / onsemi：</b><i>主動均壓管理 IC（Active Balancing ICs）</i></li>
+            <li><b>Infineon / 德微（3675）：</b><i>大電流雙向充放電控制開關與保護二極體</i></li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>Skeleton / Maxwell：</b><i>高功率 EDLC 雙電層超級電容單體（極低 ESR）</i></li>
+            <li><b>國巨（Yageo）：</b><i>大功率均壓電阻與突波分流元件</i></li>
+          </ul></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><b>Sidecar Distribution &amp; Protection</b><br>側櫃內部配電、保護與連接<span class="pnote">連結構線材佔側櫃 BOM 9%</span></td>
+          <td><ul class="prot-list">
+            <li><b>Littelfuse ──</b> <i>150A～225A 模組級 HVDC 快速熔斷器</i></li>
+            <li><b>松川精密（Song Chuan 7788）──</b> <i>800V 陶瓷密封充氣直流接觸器（ASP $20–$30）</i></li>
+            <li><b>凡甲（3526）──</b> <i>BLADE Type 125A–140A 大電流盲插連接器</i></li>
+            <li><b>瀚荃（8103）──</b> <i>PSU / BBU 低間距板對板連接器</i></li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>TI / ADI：</b><i>隔離型通訊收發晶片（PMBus / Redfish 遙測）</i></li>
+            <li><b>德微（3675）：</b><i>高壓 TVS 瞬態吸收二極體</i></li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>Littelfuse：</b><i>精密銀合金微縮頸熔體與石英砂滅弧介質</i></li>
+            <li><b>松川精密：</b><i>永久磁鐵磁吹機構、陶瓷滅弧柵片</i></li>
+            <li><b>凡甲 / 瀚荃：</b><i>高導電銅合金端子排（承載力達 4,200W）</i></li>
+          </ul></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">五、產業升級本質與商業價值機會<span class="tag-en">INDUSTRY UPGRADE &amp; COMMERCIAL VALUE</span></h3>
+    <div class="grid rv l5-val" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))">
+      <div class="card" style="--cc:#b8863b"><span class="corner"></span>
+        <h4>1. 單櫃價值量躍升 10 倍（系統級定價權重分配）</h4><div class="tagline">GB200 $3.6–4 萬 → 800V Sidecar $35–40 萬</div>
+        <p>GB200 世代 PSU 散置於 IT 櫃內，整櫃電源價值約 <b>3.6 萬～4 萬美元</b>；進入 800V 獨立電源櫃後暴增至 <b>35 萬～40 萬美元（躍升約 10 倍）</b>。</p>
+        <div class="kd"><b>高盛 880kW 側櫃 BOM 拆解（總值約 34.4 萬美元）：</b>AC/DC Power Shelf 佔 <b>57%（19.6 萬）</b>、BBU Shelf 佔 <b>19%（6.6 萬）</b>、超級電容櫃佔 <b>15%（5.3 萬）</b>、其餘結構與連接線材佔 <b>9%</b>。</div>
+      </div>
+      <div class="card" style="--cc:#2f7a5a"><span class="corner"></span>
+        <h4>2. 消滅傳統 UPS，BBU 成為必備核心</h4><div class="tagline">灰區備援價值直接「搬家」進白區</div>
+        <p>原本屬於中壓電力機房的集中式 UPS 消失，消除 AC→DC→AC 雙重轉換 4～10% 損耗；其備援價值量直接位移到白區機櫃旁的 <b>800V BBU 與超級電容</b>。</p>
+        <div class="kd"><b>滲透率跳躍：</b>BBU 從過去選配轉為 HVDC 必備核心，滲透率預估將攀升至 <b>95% 以上</b>。</div>
+      </div>
+      <div class="card" style="--cc:#c2683f"><span class="corner"></span>
+        <h4>3. 台廠系統龍頭＋零組件深度受益</h4><div class="tagline">系統雙雄領跑，特種被動與保護件倍數放量</div>
+        <p>側櫃系統由<b>台達電（市占 60～70%）</b>與<b>光寶科（市占 15～20%）</b>兩大龍頭主導，同時拉動台系特種被動、連接器與高壓接觸器全面放量。</p>
+        <div class="kd"><b>關鍵受益台廠：</b><b>金山電（8042）</b>牛角電容 5→20～25 顆／PSU；<b>禾伸堂（3026）</b>NP0 諧振電容 3×；<b>凡甲（3526）</b>BLADE 端子卡位四大 BBU 廠（台達、光寶、順達、AES-KY）；<b>松川精密（7788）</b>單櫃 12～36 顆高壓接觸器、ASP 飆至 $20–$30。</div>
+      </div>
+    </div>
+
+    <div class="callout rv l5-sum"><span class="cl-k">第 5 站總結</span>第 5 站透過「空間解耦＋MW 級集中整流＋CBU／BBU 多時間維度儲能＋全液冷」，把電源從附屬零組件升格為單價 <b>35 萬～40 萬美元的獨立系統櫃</b>；對產業鏈而言，上層由<b>台達電、光寶科</b>掌握系統整合定價權，下層則由 <b>1,200V SiC、牛角鋁電容（金山電）、NP0 諧振 MLCC（禾伸堂）、大電流盲插端子（凡甲）與陶瓷密封接觸器（松川）</b>承接結構性的量價齊揚紅利。</div>
+  </div>
   <div class="chainseg" data-seg="1"></div><div class="chainseg" data-seg="2"></div><div class="chainseg" data-seg="5"></div><div class="chainseg" data-seg="11"></div>
   <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="4">↑ Back to Grid to Chip</a></div>
 </section>
@@ -1668,7 +1980,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="lh rv">
     <div class="volt"><span>800V → 50V／12V</span></div>
     <div class="lt"><div class="ln">STATION 6 · DC-DC · SiC · GaN · Si</div><h2>機櫃入口降壓：DC-DC 與功率半導體</h2><div class="plain">800V 進機櫃先降到 50V；功率半導體從這裡開始換材料。</div></div>
-    <div class="lh-r"><div class="lk">GaN 先、SiC 後</div><a class="gtc-link" href="#plab" data-back-gtc data-station="5">↑ Back to Grid to Chip</a></div>
+    <div class="lh-r"><div class="lk">GaN 先、SiC 後</div><div class="lh-acts"><a class="deep-link" href="#L6-deep" data-deep-dive title="跳至 6.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L6-matrix" data-comp-view title="跳至第 6 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="5">↑ Back to Grid to Chip</a></div></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>800V 進到 GPU 機櫃後，先用 800V→50V 的 <b>DC-DC</b> 電源層架降到 50V 級，讓現有的 54V 板上電源（IBC／VRM）繼續用，這是 Vera Rubin 世代的過渡設計。到 Kyber 機櫃，800V 直接送進運算托盤，每顆 GPU 配一顆 64:1 的 LLC 轉換器（800V ÷ 64 ≈ 12V，一顆晶片一次降完）。</div>
@@ -1677,7 +1989,173 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     <div class="lbox who"><i>誰在做</i><div class="chips"><b>台廠</b><span class="twc">強茂 2481</span><span class="twc">德微 3675</span><span class="twc">博盛 7712</span><span class="twc">富鼎 8261</span><span class="twc">台半 5425</span><span class="twc">漢磊 3707</span><span class="twc">嘉晶 3016</span><span class="twc">世界 5347</span><span class="twc">矽力 6415</span><span class="twc">致新 8081</span><span class="twc">立錡</span></div><div class="chips"><b>國際</b><span class="">Infineon</span><span class="">TI</span><span class="">onsemi</span><span class="">STMicro</span><span class="">Navitas</span><span class="">Innoscience</span><span class="">EPC</span><span class="">Wolfspeed</span><span class="">ROHM</span><span class="">MPS</span><span class="">ADI</span><span class="">Renesas</span></div></div>
   </div>
   <div class="lnews rv"><div class="nh"><span class="ntag">券商資料庫補充</span>功率元件：漲價、缺料與錢分在哪<span class="ncnt">7 則</span></div><ul class="nlist"><li><b>9 月又漲一輪</b><b>瑞薩年內二度調漲、新價 2027 年 1 月生效</b>；Infineon 與陸系士蘭微、揚杰電子跟進全面上調 <b>10～25%</b>，部分高階功率模組與二極體<b>交期延長到 30～52 週</b>。<span class="nsrc">台新 2026/9/15</span></li><li><b>功率元件的錢分在哪</b>到 2032 年 AI 伺服器 MOSFET 產值年複合成長 <b>20～25%</b>（產業平均 8%）。產值分布：<b>主板超過一半</b>（低壓大電流的 DrMOS）、<b>電源櫃約 30～35%</b>（高壓與碳化矽）、周邊 10～15%。台廠機會在<b>電源二次側、保護元件與散熱相關</b>，高壓碳化矽與 DrMOS 仍是歐美大廠主導。<span class="nsrc">國票 2026/9/15</span></li><li><b>去中化是另一條順風</b><b>安世半導體（Nexperia）</b>與<b>揚杰科技</b>接連因歐美出口禁令與制裁外銷受阻，兩者的產品線與台廠高度重疊；台廠因自有晶圓廠與封測彈性承接轉單，訂單能見度已延伸到 2027 年。<span class="nsrc">福邦 2026/7/12、台新 2026/9/15</span></li><li class="bsn"><b>缺料已卡到台達電出貨</b>元大估台達電 2026 Q3 營收 2,093 億元、<b>下修 6%</b>，主因 PMIC／MOSFET 缺料與 18kW 電源驗證不順；Q4 營收 2,511 億元、再下修 4%，缺料比預期嚴峻，並估台達電<b>漲價 5～10%</b> 把成本轉給客戶。<span class="nsrc">元大 2026/9/30</span></li><li class="bsn"><b>傳安森美 10/10 起調價</b>國票週報轉述：繼德州儀器、瑞薩傳出調價後，安森美也傳出通知客戶<b>自 2026/10/10 起</b>調整部分產品價格。歐美大廠把重心移到高壓、碳化矽與 DrMOS，排擠中低壓產能；強茂年底徐州廠封裝產能再增 <b>10～15%</b>。⚠ 調價是市場傳聞，報告未附原廠公告。<span class="nsrc">國票 2026/9/29</span></li><li class="bsn"><b>嘉晶 8 吋磊晶滿載並漲價</b>公司法說<span class="cit">（凱基 9/22 摘要）</span>：8 吋矽磊晶滿載，新產能 2027 年才逐季開出，<b>售價 2026 Q3 起調漲</b>；AI 營收占比 2025 年 17% → 2026 年 <b>30% 以上</b>。⚠ 10/2 收 180.5 元，高於 5 家券商目標價中位數 170 元。<span class="nsrc">凱基 2026/9/22 法說摘要</span></li><li class="bsn"><b>德微的高壓保護元件</b>國票首次評等：德微開發出 <b>8kW</b> 瞬態電壓抑制二極體（TVS），<b>耐壓 800～1,200V</b>（傳統矽結構極限約 600V），有機會經母公司達爾（占德微營收逾七成）切入美系 AI 供應鏈。⚠ 還沒有出貨數字；10/2 本益比 62.9 倍（近四季獲利）。<span class="nsrc">國票 2026/9/29</span></li></ul></div>
-  
+  <div class="l6-deep rv" id="L6-deep">
+    <h3 class="sub">第 6 站深度拆解：高降壓比拓撲、功率半導體材料階梯與 7.6 倍 IC 價值爆發<span class="tag-en">STATION 6 DEEP DIVE · STEP-DOWN &amp; POWER SEMICONDUCTORS</span></h3>
+    <p class="lede" style="margin-top:2px">延續第 4 站（直流斷路與母線）與第 5 站（電源側櫃 Sidecar）的工程架構，第 6 站 <b>機櫃入口降壓：DC-DC 與功率半導體（800V → 50V / 12V）</b>是高壓直流從「機櫃間外部幹線」跨入「IT 運算托盤內部」的降壓分水嶺，更是全鏈路中 <b>SiC／GaN／Si 功率半導體材料大洗牌與單櫃 Power IC 價值暴增</b>的核心主戰場。</p>
+
+    <h3 class="sub">一、這一階段的「做工」如何理解（四大物理與演進機制）<span class="tag-en">STEP-DOWN PHYSICS &amp; EVOLUTION</span></h3>
+    <div class="ampgrid rv l6-mech">
+      <div class="ampbox">
+        <div class="an">1</div>
+        <div class="at">高降壓比軟開關 LLC 諧振轉換做工</div>
+        <p>800V 雖大幅壓低幹線 <i>I</i>²<i>R</i> 線損，但處理器核心僅耐次 1V（Sub-1V），從 800V 降至 12V／50V 降壓比高達 <b>64:1 至 16:1</b>。傳統硬切換 Buck 在千瓦級壓差下會熱崩潰，必須全面改採高頻軟開關 <b>LLC 諧振拓撲</b>，在零電壓（ZVS）／零電流（ZCS）切換下維持 <b>98%+ 轉換效率</b>並大幅縮小磁性元件體積。</p>
+      </div>
+      <div class="ampbox">
+        <div class="an">2</div>
+        <div class="at">過渡階段（Vera Rubin，2026～2027）：機櫃入口降壓</div>
+        <p>800V 高壓直流送抵 IT 機櫃入口時，先由 <b>800V → 50V DC-DC Power Shelf</b> 降回安全的 50V／54V 中繼匯流排再配至運算托盤，得以完整沿用伺服器主板上成熟的 54V IBC 與 VRM 生態，大幅降低系統改動與導入風險。</p>
+      </div>
+      <div class="ampbox">
+        <div class="an">3</div>
+        <div class="at">原生階段（Kyber，2027 後）：運算托盤一步直降</div>
+        <p>800V 高壓母線直接拉進運算托盤，於每顆 GPU 旁配置一顆 <b>64:1 LLC 諧振轉換器</b>（800V ÷ 64 ≈ <b>12.5V</b>），完全跳過 50V／54V 中繼匯流排，達成<b>系統能效提升 1%、板端佔用面積縮減 26%</b> 的極限指標。</p>
+      </div>
+      <div class="ampbox">
+        <div class="an">4</div>
+        <div class="at">高壓隔離與熱插拔 1 秒主動放電做工</div>
+        <p>運算托盤支援熱插拔維護，800V 接入瞬間輸入大電容將引發毀滅性湧浪電流，拔出時則存在致死殘存電荷。本站必須搭配 <b>&gt;5 kV<sub>rms</sub> 隔離型熱插拔控制電路</b>，在數毫秒內平穩軟啟動，並於拔出後 <b>1 秒內強制主動放電去能</b>。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">二、哪些裝置設備擔負起工作（3 大核心降壓設備與模組）<span class="tag-en">3 CORE STEP-DOWN MODULES</span></h3>
+    <div class="grid rv l6-devs" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
+      <div class="card" style="--cc:#b8863b"><span class="corner"></span>
+        <h4>1. 800V → 50V DC-DC Power Shelf</h4><div class="tagline">Inlet Step-Down Shelf · Vera Rubin 過渡期機櫃入口降壓</div>
+        <p><b>運作方式：</b>配置於運算機櫃頂部或底部，由多顆高功率 DC-DC 模組並聯組成，集中接收外部 800V DC 母線並降壓輸出 50V／54V 直流至機櫃立式銅排，無縫銜接現有主板供電生態。</p>
+        <div class="kd"><b>代表供應商：</b>台達電（2308）、光寶科（2301）、Vicor（高壓 BCM 匯流排轉換模組）。</div>
+      </div>
+      <div class="card" style="--cc:#c2683f"><span class="corner"></span>
+        <h4>2. 64:1 LLC 諧振轉換器模組</h4><div class="tagline">Direct-to-Tray 64:1 LLC · Kyber 原生期板端高密度直降</div>
+        <p><b>運作方式：</b>超薄模組化封裝（總厚度壓低至約 <b>8 mm</b>），直接貼附於 GPU 運算板水冷冷板散熱面之下，單顆模組對應單顆處理器，以 <b>&gt;2,300 W/in³</b> 超高功率密度將 800V 一步降壓為 12V。</p>
+        <div class="kd"><b>代表方案：</b>NVIDIA Kyber 800V-to-12V LLC、Infineon 矩陣變壓器模組、EPC＋NVIDIA 8mm GaN 模組、Microchip＋Navitas 1MHz 方案。</div>
+      </div>
+      <div class="card" style="--cc:#2f7a5a"><span class="corner"></span>
+        <h4>3. 運算托盤 800V 配電與熱插拔防護板</h4><div class="tagline">Tray PDB &amp; Protection Board · 托盤級獨立防線</div>
+        <p><b>運作方式：</b>位於運算托盤滑軌盲插接口後端，整合大電流盲插端子、高壓電子保險絲（e-Fuse）、低溫漂檢流電阻與隔離控制器，提供各托盤獨立的湧浪箝位、過流切斷與主動洩放保護。</p>
+        <div class="kd"><b>代表方案：</b>TI <i>LMI800PS</i>（5 kV<sub>rms</sub> 隔離＋PMBus＋DISC 放電）、博盛（7712）、富鼎（8261）、強茂（2481）、凡甲（3526）。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">三、主動與被動元件深度拆解及材料階梯<span class="tag-en">ACTIVE &amp; PASSIVE COMPONENT BREAKDOWN</span></h3>
+    <div class="ampgrid rv l6-comp">
+      <div class="ampbox">
+        <div class="an">A</div>
+        <div class="at">主動元件（Active Components）── SiC／GaN／Si 材料大洗牌</div>
+        <ul class="prot-list">
+          <li><b>碳化矽功率開關（1,200V SiC MOSFETs）：</b>執掌 800V 直流輸入一次側全橋／半橋高壓開關，耐受母線電壓波動與寄生突波，提供極低導通電阻與超快切換。</li>
+          <li><b>氮化鎵功率開關（GaN FETs）── 高頻諧振主角：</b>於 64:1 LLC 與二次側同步整流級具備零反向恢復（<b><i>Q</i><sub>rr</sub> = 0</b>）與極低寄生電容，切換頻率推升至 <b>500 kHz～1 MHz+</b>，將磁性元件體積壓縮 <b>60% 以上</b>，實現 <b>2,300～2,600 W/in³</b> 與 <b>98.2%</b> 效率。</li>
+          <li><b>低壓矽基開關（Super-Junction Si MOSFETs）：</b>退守降壓後的 12V／50V 中繼分配與板端輔助控制開關。</li>
+          <li><b>超高速隔離驅動與諧振控制晶片：</b>支援 MHz 級諧振調頻控制 IC 及 <b>CMTI &gt; 100 kV/μs</b> 高速隔離驅動晶片，確保高低壓側安全電氣隔離。</li>
+          <li><b>隔離型熱插拔控制 IC（TI LMI800PS）：</b>整合 5 kV<sub>rms</sub> 安全隔離與 PMBus 遙測，驅動外部高壓 MOSFET 限制湧浪並透過 DISC 引腳執行主動放電。</li>
+        </ul>
+      </div>
+      <div class="ampbox">
+        <div class="an">B</div>
+        <div class="at">被動元件與特殊材料（Passive Components）── 高頻化與平面整合</div>
+        <ul class="prot-list">
+          <li><b>高頻平面變壓器與矩陣變壓器（Planar / Matrix Transformers）：</b>取代高頻集膚效應與漏感過大的傳統線包變壓器，將扁平銅箔繞組埋入多層 PCB 搭配低損耗鐵氧體（Ferrite）磁芯，厚度僅數毫米，無縫整合液冷冷板（臺慶科 3357、TDK）。</li>
+          <li><b>Class 1（C0G／NP0）高頻高壓諧振電容（<i>C</i><sub>r</sub>）：</b>LLC 諧振槽核心儲能元件，須承受 800V 高壓與 MHz 級劇烈交流紋波，唯有零壓電效應與極低 ESR／ESL 的高階 NP0 MLCC 或特種薄膜電容能確保長效壽命（禾伸堂 3026、Murata）。</li>
+          <li><b>二次側輸出超低 ESR 濾波電容陣列：</b>12V／50V 輸出電流達數百至上千安培，需數十顆高耐溫長壽命固態導電高分子電容（Polymer Caps）與 MLCC 緊密並聯抑制高頻漣波（國巨 2327、KEMET）。</li>
+          <li><b>精密毫歐級檢流電阻（Low-TCR Current Shunt）：</b>極低溫漂合金結構，即時採樣輸入高壓微電流與輸出大電流，供數位控制器精準執行相位補償與過流保護（Vishay、國巨）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 id="L6-matrix" class="sub">四、第 6 站設備：供應商、實際產品與主／被動元件整併對照表<span class="tag-en">CONSOLIDATED STATION 6 DEVICE &amp; COMPONENT MATRIX</span></h3>
+    <table class="tbl wrapall protbl rv l6-tbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>第 6 站降壓設備與模組<br><i class="sm">Equipment / Module</i></th>
+          <th>主要供應商 ── 實際產品／系列名稱<br><i class="sm">Consolidated Supplier &amp; Actual Product/Series</i></th>
+          <th>應用的主動元件與供應商<br><i class="sm">Active Components &amp; Key Suppliers</i></th>
+          <th>應用的被動元件、材料與供應商<br><i class="sm">Passive Components, Materials &amp; Suppliers</i></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><b>64:1 LLC Direct DC-DC Converter</b><br>64:1 板端高壓直降諧振轉換器<span class="pnote">Kyber 原生期 · 800V → 12V（8 mm 超薄）</span></td>
+          <td><ul class="prot-list">
+            <li><b>NVIDIA ──</b> <i>Kyber 800V-to-12V LLC Converter</i></li>
+            <li><b>Infineon（英飛凌）──</b> <i>800V-to-12V Matrix-Transformer DC-DC Module</i></li>
+            <li><b>EPC（宜普）+ NVIDIA ──</b> <i>800V-to-12.5V GaN Ultra-thin Module</i>（8 mm 總厚度）</li>
+            <li><b>Microchip + Navitas（納微）──</b> <i>1MHz 800V-to-6V Direct Converter</i></li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>Infineon：</b><i>CoolGaN™</i> 功率開關、<i>CoolSiC™ 1,200V MOSFETs</i></li>
+            <li><b>Navitas：</b><i>GaNFast™</i> 功率 IC</li>
+            <li><b>EPC：</b><i>EPC GaN FETs</i>（一次側與二次側同步整流）</li>
+            <li><b>Microchip / TI：</b>高頻數位電源 DSP 控制器與隔離驅動 IC</li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>臺慶科（3357）/ TDK：</b>高頻平面變壓器、低損耗鐵氧體磁芯</li>
+            <li><b>禾伸堂（3026）/ Murata：</b>高階 Class 1（NP0/C0G）高壓諧振 MLCC</li>
+            <li><b>國巨（2327）/ KEMET：</b>二次側大容量超低 ESR 固態電容與 MLCC 濾波陣列</li>
+          </ul></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><b>800V → 50V DC-DC Power Shelf</b><br>機櫃入口高壓中繼降壓層架<span class="pnote">Vera Rubin 過渡期 · 銜接現有 54V 主板生態</span></td>
+          <td><ul class="prot-list">
+            <li><b>台達電（Delta 2308）──</b> <i>800V-to-50V / ±400V HVDC Power Shelf 系統</i></li>
+            <li><b>光寶科（Lite-On 2301）──</b> <i>Vera Rubin 世代入口直流降壓模組</i></li>
+            <li><b>Vicor（懷科）──</b> <i>高壓 BCM（Bus Converter Module）系列</i></li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>Infineon / onsemi（安森美）：</b>1,200V SiC 開關模組與中壓 GaN FETs</li>
+            <li><b>世界先進（5347）：</b>8 吋 GaN-on-Si 代工晶片</li>
+            <li><b>立錡（Richtek，聯發科旗下）：</b>入列 NVIDIA 官方矽晶名單之數位控制 IC</li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>金山電（8042）：</b>輸入端高壓平滑電解電容</li>
+            <li><b>乾坤（台達集團旗下）：</b>大功率中繼屏蔽電感</li>
+            <li><b>Vishay / 國巨：</b>高精度合金檢流電阻（Current Shunt）</li>
+          </ul></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><b>Tray-Level 800V Protection &amp; Hot-Swap</b><br>運算托盤進線熱插拔保護<span class="pnote">5 kV<sub>rms</sub> 隔離 · 1 秒主動放電去能</span></td>
+          <td><ul class="prot-list">
+            <li><b>德州儀器（TI）──</b> <i>LMI800PS 隔離型熱插拔保護控制器</i></li>
+            <li><b>博盛（Prosper 7712）──</b> <i>High-Voltage Hot-Swap MOSFET 系列</i></li>
+            <li><b>富鼎（8261）/ 強茂（2481）──</b> 中高壓保護 MOSFET</li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>TI：</b><i>LMI800PS</i>（整合 5 kV<sub>rms</sub> 安全隔離、湧浪箝位與 DISC 主動放電）</li>
+            <li><b>博盛（7712）：</b>托盤入口高壓熱插拔功率開關（Hot-Swap MOS）</li>
+            <li><b>德微（3675）：</b>800V～1,200V TVS 瞬態吸收二極體</li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>Littelfuse / Eaton：</b>托盤級快速直流熔斷器</li>
+            <li><b>國巨 / TDK：</b>主動放電電阻網路（安全消散電容殘留能量）</li>
+            <li><b>凡甲（3526）：</b>BLADE Type 大電流托盤進線端子</li>
+          </ul></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">五、產業升級本質與全球／台廠角色定位<span class="tag-en">VALUE EXPLOSION &amp; SUPPLY-CHAIN POSITIONING</span></h3>
+    <div class="grid rv l6-val" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))">
+      <div class="card" style="--cc:#b8863b"><span class="corner"></span>
+        <h4>1. 單櫃 Power IC 價值狂增 7.6 倍</h4><div class="tagline">54V $1.5 萬 → 800V $11.5 萬美元（onsemi 統計）</div>
+        <p>傳統 54V 架構單櫃 Power IC 產值僅約 <b>1.5 萬美元</b>；進入 800V 降壓架構後，導入高單價 1,200V SiC、高頻 GaN FET、多相隔離驅動與熱插拔控制 IC，單櫃產值狂飆至 <b>11.5 萬美元（暴增逾 7.6 倍）</b>。</p>
+        <div class="kd"><b>高值爆發點：</b>64:1 LLC 模組將每櫃 IBC 級轉換價值放大十倍以上，成為整條電力鏈半導體含量增速最快的環節。</div>
+      </div>
+      <div class="card" style="--cc:#2f7a5a"><span class="corner"></span>
+        <h4>2. SiC／GaN／Si 嚴格分層定局</h4><div class="tagline">各司其職的三代功率半導體材料階梯</div>
+        <p><b>碳化矽（SiC）</b>專吃 800V 直流輸入一次側高壓開關；<b>氮化鎵（GaN）</b>主導 64:1 LLC 與 800V→12V／50V 極致高頻諧振轉換（突破 <b>2,300 W/in³</b>）；<b>矽（Si）</b>退守 12V 以下最終微電壓級。</p>
+        <div class="kd"><b>密度紅利：</b>GaN 零反向恢復特性推動開關頻率跨入 MHz 時代，磁性元件體積壓縮 60% 以上。</div>
+      </div>
+      <div class="card" style="--cc:#c2683f"><span class="corner"></span>
+        <h4>3. 歐美 IDM 掌核心，台廠精準卡位五大環節</h4><div class="tagline">晶片歸歐美 IDM · 模組、代工、MOS、磊晶與被動歸台廠</div>
+        <p><b>歐美 IDM 獨佔核心：</b>Infineon（AI 電源營收由 7 億跳升至 <b>25 億歐元</b>）、TI、onsemi、Navitas 與 EPC 主導核心高壓 SiC／GaN 與控制 IC。</p>
+        <div class="kd"><b>台廠五大卡位：</b>① 模組整合：<b>台達電（2308）、光寶科（2301）</b>；② 代工／IC：<b>世界先進（5347）</b>GaN 代工、<b>立錡（Richtek）</b>入列 NVIDIA 名單；③ 中壓／熱插拔 MOS：<b>富鼎（8261）、強茂（2481）、博盛（7712）</b>；④ 磊晶材料：<b>嘉晶（3016）、漢磊（3707）</b>；⑤ 高頻被動：<b>禾伸堂（3026）</b>NP0 電容、<b>臺慶科（3357）</b>平面變壓器磁芯。</div>
+      </div>
+    </div>
+
+    <div class="callout rv l6-sum"><span class="cl-k">第 6 站總結</span>第 6 站透過「Vera Rubin 800V→50V 過渡層架」銜接「Kyber 64:1 LLC 板端一步直降」，正式拉開 <b>SiC 高壓輸入 × GaN 高頻諧振 × Si 低壓後級</b>的三代半導體分工序幕，推升單櫃 Power IC 產值暴增 <b>7.6 倍至 11.5 萬美元</b>；歐美 IDM 掌握核心晶片定價權，台灣供應鏈則憑藉 <b>Power Shelf 整合（台達、光寶）、GaN 代工與控制 IC（世界、立錡）、熱插拔 MOS 與磊晶（博盛、強茂、嘉晶）及高頻磁性／NP0 諧振電容（臺慶科、禾伸堂）</b>精準卡位高附加價值節點。</div>
+  </div>
   <div class="chainseg" data-seg="3"></div>
   <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="5">↑ Back to Grid to Chip</a></div>
 </section>
@@ -1686,7 +2164,7 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   <div class="lh rv">
     <div class="volt"><span>12V → 0.8V</span></div>
     <div class="lt"><div class="ln">STATION 7 · ON-BOARD POWER · VPD</div><h2>板上電源：IBC・VRM・電感・封裝</h2><div class="plain">最後一段：12V 降到 0.8V、幾千安培送進 GPU。</div></div>
-    <div class="lh-r"><div class="lk">DrMOS 20 → 50 顆</div><a class="gtc-link" href="#plab" data-back-gtc data-station="6">↑ Back to Grid to Chip</a></div>
+    <div class="lh-r"><div class="lk">DrMOS 20 → 50 顆</div><div class="lh-acts"><a class="deep-link" href="#L7-deep" data-deep-dive title="跳至 7.1 深度拆解">↓ Deep Dive</a><a class="comp-link" href="#L7-matrix" data-comp-view title="跳至第 7 站主／被動元件整併對照表">⊞ Component View</a><a class="gtc-link" href="#plab" data-back-gtc data-station="6">↑ Back to Grid to Chip</a></div></div>
   </div>
   <div class="lgrid rv">
     <div class="lbox what"><i>這一站做什麼</i>50V／12V 再經 <b>IBC</b>（中間匯流排轉換器）與多相 <b>VRM</b>（電壓調節模組）變成 GPU 要的 0.8V 級、數千安培。Vera Rubin 兩顆 GPU 周圍有超過 150 顆 PMIC 電源晶片，仍是「水平供電」（電源放在晶片旁邊）；下一代改成「垂直供電」VPD，電源模組直接墊在 GPU 下面。</div>
@@ -1695,7 +2173,156 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
     <div class="lbox who"><i>誰在做</i><div class="chips"><b>台廠</b><span class="twc">新聿科 7912</span><span class="twc">乾坤</span><span class="twc">臺慶科 3357</span><span class="twc">強茂 2481</span><span class="twc">富鼎 8261</span><span class="twc">矽力 6415</span><span class="twc">國巨 2327</span></div><div class="chips"><b>國際</b><span class="">Vicor</span><span class="">MPS</span><span class="">TI</span><span class="">EPC</span><span class="">Infineon</span><span class="">Empower</span><span class="">PulpoSemi</span></div></div>
   </div>
   <div class="lnews rv"><div class="nh"><span class="ntag">券商資料庫補充</span>板上電源：第二條解法與被動元件的用量階梯<span class="ncnt">8 則</span></div><ul class="nlist"><li><b>不升壓，也可以縮短路徑</b>MLCC 龍頭村田把電容整合進基板（<b>iPaS</b>）、供電改由<b>晶片正下方垂直進入</b>，<b>2027 年量產</b>。垂直供電（縮短路徑）與提高電壓（降低電流）是<b>兩條可以並行的路線</b>，不是二選一。<span class="nsrc">TechNews 2026/9/14</span></li><li><b>恆勁 6920：把功率元件埋進載板</b>團隊出身 IC 載板，客戶提供晶片、由恆勁<b>埋入載板</b>取代原本的導線架封裝。已發布產品中，一個 <b>DC-DC 體積縮小 80%、功率密度提高 3 倍</b>，另一個體積縮小 60%。<b>NVIDIA 公布的 14 家供應商中，恆勁合作超過 10 家</b>；月營收 1.5 億元；產能擴充一倍後<b>對應</b>月營收 3 億元（2026 年底），新設備到位後<b>對應</b> 3.5 億元（原文只說設備 2027 Q1 抵達、「全數到位後」才達標，未給到位時點）。⚠ 恆勁為興櫃股，2026 上半年每股盈餘 0.03 元。<span class="nsrc">法說會紀要 2026/9/11</span></li><li><b>信昌電 6173：MLCC 顆數階梯</b>高階 NP0 MLCC 單機用量：<b>A100 約 800～1,000 顆 → H100 增至 1,800～2,000 顆 → GB300 進一步到 3,000～5,000 顆</b>；<b>單一機櫃電源與備援系統可維持 3 萬～5 萬顆</b>。AI 電源營收占比 2026 Q1 6.5% → Q2 9.2% → Q3 估 12% → Q4 估 16%（<b>公司簡報估值</b>，國泰轉述）；2027 年 800V 架構下規格往更高容量與耐壓升級。<span class="nsrc">國泰證期 2026/9/10</span></li><li><b>同欣電 6271／禾伸堂 3026</b>同欣電<b>切入高壓直流陶瓷基板</b>、開發氮化矽等高導熱材料（線寬可達 20 微米），新一代 AI 基板 2026 下半年量產、<b>月出貨規模已達約 20 萬片</b>；禾伸堂在客製化高階 NP0 MLCC 市占領先，同步切入<b>機櫃 BBU 備援電池模組</b>供應鏈。<span class="nsrc">康和 2026/9/15、投資快訊 2026/9/16</span></li><li class="bsn"><b>供電相數 19 → 31 相</b>國票估：GB300 到 Vera Rubin，單顆 GPU <b>1,400W → 2,300W</b>，以單相 DrMOS 輸出 70～80A 計，供電相數由 <b>19 相增到 31 相</b>，每相各配一組 DrMOS 與電感。⚠ 本站前段的 20→50 顆是 ROHM 口徑。<span class="nsrc">國票 2026/9/29（德微報告）</span></li><li class="bsn"><b>垂直供電的上線順序</b>摩根大通：垂直供電把電源元件、SOCAMM 與電容移到晶片板背面，水冷板要改雙面，預期先用在 <b>AWS Trainium3（2026 Q3～Q4 量產）與 AMD MI450</b>，NVIDIA 排在 <b>Rubin Ultra</b>（可能 2027 下半年量產）。<span class="nsrc">摩根大通 2026/9/30</span></li><li class="bsn"><b>電流往 3,000A 走</b>Vicor 觀點<span class="cit">（EE Times Taiwan 報導）</span>：AI 加速器核心電壓降到 0.6～0.8V，電流由 1,000A 升到 <b>1,500～3,000A 以上</b>；800V→48V、800V→12V 兩條路徑<b>仍在競爭</b>。⚠ 垂直供電會和小晶片架構搶重佈線層資源。<span class="nsrc">EE Times Taiwan 2026/9/18（媒體，Vicor 觀點）</span></li><li class="bsn"><b>一櫃 44 萬顆 MLCC</b>國泰證期整理：國巨口徑 GB200／300 <b>單櫃 MLCC 逾 44 萬顆</b>；新廠多要到 <b>2027 年後</b>才開出，2026 Q4 漲價由通路擴散到直接客戶。電感也跟上：AI 需求擴散到國巨的 TOKIN 電感，TDK 評估大規模投資電感。<span class="nsrc">國泰證期 2026/9/29</span></li></ul></div>
-  
+  <div class="l7-deep rv" id="L7-deep">
+    <h3 class="sub">第 7 站深度拆解：千安培微電壓極限、垂直供電 VPD 與被動元件乘數效應<span class="tag-en">STATION 7 DEEP DIVE · ON-BOARD POWER &amp; VPD</span></h3>
+    <p class="lede" style="margin-top:2px">從 13.8kV 電網一路降壓至此，電力已轉為 12V 或 50V 中繼電壓；第 7 站 <b>板上電源（IBC・VRM・電感・封裝／垂直供電 VPD）</b>在主機板上完成<b>「最後一哩路微電壓轉換（12V／50V → 0.8V）」</b>。此階段不再面對高壓電弧風險，而是直面全鏈路中最極端的<b>「千安培大電流與 <i>I</i>²<i>R</i> 熱損耗物理極限」</b>。</p>
+
+    <h3 class="sub">一、這一階段的「做工」如何理解（三大極端物理與架構機制）<span class="tag-en">SUB-1V PHYSICS &amp; VPD ARCHITECTURE</span></h3>
+    <div class="ampgrid rv l7-mech">
+      <div class="ampbox">
+        <div class="an">1</div>
+        <div class="at">千安培級極限電流與 d<i>i</i>/d<i>t</i> 瞬態做工</div>
+        <p>單顆 GPU 功耗突破 <b>2kW 以上</b>，在次 1V（Sub-1V）核心工作電壓下電流高達 <b>1,000A～2,000A+</b>。LLM 權重計算引發極劇烈電流階躍（高 d<i>i</i>/d<i>t</i>），轉換器須在<b>微秒級瞬間吐出數千安培電流</b>，否則瞬間壓降（Voltage Droop）將直接導致晶片當機。</p>
+      </div>
+      <div class="ampbox">
+        <div class="an">2</div>
+        <div class="at">多相交錯並聯做工（Multiphase Regulation）</div>
+        <p>單一降壓迴路絕無可能承受數千安培熱負荷，必須採用<b>多相數位 VRM</b> 將總電流平均分攤給 <b>16 相至 32 相以上</b>的功率級（Power Stage）交錯開關，並隨運算負載動態增減相數（Phase Shedding）以維持高轉換效率。</p>
+      </div>
+      <div class="ampbox">
+        <div class="an">3</div>
+        <div class="at">架構革命：由「水平供電」轉向「垂直供電（VPD）」</div>
+        <p>傳統水平供電（Lateral Delivery）在破千安培電流下，短短數公分 PCB 銅箔即產生無法承受的 <i>I</i>²<i>R</i> 熱損，且 GPU 四周已被 HBM 記憶體塞滿無處走線。次世代 <b>VPD 垂直供電</b>將供電模組與電容埋入基板或置於晶片正下方垂直給電，將實體路徑<b>縮短 90% 以上</b>。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">二、哪些裝置設備擔負起工作（3 大核心板端供電模組）<span class="tag-en">3 CORE ON-BOARD MODULES</span></h3>
+    <div class="grid rv l7-devs" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
+      <div class="card" style="--cc:#b8863b"><span class="corner"></span>
+        <h4>1. 多相數位控制器</h4><div class="tagline">Multiphase Digital PWM Controller · 板端供電大腦</div>
+        <p><b>運作方式：</b>精準偵測 GPU 核心電壓微幅波動，高速動態指派 16～32+ 相功率級的開關時序與相數切換，決定微秒級瞬態響應精度。</p>
+        <div class="kd"><b>代表供應商：</b>MPS 芯源系統（MPWR，全球 AI 伺服器市佔領先）、Infineon、Renesas。</div>
+      </div>
+      <div class="card" style="--cc:#c2683f"><span class="corner"></span>
+        <h4>2. 智慧功率級模組（DrMOS）</h4><div class="tagline">Smart Power Stage · 緊鄰 GPU 的大電流輸出陣列</div>
+        <p><b>運作方式：</b>將閘極驅動 IC 與上下橋 MOSFET 高度整合封裝；單顆 GPU 周邊圍繞 <b>20 → 50 顆 DrMOS</b>，直接執行最終微電壓降壓與千安培級大電流輸出。</p>
+        <div class="kd"><b>代表供應商：</b>MPS、Infineon、ROHM、Renesas。</div>
+      </div>
+      <div class="card" style="--cc:#2f7a5a"><span class="corner"></span>
+        <h4>3. 垂直供電模組與先進基板（VPD）</h4><div class="tagline">VPD Modules &amp; Embedded Substrate · 縮短 90% 路徑</div>
+        <p><b>運作方式：</b>高密度微型供電模組與內埋式電容直接安裝於處理器封裝載板下方或內部，從晶片底部垂直打線供電，繞開 HBM 走線擁塞並消除 PCB 銅損。</p>
+        <div class="kd"><b>代表方案：</b>Vicor（VICR，VPD 先驅）、Murata 村田（<i>iPaS</i> 基板整合電容技術，預計 2027 年量產）。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">三、主動與被動元件深度拆解及乘數升級機會<span class="tag-en">ACTIVE &amp; PASSIVE COMPONENT BREAKDOWN</span></h3>
+    <div class="ampgrid rv l7-comp">
+      <div class="ampbox">
+        <div class="an">A</div>
+        <div class="at">主動元件（Active Components）── 顆數翻倍與多軌獨立控制</div>
+        <ul class="prot-list">
+          <li><b>低壓大電流 MOSFET／DrMOS 顆數翻倍：</b>在 800V 帶動的單櫃功率攀升下，每顆 GPU 配置的 DrMOS 數量由過去 <b>20 顆大幅擴增至 50 顆</b>。</li>
+          <li><b>多端點獨立供電控制晶片：</b>供電架構由單一 VRM 轉向 <b>CPU、GPU、NPU、HBM 各自獨立供電軌（Rails）</b>控制，帶動各端點電源管理 IC 與保護晶片用量成倍放大。</li>
+        </ul>
+      </div>
+      <div class="ampbox">
+        <div class="an">B</div>
+        <div class="at">被動元件與特殊材料（Passive Components）── 瞬態響應與用量乘數</div>
+        <ul class="prot-list">
+          <li><b>電感穿插調節器（TLVR, Trans-Inductor Voltage Regulator）：</b>將各相電感次級繞組串聯，任一相負載突增時所有相位電感瞬間「聯動」供電，極大化 d<i>i</i>/d<i>t</i> 瞬態響應，成為 AI 伺服器主板最昂貴的升級磁性元件（臺慶科 3357、乾坤）。</li>
+          <li><b>板端高密度 TVS 防護陣列：</b>晶片端點獨立供電後，為防止微小突波擊穿昂貴 AI 晶片，單機 TVS 保護元件用量<b>暴增 4～8 倍以上</b>（德微 3675）。</li>
+          <li><b>內埋式被動元件基板（iPaS）與海量 MLCC：</b>VPD 須導入村田 <i>iPaS</i> 等高階載板整合電容技術；為平滑數千安培漣波，單一機櫃去耦陶瓷電容（MLCC）用量高達<b>數十萬顆</b>（國巨 2327）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 id="L7-matrix" class="sub">四、第 7 站設備：供應商、實際產品與主／被動元件整併對照表<span class="tag-en">CONSOLIDATED STATION 7 DEVICE &amp; COMPONENT MATRIX</span></h3>
+    <table class="tbl wrapall protbl rv l7-tbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>設備／零組件（第 7 站板上電源）<br><i class="sm">Equipment / Component</i></th>
+          <th>主要供應商與實際產品／技術<br><i class="sm">Consolidated Supplier &amp; Actual Product</i></th>
+          <th>應用的主動元件與供應商<br><i class="sm">Active Components &amp; Key Suppliers</i></th>
+          <th>應用的被動元件與供應商<br><i class="sm">Passive Components &amp; Key Suppliers</i></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><b>多相數位控制器與功率級</b><br>Controller &amp; DrMOS<span class="pnote">16～32+ 相交錯控制 · 每 GPU 達 50 顆 DrMOS</span></td>
+          <td><ul class="prot-list">
+            <li><b>MPS 芯源系統（美 MPWR）──</b> AI 伺服器電源管理方案（全球市佔領先）</li>
+            <li><b>Infineon、Renesas ──</b> VRM 數位控制器與大電流 DrMOS</li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>MPS（MPWR）：</b>高頻數位多相控制器（企業數據部門單季營收 <b>5.06 億美元、年增 164.6%</b>）</li>
+            <li><b>ROHM / Infineon：</b>DrMOS 模組（每顆 GPU 用量增至 50 顆）</li>
+          </ul></td>
+          <td>（控制器周邊配套之精密回授電阻與高頻濾波 MLCC）</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><b>垂直供電模組與先進基板</b><br>VPD Modules<span class="pnote">晶片正下方垂直供電 · 路徑縮短 90%</span></td>
+          <td><ul class="prot-list">
+            <li><b>Vicor（美 VICR）──</b> 垂直供電模組先驅代表</li>
+            <li><b>Murata（村田）──</b> <i>iPaS</i> 基板整合電容技術</li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>Vicor：</b>高密度封裝功率轉換 IC</li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>Murata：</b><i>iPaS</i> 內埋式基板電容（將電容直接整合進基板，供電由晶片正下方垂直進入，預計 2027 年量產）</li>
+          </ul></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><b>板端瞬態保護陣列</b><br>On-board TVS Protection<span class="pnote">多軌獨立供電帶動用量成長 4～8 倍</span></td>
+          <td><ul class="prot-list">
+            <li><b>德微（台 3675）──</b> 高階 TVS 瞬態電壓抑制器</li>
+          </ul></td>
+          <td><ul class="prot-list">
+            <li><b>德微（3675）：</b>多端點高功率 TVS 保護陣列（受惠 CPU／GPU／HBM 獨立供電，需求可望成長 4～8 倍）</li>
+          </ul></td>
+          <td>（TVS 配套之穩壓二極體與去耦網路）</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><b>高頻磁性元件與電容</b><br>TLVR &amp; MLCCs<span class="pnote">單櫃去耦 MLCC 達數十萬顆級距</span></td>
+          <td><ul class="prot-list">
+            <li><b>臺慶科（台 3357）、乾坤 ──</b> TLVR 電感與大電流功率電感</li>
+            <li><b>國巨（台 2327）──</b> AI 伺服器級高容 MLCC</li>
+          </ul></td>
+          <td>（純被動元件層）</td>
+          <td><ul class="prot-list">
+            <li><b>臺慶科 / 乾坤：</b>TLVR 耦合電感（極大化 d<i>i</i>/d<i>t</i> 瞬態響應能力）</li>
+            <li><b>國巨（2327）：</b>超大用量去耦 MLCC 陣列</li>
+          </ul></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">五、產業升級本質與商業價值機會<span class="tag-en">VALUE EXPLOSION &amp; TAIWAN MULTIPLIER</span></h3>
+    <div class="grid rv l7-val" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))">
+      <div class="card" style="--cc:#b8863b"><span class="corner"></span>
+        <h4>1. Power IC 價值引爆（單櫃飆至 11.5 萬美元）</h4><div class="tagline">54V $1.5 萬 → 800V $11.5 萬（+7.6 倍）</div>
+        <p>為精準駕馭 1,000A 以上微電壓核心電流，大量導入高單價多相數位控制器與 DrMOS，推升單櫃 Power IC 產值由 <b>1.5 萬美元暴增 7.6 倍至 11.5 萬美元</b>。</p>
+        <div class="kd"><b>龍頭財報印證：</b>MPS（MPWR）2026 Q3 企業數據部門單季營收高達 <b>5.06 億美元、年增 164.6%</b>，直接驗證板端高值放量。</div>
+      </div>
+      <div class="card" style="--cc:#2f7a5a"><span class="corner"></span>
+        <h4>2. 兩條平行解法：「提高電壓」×「縮短路徑」</h4><div class="tagline">800V 壓低幹線電流 · VPD 消滅板端銅箔距離</div>
+        <p>面對電流物理牆，第 4～6 站採取<b>「提高電壓至 800V」</b>壓低幹線電流；第 7 站則走並行的第二條路：<b>「垂直供電 VPD」</b>，透過村田 <i>iPaS</i> 等技術從晶片正下方直供電力。</p>
+        <div class="kd"><b>互補非替代：</b>800V 解決機櫃級輸電損耗，VPD 解決封裝級 PCB 銅箔損耗與 HBM 佈線擁塞，兩者並行演進。</div>
+      </div>
+      <div class="card" style="--cc:#c2683f"><span class="corner"></span>
+        <h4>3. 台廠機會：被動與保護元件的乘數效應</h4><div class="tagline">歐美 IDM 握核心 IC · 台廠吃下倍數級用量紅利</div>
+        <p>板端多相控制器與 DrMOS 核心高度集中於歐美 IDM 巨頭（MPS、Infineon、Vicor）；台廠則在<b>高階磁性、MLCC 與瞬態防護</b>展現最強用量槓桿。</p>
+        <div class="kd"><b>台廠三大乘數贏家：</b><b>臺慶科（3357）／乾坤</b>（TLVR 耦合電感單價與用量雙倍增）、<b>國巨（2327）</b>（單櫃數十萬顆去耦 MLCC）、<b>德微（3675）</b>（多軌獨立供電帶動板端 TVS 翻 <b>4～8 倍</b>）。</div>
+      </div>
+    </div>
+
+    <div class="callout rv l7-sum"><span class="cl-k">第 7 站總結</span>第 7 站直面 0.8V 千安培級電流與微秒 d<i>i</i>/d<i>t</i> 瞬態考驗，與前段 800V 升壓形成互補的<b>「縮短路徑（VPD＋iPaS）」</b>解法。高階多相控制器與 DrMOS 價值爆發由 <b>MPS、Infineon、Vicor</b> 領銜，而每顆 GPU 獨立供電軌數倍增，則為台灣供應鏈在 <b>TLVR 電感（臺慶科、乾坤）、高容去耦 MLCC（國巨）與板端 TVS 陣列（德微）</b>打開結構性的乘數成長空間。</div>
+  </div>
   <div class="chainseg" data-seg="7"></div>
   <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="6">↑ Back to Grid to Chip</a></div>
 </section>
@@ -2417,6 +3044,190 @@ a.btn-gtc:hover{background:var(--copper-d);border-color:var(--copper-d);color:#f
   </div>
 </section>
 
+<!-- ══════════ 08 · G ══════════ -->
+<section id="comp">
+  <div class="ch-head rv">
+    <div class="ch-no">G</div>
+    <div class="ch-tt"><div class="en">COMPONENT-LEVEL STUDY · ACTIVE &amp; PASSIVE SUPPLY PANORAMA</div><h2>從電網到晶片：800V HVDC 主／被動元件、對應設備與供應商全景</h2></div>
+    <a class="gtc-link" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a>
+  </div>
+  <p class="lede">當 AI 運算機櫃功耗由百千瓦（kW）邁向兆瓦（MW）級，傳統 54V 直流與中低壓交流遭遇不可逆的電氣物理極限。資料中心轉向 800V HVDC 不只是系統拓撲重組，更在底層對電子零組件發動規格重寫革命。本章依據最新產業查證與實測技術資料，從<b>主動元件（Active）</b>與<b>被動元件（Passive）</b>雙視角橫向對照 <b>Station 1 至 Station 8</b> 的對應核心設備與供應商商機，協助讀者直接交叉核對各站零組件升級價值。</p>
+
+  <h3 class="sub">一、800V HVDC 電力革命與零組件演進的物理邊界<span class="tag-en">PHYSICAL BOUNDARIES &amp; ROLLOUT CADENCE</span></h3>
+  <div class="ampgrid rv">
+    <div class="ampbox">
+      <div class="an">1</div>
+      <div class="at">梯次導入節奏與 TCO 降本目標</div>
+      <p>800 VDC 全面規模量產預計於 <b>2027 年</b>與 NVIDIA Kyber 世代同步落地，支援 <b>1 MW</b> 高密度運算機櫃並使整體擁有成本（TCO）最多降低 <b>30%</b>：<b>2026H2</b> 由 660kW 集中電源櫃打頭陣 → <b>2027 Q3</b> 推進至 2MW 列級電源中心（Row Power Center）→ <b>2029 年前後</b>逐步實現 SST 與廠區級 Power Block 部署。</p>
+    </div>
+    <div class="ampbox">
+      <div class="an">2</div>
+      <div class="at">無過零點滅弧與 <i>V</i> = <i>L</i> · (d<i>i</i>/d<i>t</i>) 反電動勢</div>
+      <p>直流無自然過零點，短路電弧持續燃燒，迫使保護開關全面「半導體化」，於微秒（μs）至數百奈秒完成無弧切斷。極速切斷引發極端 <b>d<i>i</i>/d<i>t</i></b>：</p>
+      <div class="comp-eq"><i>V</i> = <i>L</i> · (d<i>i</i> / d<i>t</i>)</div>
+      <p>僅 <b>1 nH</b> 雜散電感遇 <b>12 A/ns</b> 電流瞬變即感應出 <b>12 V</b> 破壞性突波，大幅拉升高能 MOV、TVS 與高壓緩衝電容的動態耐量門檻。</p>
+    </div>
+    <div class="ampbox">
+      <div class="an">3</div>
+      <div class="at">浮地安規對稱倍增（±400V / 800V）</div>
+      <p>800V 系統採取雙極性（±400V）或單極性<b>浮地安規（Floating Ground）</b>，要求正負兩極均須對稱配置斷路與熔斷保護元件，直接推升每座機櫃的高壓熔斷器與磁吹接觸器配置用量。</p>
+    </div>
+    <div class="ampbox">
+      <div class="an">4</div>
+      <div class="at">機櫃內材料階梯與垂直供電（VPD）</div>
+      <p>800V 直降至次 1V（Sub-1V）的懸殊降壓比促使高頻軟開關 <b>LLC 諧振拓撲</b>取代硬切換，確立 <b>SiC（高壓側）／GaN（高頻諧振側）／Si（低壓側）</b>分工；晶片端破千安培電流與 HBM 空間擠壓則迫使水平供電轉向 <b>VPD 垂直供電</b>、<b>TLVR 雙繞組耦合電感</b>與內埋電容載板。</p>
+    </div>
+  </div>
+
+  <h3 id="comp-master" class="sub">二、全鏈路主／被動零組件、對應設備與查證商用產品主對照大表<span class="tag-en">MASTER MATRIX · 41 COMPONENTS · STATIONS 1–8</span></h3>
+  <p class="lede" style="margin-top:2px">系統化梳理 Station 1 至 Station 8 共 <b>41 項</b>核心零組件（18 項主動元件、23 項被動元件），可依「主動／被動屬性」、「站別」或「供應商／型號關鍵字」即時交叉篩選核對商機。</p>
+
+  <div class="comp-bar rv" id="compBar">
+    <div class="comp-row" role="group" aria-label="零組件屬性篩選">
+      <span class="comp-lbl">屬性篩選</span>
+      <button type="button" class="cf-btn on" data-type="all">全部（41）</button>
+      <button type="button" class="cf-btn" data-type="active">主動元件 Active（18）</button>
+      <button type="button" class="cf-btn" data-type="passive">被動元件 Passive（23）</button>
+    </div>
+    <div class="comp-row" role="group" aria-label="站別篩選">
+      <span class="comp-lbl">歸屬站別</span>
+      <button type="button" class="cs-btn on" data-st="all">全 8 站</button>
+      <button type="button" class="cs-btn" data-st="1">St. 1</button>
+      <button type="button" class="cs-btn" data-st="2">St. 2</button>
+      <button type="button" class="cs-btn" data-st="3">St. 3</button>
+      <button type="button" class="cs-btn" data-st="4">St. 4</button>
+      <button type="button" class="cs-btn" data-st="5">St. 5</button>
+      <button type="button" class="cs-btn" data-st="6">St. 6</button>
+      <button type="button" class="cs-btn" data-st="7">St. 7</button>
+      <button type="button" class="cs-btn" data-st="8">St. 8</button>
+    </div>
+    <div class="comp-search-wrap">
+      <input type="search" id="compSearch" class="comp-search" placeholder="交叉查詢：輸入供應商、股號、元件或設備（如 台達電、松川、臺慶科、SiC、TLVR、SSCB）" aria-label="交叉查詢主被動元件主表">
+      <span class="comp-cnt" id="compCnt">顯示 41 / 41 項</span>
+      <button type="button" class="comp-reset" id="compReset">重設篩選</button>
+    </div>
+  </div>
+
+  <table class="tbl wrapall protbl comp-tbl rv" id="compMasterTbl">
+    <thead>
+      <tr>
+        <th style="width:9%">零組件屬性</th>
+        <th style="width:16%">零組件類別與名稱</th>
+        <th style="width:12%">歸屬站別</th>
+        <th style="width:16%">對應核心裝置設備</th>
+        <th style="width:24%">工程角色與核心物理機制</th>
+        <th style="width:23%">主要供應商與已查證商用型號／系列</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-type="active" data-st="1"><td><span class="ctag act">主動元件</span></td><td><b>電化學燃料電池催化單元 (SOFC Stacks)</b></td><td><span class="cst">Station 1</span><span class="cst-sub">電網進線／自備電力</span></td><td>固態氧化物燃料電池系統 (SOFC Power Server)</td><td>燃燒天然氣透過高溫電化學反應直接產生 800V 直流電，跳過多次 AC/DC 損耗，90 天快速通電供電</td><td>Bloom Energy、高力 (8996，反應爐熱交換代工)、康舒 (6282，電源模組)</td></tr>
+      <tr data-type="passive" data-st="1"><td><span class="ctag pas">被動元件</span></td><td><b>氧化鋅突波避雷器 (Metal-Oxide Surge Arrester)</b></td><td><span class="cst">Station 1</span><span class="cst-sub">電網進線／自備電力</span></td><td>中壓進線併網與防雷設備 (MV Switchgear)</td><td>利用氧化鋅電阻非線性特性吸收 13.8kV～34.5kV 電網雷擊與開關切換引發的巨大瞬態過電壓</td><td>Siemens Energy、ABB、Eaton、中興電 (1513)</td></tr>
+      <tr data-type="passive" data-st="2"><td><span class="ctag pas">被動元件</span></td><td><b>電力變壓器矽鋼片鐵芯與絕緣油</b></td><td><span class="cst">Station 2</span><span class="cst-sub">變壓重電開關</span></td><td>電力與配電變壓器 (Power/Distribution Transformer)</td><td>電磁感應初級降壓，將 13.8kV～34.5kV 中壓交流階躍降為 480V/415V 工頻交流</td><td>華城 (1519)、士電 (1503)、中興電 (1513)、Eaton、Hitachi Energy</td></tr>
+      <tr data-type="active" data-st="2"><td><span class="ctag act">主動元件</span></td><td><b>數位保護電驛控制器 (Digital Protective Relay / IED)</b></td><td><span class="cst">Station 2</span><span class="cst-sub">變壓重電開關</span></td><td>氣體絕緣開關設備 (GIS)、主配電盤 (Switchboard)</td><td>即時監控中壓交流電網短路與工頻故障，毫秒級運算並發送跳脫訊號驅動斷路器開關</td><td>中興電 (1513)、ABB、Siemens Energy、Eaton</td></tr>
+      <tr data-type="passive" data-st="2"><td><span class="ctag pas">被動元件</span></td><td><b>六氟化硫 (SF6) 氣室與滅弧金屬柵片</b></td><td><span class="cst">Station 2</span><span class="cst-sub">變壓重電開關</span></td><td>氣體絕緣開關設備 (GIS, 161kV/34.5kV)</td><td>封閉氣體環境下提供極高絕緣強度，迅速熄滅工頻大電流交流電弧，保護主幹電網</td><td>中興電 (1513，台電體系市占約 80%、非台電約 65%，唯一 345kV 認證廠，已入列台積電亞利桑那二期供應鏈)、士電 (1503)、ABB</td></tr>
+      <tr data-type="active" data-st="3"><td><span class="ctag act">主動元件</span></td><td><b>1,700V～3.3kV SiC 功率模組</b></td><td><span class="cst">Station 3</span><span class="cst-sub">整流器／SST</span></td><td>MW 級集中整流器、固態變壓器 (SST)</td><td>高壓中壓交直流轉換，支援高頻開關以極小化磁性元件體積與損耗；SST 規模部署預計約在 2029 年</td><td>Infineon (CoolSiC™)、Wolfspeed、STMicro、台達電 (2308，SST 工程驗證樣機)</td></tr>
+      <tr data-type="active" data-st="3"><td><span class="ctag act">主動元件</span></td><td><b>高 CMTI 高速隔離閘極驅動 IC</b></td><td><span class="cst">Station 3</span><span class="cst-sub">整流器／SST</span></td><td>集中整流模組、SST 高頻隔離級</td><td>承受大於 100 kV/μs 共模暫態抗干擾，精準控制高壓高頻 SiC 橋臂切換</td><td>Texas Instruments (TI UCC217xx 系列)、Infineon (EiceDRIVER™)、ADI</td></tr>
+      <tr data-type="passive" data-st="3"><td><span class="ctag pas">被動元件</span></td><td><b>高頻共模／差模扼流圈 (EMI Chokes)</b></td><td><span class="cst">Station 3</span><span class="cst-sub">整流器／SST</span></td><td>整流器 AC 輸入端 EMI 濾波器</td><td>抑制三相高壓高頻開關切換產生的傳導電磁干擾與電網污染（屬濾波元件，不具短路斷開功能）</td><td>臺慶科 (3357)、TDK、Murata、台達電 (乾坤)</td></tr>
+      <tr data-type="passive" data-st="3"><td><span class="ctag pas">被動元件</span></td><td><b>半導體超快速熔斷器 (High-Speed Fuse)</b></td><td><span class="cst">Station 3</span><span class="cst-sub">整流器／SST</span></td><td>整流器與 SST 直流輸出端保護</td><td>具備極低熔化熱能積分（<i>I</i>²<i>t</i>），在整流橋臂擊穿直通瞬間快速熔斷以保護昂貴的碳化矽開關模組</td><td>Mersen (Protistor® 系列)、Eaton (Bussmann 系列)、Littelfuse</td></tr>
+      <tr data-type="active" data-st="4"><td><span class="ctag act">主動元件</span></td><td><b>固態斷路器功率開關 (SiC MOSFET / SiC JFET)</b></td><td><span class="cst">Station 4</span><span class="cst-sub">直流匯流排與保護</span></td><td>固態斷路器 (SSCB, Solid-State Circuit Breaker)</td><td>核心主開關，在數千安培 800V 母線上實現微秒級（μs）完全無弧切斷短路電流</td><td>ABB (SACE Infinitus，全球首款獲 IEC 60947-2 認證，可訂購規格達 2,500A)、Infineon 提供 SiC JFET 搭配 SolarEdge 共同開發中（目前無量產時程）</td></tr>
+      <tr data-type="active" data-st="4"><td><span class="ctag act">主動元件</span></td><td><b>800V～1,200V 瞬態電壓抑制二極體 (TVS Diode)</b></td><td><span class="cst">Station 4</span><span class="cst-sub">直流匯流排與保護</span></td><td>瞬態電壓抑制模組 (SPD)、匯流排過壓防護</td><td>奈秒級（ns）受控雪崩擊穿，將母線切換暫態與寄生反電動勢高壓突波箝位在安全耐壓閾值內</td><td>德微 (3675 / Diodes，800VDC 產品已有，1000V/1200V 布局中，8kW TVS 由亞昕開發中)、Littelfuse</td></tr>
+      <tr data-type="passive" data-st="4"><td><span class="ctag pas">被動元件</span></td><td><b>高能金屬氧化物壓敏電阻 (High-Energy MOV)</b></td><td><span class="cst">Station 4</span><span class="cst-sub">直流匯流排與保護</span></td><td>固態斷路器 (SSCB)、高壓配電箱 (PDB)</td><td>並聯於固態開關兩端，吸收開關在微秒內驟斷大電流時母線寄生電感釋放的巨大能量（½<i>L</i><i>I</i>²）</td><td>Littelfuse、TDK、Panasonic</td></tr>
+      <tr data-type="passive" data-st="4"><td><span class="ctag pas">被動元件</span></td><td><b>高壓直流快速熔斷器 (HVDC Fast Fuses)</b></td><td><span class="cst">Station 4</span><span class="cst-sub">直流匯流排與保護</span></td><td>直流母線槽 (Busway)、電源櫃進線箱</td><td>純被動實體屏障；800V 浮地系統正負極對稱配置，利用二氧化矽石英砂熔融成玻璃態滅弧</td><td>Eaton (已推出 800VDC 15～20A 產品)、Littelfuse (已推出 800VDC 40～50A 產品)；600A～1,000A 母線級規格尚待公開規格書進一步證實</td></tr>
+      <tr data-type="passive" data-st="4"><td><span class="ctag pas">被動元件</span></td><td><b>磁吹永久磁鐵與陶瓷滅弧柵片</b></td><td><span class="cst">Station 4</span><span class="cst-sub">直流匯流排與保護</span></td><td>磁吹高壓直流接觸器 (HVDC Contactor)</td><td>利用永久磁鐵產生的勞侖茲力將直流電弧強行拉長並吹入陶瓷柵片，提供 100% 物理金屬隔離</td><td>松川精密 (7788，單價約為傳統交流繼電器的 20～30 倍，每櫃用量約 12～28 顆，單櫃產值增約 198%，225A 小量出貨)、TE Connectivity、ABB</td></tr>
+      <tr data-type="passive" data-st="4"><td><span class="ctag pas">被動元件</span></td><td><b>氣密充氣腔體 (H₂/N₂ 陶瓷密封)</b></td><td><span class="cst">Station 4</span><span class="cst-sub">直流匯流排與保護</span></td><td>磁吹高壓直流接觸器 (HVDC Contactor)</td><td>陶瓷腔體加壓充填高導熱氫氮混合氣體，杜絕氧氣氧化並顯著提升接點開關之絕緣擊穿電壓</td><td>松川精密 (7788)、TE Connectivity</td></tr>
+      <tr data-type="passive" data-st="4"><td><span class="ctag pas">被動元件</span></td><td><b>毫歐級精密檢流電阻 (Current Shunt)</b></td><td><span class="cst">Station 4</span><span class="cst-sub">直流匯流排與保護</span></td><td>固態斷路器 (SSCB)、智慧 PDU</td><td>具備超低阻值與低溫漂特性（Low TCR），提供即時微秒級母線短路電流採樣訊號</td><td>Vishay (WSKP / WSL 系列)、國巨 (2327)</td></tr>
+      <tr data-type="passive" data-st="4"><td><span class="ctag pas">被動元件</span></td><td><b>長短針機械端子 (HVIL Interlock Pins)</b></td><td><span class="cst">Station 4</span><span class="cst-sub">直流匯流排與保護</span></td><td>高壓互鎖連接器、Power Whip 線纜束</td><td>機械長短針結構：訊號短針先斷開並在毫秒級搶先向上游發出去能信號，杜絕帶載插拔電弧</td><td>貿聯-KY (3665)、TE Connectivity、Amphenol、良維 (6290)</td></tr>
+      <tr data-type="active" data-st="5"><td><span class="ctag act">主動元件</span></td><td><b>1,200V PFC 碳化矽開關 (SiC MOSFET)</b></td><td><span class="cst">Station 5</span><span class="cst-sub">800V 電源櫃 Sidecar</span></td><td>AC/DC 集中電源模組 (18.3kW～30kW PSU)</td><td>執行三相 AC 直轉 800V DC 高頻功率因數校正，1MW 電源櫃配置量推估約達 408 顆開關</td><td>Infineon (CoolSiC™)、Wolfspeed、onsemi、台達電 (2308)、光寶科 (2301)</td></tr>
+      <tr data-type="active" data-st="5"><td><span class="ctag act">主動元件</span></td><td><b>數位電源控制器 (Digital Power DSP)</b></td><td><span class="cst">Station 5</span><span class="cst-sub">800V 電源櫃 Sidecar</span></td><td>Power Shelf 系統主控板、PSU 模組</td><td>執行多相交錯 PFC 演算法、LLC 諧振調頻與多模組主動數位均流控制</td><td>Texas Instruments (C2000™ 系列)、Microchip (dsPIC® 系列)</td></tr>
+      <tr data-type="active" data-st="5"><td><span class="ctag act">主動元件</span></td><td><b>高壓電池管理採樣晶片 (BMS AFE IC)</b></td><td><span class="cst">Station 5</span><span class="cst-sub">800V 電源櫃 Sidecar</span></td><td>機架級 800V/±400V BBU 鋰電池層架</td><td>監控直掛 800V 母線之高壓鋰電池芯電壓、電流與溫度，預防熱失控與電壓失衡</td><td>Analog Devices (ADI LTC68xx 系列)、Texas Instruments (BQ796xx 系列)</td></tr>
+      <tr data-type="active" data-st="5"><td><span class="ctag act">主動元件</span></td><td><b>高壓熱插拔功率開關 (Hot-Swap MOS)</b></td><td><span class="cst">Station 5</span><span class="cst-sub">800V 電源櫃 Sidecar</span></td><td>BBU 充放電模組、抽屜式電池保護板</td><td>提供 800V 母線接入軟啟動受控限流與雙向充放電短路快速隔離</td><td>博盛 (7712)、Infineon (OptiMOS™)、onsemi</td></tr>
+      <tr data-type="passive" data-st="5"><td><span class="ctag pas">被動元件</span></td><td><b>牛角型鋁電解電容 (Snap-in Aluminum Electrolytic Cap)</b></td><td><span class="cst">Station 5</span><span class="cst-sub">800V 電源櫃 Sidecar</span></td><td>18.3kW 高功率液冷 PSU 模組</td><td>單模組電容槽提供約 1,200 J 總儲能（其中 20ms 全載維持時間理論計算需約 366 J）</td><td>金山電 (8042，AI 占營收約 50%，Q1 EPS 2.17 元、毛利率 22%，切入 GB300 供應鏈)、Nichicon、Nippon Chemi-Con</td></tr>
+      <tr data-type="passive" data-st="5"><td><span class="ctag pas">被動元件</span></td><td><b>高壓 Class 1 (C0G/NP0) 諧振 MLCC</b></td><td><span class="cst">Station 5</span><span class="cst-sub">800V 電源櫃 Sidecar</span></td><td>三相高頻 LLC 諧振轉換電路</td><td>承受高頻高電壓 AC 紋波，具備極低介質損耗（Low ESR/ESL）與高溫穩定性</td><td>禾伸堂 (3026)、Murata、TDK、國巨 (2327)</td></tr>
+      <tr data-type="passive" data-st="5"><td><span class="ctag pas">被動元件</span></td><td><b>雙電層超級電容器單體 (EDLC Cells)</b></td><td><span class="cst">Station 5</span><span class="cst-sub">800V 電源櫃 Sidecar</span></td><td>超級電容儲能櫃 (CBU Shelf)</td><td>超低內阻與高功率密度，在 1 毫秒內放電頂住 GPU 負載階躍尖峰（300～500kW）</td><td>Skeleton Technologies、Maxwell (UCap 系列)、台達電 (2308)</td></tr>
+      <tr data-type="passive" data-st="5"><td><span class="ctag pas">被動元件</span></td><td><b>模組級高壓直流熔斷器</b></td><td><span class="cst">Station 5</span><span class="cst-sub">800V 電源櫃 Sidecar</span></td><td>Power Shelf 內部直流輸出端、BBU 分支</td><td>階梯式分工保護，防止單一 PSU 模組或電池支路短路故障向主母線擴散</td><td>Littelfuse、Eaton (Bussmann)、Mersen</td></tr>
+      <tr data-type="passive" data-st="5"><td><span class="ctag pas">被動元件</span></td><td><b>BLADE Type 大電流盲插端子座</b></td><td><span class="cst">Station 5</span><span class="cst-sub">800V 電源櫃 Sidecar</span></td><td>電源模組盲插背板、BBU 匯流連接座</td><td>承載破百安培持續大電流，支援電源與儲能抽屜線上熱插拔</td><td>凡甲 (3526，BBU 用 BLADE 連接器已切入主要大廠)、瀚荃 (8103)、Amphenol</td></tr>
+      <tr data-type="active" data-st="6"><td><span class="ctag act">主動元件</span></td><td><b>氮化鎵功率電晶體 (GaN HEMT / Power IC)</b></td><td><span class="cst">Station 6</span><span class="cst-sub">機櫃入口降壓 DC-DC</span></td><td>64:1 LLC 諧振直流轉換器 (800V→12V)</td><td>具備零反向恢復（<i>Q</i><sub>rr</sub> = 0）與極低寄生電容，切換頻率達 500kHz～1MHz，達成 8mm 薄型化</td><td>Infineon (CoolGaN™)、EPC (宜普電源)、Navitas (GaNFast™)、世界先進 (5347，8 吋晶圓代工)</td></tr>
+      <tr data-type="active" data-st="6"><td><span class="ctag act">主動元件</span></td><td><b>隔離型熱插拔控制 IC (Isolated Hot-Swap Controller)</b></td><td><span class="cst">Station 6</span><span class="cst-sub">機櫃入口降壓 DC-DC</span></td><td>運算托盤進線保護板 (Tray PDB)</td><td>內建 5 kVrms 強化隔離、爬電距離 &gt;8mm、短路保護反應時間 360 ns，具備專屬 DISC 放電引腳</td><td>Texas Instruments (LMI800PS，目前處於 PREVIEW 階段)</td></tr>
+      <tr data-type="active" data-st="6"><td><span class="ctag act">主動元件</span></td><td><b>托盤入口高壓熱插拔功率開關</b></td><td><span class="cst">Station 6</span><span class="cst-sub">機櫃入口降壓 DC-DC</span></td><td>運算托盤高壓進線端 (Compute Tray Inlet)</td><td>由熱插拔控制器驅動，作為高壓熱插拔主功率通道阻斷開關，防止帶電插入火花</td><td>博盛 (7712)、富鼎 (8261)、強茂 (2481)、onsemi</td></tr>
+      <tr data-type="passive" data-st="6"><td><span class="ctag pas">被動元件</span></td><td><b>多層 PCB 埋入式高頻平面變壓器</b></td><td><span class="cst">Station 6</span><span class="cst-sub">機櫃入口降壓 DC-DC</span></td><td>64:1 LLC 諧振轉換器、入口降壓層架</td><td>扁平銅箔走線結合超薄低損耗鐵氧體磁芯貼附液冷散熱板，解決高頻集膚效應</td><td>臺慶科 (3357)、TDK、台達電 (乾坤)</td></tr>
+      <tr data-type="passive" data-st="6"><td><span class="ctag pas">被動元件</span></td><td><b>高壓諧振電容 (Resonant Cap, Cr)</b></td><td><span class="cst">Station 6</span><span class="cst-sub">機櫃入口降壓 DC-DC</span></td><td>64:1 LLC 諧振槽 (Resonant Tank)</td><td>承受高頻大電流 AC 振盪，零壓電效應，維持零電壓切換（ZVS）與零電流切換（ZCS）</td><td>禾伸堂 (3026，高階 NP0 系列)、Murata、KEMET</td></tr>
+      <tr data-type="passive" data-st="6"><td><span class="ctag pas">被動元件</span></td><td><b>主動放電電阻網路 (Active Discharge Resistors)</b></td><td><span class="cst">Station 6</span><span class="cst-sub">機櫃入口降壓 DC-DC</span></td><td>運算托盤保護電路板 (Tray PDB)</td><td>托盤拔出時由控制 IC 驅動外接開關與電阻網路，強制將內部高壓電容殘餘能量安全消散</td><td>國巨 (2327)、Vishay</td></tr>
+      <tr data-type="active" data-st="7"><td><span class="ctag act">主動元件</span></td><td><b>多相數位 PWM 控制器 IC</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>多相電壓調節模組 (VRM, 12V/50V→0.8V)</td><td>核心供電大腦，即時偵測次 1V 微電壓波動，動態調配 16～32 相功率級並執行相位切除</td><td>MPS (芯源系統 MPWR)、Infineon、Renesas、Texas Instruments</td></tr>
+      <tr data-type="active" data-st="7"><td><span class="ctag act">主動元件</span></td><td><b>智慧功率級模組 (Smart Power Stage / DrMOS)</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>GPU 核心多相供電迴路</td><td>整合驅動 IC 與上下橋低壓大電流 MOSFET，高密度並聯以分攤千安培運算電流</td><td>MPS、Infineon、onsemi、ROHM</td></tr>
+      <tr data-type="active" data-st="7"><td><span class="ctag act">主動元件</span></td><td><b>板端多點獨立供電 TVS 陣列</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>CPU、GPU、NPU、HBM 獨立電源軌</td><td>奈秒級瞬態抑制防護，防止瞬態突波擊穿昂貴的運算晶片，受惠多相多軌供電用量倍增</td><td>德微 (3675)、Littelfuse、Diodes</td></tr>
+      <tr data-type="passive" data-st="7"><td><span class="ctag pas">被動元件</span></td><td><b>TLVR 電感 (雙繞組耦合電感)</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>GPU 核心多相 VRM 輸出端</td><td>跨電感穩壓架構；各相次級繞組串聯外加補償電感 Lc，實現全相瞬態聯動響應（抗極端 d<i>i</i>/d<i>t</i>）</td><td>臺慶科 (3357，已切入 GB200/GB300 與美系 CSP，訂單能見度至 2027 上半年)、台達電 (乾坤)、Eaton</td></tr>
+      <tr data-type="passive" data-st="7"><td><span class="ctag pas">被動元件</span></td><td><b>內埋電容先進載板 (iPaS Substrate)</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>垂直供電 (VPD) 先進封裝載板</td><td>將高容去耦電容直接埋入處理器封裝基板內部，由晶片正下方垂直供電縮短 90% 走線路徑</td><td>村田製作所 (Murata iPaS 技術)</td></tr>
+      <tr data-type="passive" data-st="7"><td><span class="ctag pas">被動元件</span></td><td><b>超微型大容量去耦陶瓷電容 (Decoupling MLCC)</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>GPU 與 HBM 晶片周邊、垂直供電面</td><td>高頻濾波與就近補充電流，抑制電源軌彈跳（Ground bounce），單機櫃配置規模龐大</td><td>村田 (Murata)、國巨 (2327)、太誘 (Taiyo Yuden)</td></tr>
+      <tr data-type="active" data-st="8"><td><span class="ctag act">主動元件</span></td><td><b>1,200V/1,700V 雙向能量回生 SiC 模組</b></td><td><span class="cst">Station 8</span><span class="cst-sub">GPU 晶片／整機與測試</span></td><td>100kW～1.8MW 雙向直流電源測試機台</td><td>在兆瓦級整櫃動態負載測試中，將極限抽載測試電能以高達 94% 回饋效率逆變回生電網</td><td>致茂 (2360，型號 62450D-2000HL 1.8MW 測試系統)、Infineon、Wolfspeed</td></tr>
+      <tr data-type="active" data-st="8"><td><span class="ctag act">主動元件</span></td><td><b>整櫃環境監控與高速保護 MCU</b></td><td><span class="cst">Station 8</span><span class="cst-sub">GPU 晶片／整機與測試</span></td><td>L11 整機櫃系統管理單元 (RMC)</td><td>收集整櫃感測器、漏水偵測與高壓互鎖訊號，微秒級發布停機去能指令保護運算晶片</td><td>鴻海 (2317)、廣達 (2382)、緯穎 (6669)、Texas Instruments</td></tr>
+      <tr data-type="passive" data-st="8"><td><span class="ctag pas">被動元件</span></td><td><b>測試端超快速保護熔斷器與負載電抗器</b></td><td><span class="cst">Station 8</span><span class="cst-sub">GPU 晶片／整機與測試</span></td><td>雙向直流測試台與機櫃連接端</td><td>模擬極端動態抽載衝擊，並在測試短路發生時作為保護高額機櫃資產之實體物理防線</td><td>致茂 (2360)、Eaton、Littelfuse</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">三、主動元件（Active Components）半導體技術進程與規格查證<span class="tag-en">ACTIVE SEMICONDUCTORS · VERIFIED ROADMAP</span></h3>
+  <div class="two rv">
+    <div class="card" style="--cc:#c2683f"><span class="corner"></span>
+      <h4>寬能隙半導體（SiC vs. GaN）與矽基材料的垂直分工</h4><div class="tagline">SiC 1.2–3.3kV · GaN 500kHz–1MHz · Si &lt;50V</div>
+      <p><b>碳化矽（SiC）</b>牢牢佔據高壓、大電流與極限滅弧場景：涵蓋 Station 3 整流器／SST、Station 4 SSCB 與 Station 5 1MW Sidecar PFC（單櫃推估約 <b>408 顆 1,200V SiC 開關</b>）。ABB <b>SACE Infinitus</b> 為全球首款獲 IEC 60947-2 認證的 SSCB（可訂購規格達 <b>2,500A</b>）；英飛凌 2026/9/9 與 SolarEdge 合作開發 800V 直流 SSCB，由 SolarEdge 主導電路、英飛凌提供的是 <b>SiC JFET</b>（非市場誤傳的 MOSFET），目前處研發合作階段、尚未公開量產時程。</p>
+      <p style="margin-top:8px"><b>氮化鎵（GaN）</b>主導 Station 6 運算托盤 64:1 LLC 諧振直降模組（800V → 12.5V），切換頻率推升至 <b>500kHz～1MHz</b>，憑藉 <i>Q</i><sub>rr</sub> = 0 與極低輸出電容實現 <b>8mm</b> 超薄厚度；<b>矽基（Si）</b>則退守 50V 以下的 Station 7 DrMOS 與中低壓輔助開關。</p>
+    </div>
+    <div class="card" style="--cc:#2b4f9c"><span class="corner"></span>
+      <h4>保護與控制 IC 的「高壓隔離與單晶片整合」進展</h4><div class="tagline">CMTI &gt;100 kV/μs · TI LMI800PS · Multi-Phase PWM</div>
+      <p><b>隔離驅動 IC</b>須具備 <b>CMTI &gt;100 kV/μs</b> 與強化絕緣隔離（TI UCC217xx、Infineon EiceDRIVER™），防止高頻高壓噪訊穿透低壓邏輯。</p>
+      <p style="margin-top:8px"><b>熱插拔保護端</b>，TI <b>LMI800PS</b>（目前處 PREVIEW 階段）專為 800V／±400V 打造，單封裝整合 <b>5 kVrms</b> 安全隔離、<b>&gt;8mm</b> 爬電距離、<b>360 ns</b> 短路保護反應、PMBus 遙測與專屬 <b>DISC</b> 主動放電引腳。技術分類上須嚴格區分：<b>eFuse</b> 將控制邏輯與 MOSFET 整合在單顆 IC 內（適用中低壓分支）；800V 數百安培則須由 LMI800PS 等<b>高壓熱插拔控制器</b>驅動外部獨立高壓功率開關。</p>
+      <div class="kd">Station 7 核心運算端由 MPS 等多相數位 PWM 控制器動態管理周邊 DrMOS，微秒級應對千安培負載階躍。</div>
+    </div>
+  </div>
+
+  <h3 class="sub">四、被動元件與特種材料（Passive Components）的工程角色與真實商業邊界<span class="tag-en">PASSIVE COMPONENTS · ENGINEERING &amp; COMMERCIAL REALITY</span></h3>
+  <div class="grid rv" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
+    <div class="card" style="--cc:#c2683f"><span class="corner"></span>
+      <h4>① 滅弧、吸能與浮地對稱倍增材料</h4><div class="tagline">Quartz Sand Fuse · H₂/N₂ Contactor · MOV &amp; TVS</div>
+      <p><b>高壓直流快速熔斷器</b>以二氧化矽石英砂熔融成玻璃態滅弧、銀合金微縮頸精準控時，800V 浮地正負兩極對稱配置使用量翻倍。目前國際大廠型錄正式產品為 <b>Eaton 15～20A</b> 與 <b>Littelfuse 40～50A</b>（800VDC）；傳聞之 600A～1,000A 母線級規格尚待公開規格書獨立證實。</p>
+      <p style="margin-top:6px"><b>磁吹陶瓷密封接觸器</b>（松川 7788、TE）採永久磁鐵勞侖茲力拉弧＋H₂/N₂ 氣密腔體，單價為傳統交流繼電器 <b>20～30 倍</b>（另有說法 0.3～0.5 跳至 5～25 美元）；松川 225A 小量出貨、單櫃 12～28 顆、產值增 <b>198%</b>。</p>
+      <div class="kd">瞬態防護：TVS 真實反應為<b>奈秒級（ns）</b>，非行銷術語「皮秒（ps）」；德微（3675）具 800VDC 產品、布局 1000V/1200V，8kW TVS 由旗下亞昕開發中。</div>
+    </div>
+    <div class="card" style="--cc:#2f7a5a"><span class="corner"></span>
+      <h4>② 儲能、維持時間與高頻諧振電容陣列</h4><div class="tagline">Snap-in Electrolytic · Class 1 NP0/C0G MLCC</div>
+      <p>18.3kW 液冷 PSU 內大型<b>牛角型（Snap-in）鋁電解電容</b>負責電能平滑與 20ms 全載維持時間（Hold-up Time），依公式驗算所需釋放能量為：</p>
+      <div class="comp-eq"><i>E</i> = <i>P</i> · Δ<i>t</i> = 18.3 kW × 0.02 s = 366 J</div>
+      <p>業界常提的 <b>1,200 J</b> 實為整個電容槽在工作電壓下的總儲能上限，而非 20ms 單純消耗量。<b>金山電（8042）</b>AI 營收占比約 <b>50%</b>、Q1 EPS 2.17 元、毛利率 <b>22%</b>，切入 GB300 供應鏈。</p>
+      <div class="kd">三相高頻 LLC 諧振轉換器導入零壓電、超低 ESR/ESL 的高階 Class 1（NP0/C0G）高壓諧振 MLCC，<b>禾伸堂（3026）</b>積極布局。</div>
+    </div>
+    <div class="card" style="--cc:#b8863b"><span class="corner"></span>
+      <h4>③ 磁性元件高頻扁平化與抗瞬態 TLVR 電感</h4><div class="tagline">Planar Transformer · Dual-Winding TLVR + Lc</div>
+      <p>Station 6 64:1 LLC 模組全面改採多層 PCB 埋入超薄鐵氧體磁芯的<b>平面變壓器（Planar Transformer）</b>，解決高頻集膚效應與散熱極限。</p>
+      <p style="margin-top:6px">Station 7 面對 GPU 極端 d<i>i</i>/d<i>t</i> 瞬態，正式界定為<b>「TLVR 電感（雙繞組耦合電感加補償電感 <i>L</i><sub>c</sub>）」</b>，各相次級繞組串聯實現全相聯動響應、抑制核心電壓跌落（Voltage Droop）。</p>
+      <div class="kd"><b>臺慶科（3357）</b>已供應 GB200／GB300 並切入兩家美系 CSP，ASIC 小量出貨並預計明年顯著放量，訂單能見度直達明年上半年。</div>
+    </div>
+  </div>
+
+  <h3 class="sub">五、台灣關鍵電子零組件供應鏈營運與查證進展全景<span class="tag-en">TAIWAN SUPPLY CHAIN · VERIFIED COMMERCIAL MILESTONES</span></h3>
+  <div class="grid rv" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
+    <div class="card" style="--cc:#8a5f22"><span class="corner"></span>
+      <h4>系統整合與集中電源櫃領航</h4><div class="tagline">台達電 2308 · 光寶科 2301</div>
+      <p>同為 NVIDIA 官方公布之 800 VDC 關鍵電源夥伴。Station 5 電源側櫃整合 660kW 電源框、高壓 BBU 與超級電容；台達更具備 Station 3 整流／SST、Station 5 側櫃至 Station 7 板端供電全鏈路研發實力，SST 樣機已進入工程驗證階段。</p>
+    </div>
+    <div class="card" style="--cc:#2b4f9c"><span class="corner"></span>
+      <h4>重電與開關設備國際突破</h4><div class="tagline">中興電 1513 · GIS 市占 80% / 65%</div>
+      <p>台灣唯一具 345kV GIS 認證廠（台電體系市占約 80%、非台電約 65%），已取得<b>台積電美國亞利桑那二期廠</b>供應鏈資格，預計明年初開始實質交貨；截至 2026 Q1 末在手訂單達 <b>431 億元</b>。</p>
+    </div>
+    <div class="card" style="--cc:#c2683f"><span class="corner"></span>
+      <h4>接觸器與高壓保護元件出貨驗證</h4><div class="tagline">松川精密 7788 · 德微 3675</div>
+      <p>松川為亞洲極少數切入 800V 陶瓷密封磁吹接觸器之廠商，ASP 提升 <b>20～30 倍</b>、225A 小量出貨、單櫃 12～28 顆使產值增 <b>198%</b>；德微以 800VDC TVS 切入母線防護，旗下亞昕研發 8kW 高功率 TVS。</p>
+    </div>
+    <div class="card" style="--cc:#2f7a5a"><span class="corner"></span>
+      <h4>特種被動元件與大電流互連放量</h4><div class="tagline">金山電 8042 · 臺慶科 3357 · 凡甲 3526</div>
+      <p>金山電受惠高壓鋁電容升級（AI 占營收約 50%、首季毛利率 22%、打入 GB300）；臺慶科 TLVR 導入 GB200／GB300 與美系 CSP；凡甲 BLADE Type 大電流盲插連接器切入主要 BBU 模組大廠。</p>
+    </div>
+    <div class="card" style="--cc:#7a5cb8"><span class="corner"></span>
+      <h4>兆瓦級測試設備與整機組裝樞紐</h4><div class="tagline">致茂 2360 · 鴻海 2317 · 廣達 2382 · 緯穎 6669</div>
+      <p>致茂推出 <b>62450D-2000HL</b> 1.8MW 雙向直流測試系統（800VDC、<b>94%</b> 能量回生），後續規劃 3.6MW 電網模擬器與 2.7MW 直流負載；鴻海、廣達、緯穎以 L11 整機櫃整合能力擔綱最終交付樞紐。</p>
+    </div>
+  </div>
+
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc>↑ Back to Grid to Chip</a></div>
+</section>
 
 </main>
 </div>
@@ -3338,7 +4149,7 @@ table.tbl.brk td:nth-child(5){margin-top:4px}
 .wrap{padding:0 16px}
 [id]{scroll-margin-top:60px}
 section,section.layer,section.xsec{margin-top:44px;scroll-margin-top:60px}
-#why,#routes,#road,#value,#risk{scroll-margin-top:60px}
+#why,#routes,#road,#value,#risk,#comp{scroll-margin-top:60px}
 .main>section:first-child{margin-top:22px}
 
 /* ── 卷首 ── */
@@ -4010,9 +4821,10 @@ const G={/*BS-G*/'管理層':'公司的經營團隊：董事長、執行長、�
 '氮化矽':'一種高導熱又耐機械應力的陶瓷材料，用來做高壓大電流功率模組的基板，比傳統氧化鋁耐操。',
 '台系投顧':'本頁引用的元大、富邦、國泰、統一、凱基、群益、華南、元富、宏遠、兆豐、康和、國票、永豐、合庫、中信、玉山、第一金、福邦等，都是台灣券商的研究部門。',
 'Oberon 架構':'NVIDIA GB200／GB300 NVL72 世代的機櫃架構代號，屬 54V 世代。2026 年 9 月有查核指出 Rubin Ultra 可能改回用它，而非 Kyber。',
-'HBM4':'第四代高頻寬記憶體，堆在 GPU 旁邊，把封裝周邊空間佔滿，逼得電源改走垂直供電。'
+'HBM4':'第四代高頻寬記憶體，堆在 GPU 旁邊，把封裝周邊空間佔滿，逼得電源改走垂直供電。',
+'di/dt':'電流變化率，是指電流隨時間變化的快慢，也就是電路中的電流在極短時間內「暴增」或「驟降」的速度，常見單位為安培每微秒（A/μs）或安培每奈秒（A/ns）。<span class="g-ext"><span class="g-sub">為什麼 di/dt 很重要？</span><ul class="g-ul"><li><span class="g-em">產生電壓突波（<i>V</i> = <i>L</i> · d<i>i</i>/d<i>t</i>）：</span>電線或 PCB 走線上即使只有極微小的雜散電感（寄生電感），只要電流變化夠快，就會感應出巨大的電壓突波。例如，只要 1 nH（奈亨利）的電感搭配 12 A/ns 的電流變化，就會產生高達 12 V 的電壓突波。</li><li><span class="g-em">電磁干擾（EMI）與電源雜訊：</span>劇烈的電流變化會產生高頻磁場與切換雜訊，造成電磁干擾（EMI），也會在高速切換晶片或電源轉換器中引發電源軌彈跳（Power-rail bounce / Ground bounce）。</li><li><span class="g-em">元件應力與局部過熱（Hotspots）：</span>在功率開關（如 MOSFET、IGBT）、繼電器或閘流體（SCR）中，如果 di/dt 超過元件的額定承受值，可能導致晶片內部來不及均勻導通而產生局部過熱、反向恢復應力（Reverse-recovery stress），甚至燒毀元件。</li></ul><span class="g-sub">工程師如何抑制過高的 di/dt？</span><ul class="g-ul"><li><span class="g-em">降低迴路電感：</span>縮短高頻電流迴路路徑，並採用低電感 PCB 佈局或匯流排（Busbar）設計。</li><li><span class="g-em">適度放慢開關切換速度：</span>調整閘極驅動電阻（Gate resistor），或在必要時串聯小型電感、緩衝電路（Snubber），將 di/dt 限制在安全範圍內。</li><li><span class="g-em">在負載端就近配置去耦電容：</span>將去耦電容（Decoupling capacitor）盡量貼近高速切換晶片擺放，由電容在第一時間就近提供瞬間的大電流需求。</li></ul></span>'
 };
-const AL={/*BS-AL*/'法說會':'法說','經營團隊':'管理層','營業利益率':'營益率','淨負債':'淨現金','有息負債':'淨現金','預估本益比':'PE',/*BS-AL-END*/'Behind-the-Meter':'表後儲能','BTM':'表後儲能','C0G':'NP0','鐵氟龍':'PTFE','汽電共生':'CHP','鈧':'scandium','Oberon':'Oberon 架構','2025E':'2026E','2027E':'2026E','2028E':'2026E','2029E':'2026E','2030E':'2026E','相數':'多相','大摩':'Morgan Stanley','高盛':'GS','花旗':'Citi','摩根大通':'JPM','美銀':'BofA','麥格理':'Macquarie','瑞銀':'UBS','集邦':'TrendForce','本益比':'PE','估計值':'2026E','液對液':'L2L','64U':'U','42U':'U','電流 ÷15':'800V','過零':'過零點','高盛':'GS','摩根士丹利':'Morgan Stanley','Diablo 400':'Mt. Diablo','Diablo':'Mt. Diablo','法國巴黎銀行':'BNP','蘇黎世':'ETH','800VDC':'800V','800 VDC':'800V','48V':'54V','固態變壓器':'SST','母排':'匯流排','Busbar':'匯流排','busbar':'匯流排','母線槽':'Busway','busway':'Busway','電源櫃':'Sidecar','Power Rack':'Sidecar','邊櫃':'Sidecar','Vera Rubin':'Rubin','Rubin Ultra':'Rubin','GB300':'GB200','NVL144':'NVL72','燃料電池':'SOFC','垂直供電':'VPD','固態斷路器':'SSCB','斷路器':'SSCB','Primary Power':'Bridge Power','PDU':'配電盤','整流器':'整流','磁性元件':'電感','雲端業者':'CSP','代工廠':'ODM','電源供應器':'PSU','不斷電系統':'UPS','電源層架':'Power Shelf','電子保險絲':'e-Fuse','碳化矽':'SiC','氮化鎵':'GaN','寬能隙半導體':'寬能隙','高壓直流':'HVDC'};
+const AL={/*BS-AL*/'法說會':'法說','經營團隊':'管理層','營業利益率':'營益率','淨負債':'淨現金','有息負債':'淨現金','預估本益比':'PE',/*BS-AL-END*/'dI/dt':'di/dt','電流變化率':'di/dt','Behind-the-Meter':'表後儲能','BTM':'表後儲能','C0G':'NP0','鐵氟龍':'PTFE','汽電共生':'CHP','鈧':'scandium','Oberon':'Oberon 架構','2025E':'2026E','2027E':'2026E','2028E':'2026E','2029E':'2026E','2030E':'2026E','相數':'多相','大摩':'Morgan Stanley','高盛':'GS','花旗':'Citi','摩根大通':'JPM','美銀':'BofA','麥格理':'Macquarie','瑞銀':'UBS','集邦':'TrendForce','本益比':'PE','估計值':'2026E','液對液':'L2L','64U':'U','42U':'U','電流 ÷15':'800V','過零':'過零點','高盛':'GS','摩根士丹利':'Morgan Stanley','Diablo 400':'Mt. Diablo','Diablo':'Mt. Diablo','法國巴黎銀行':'BNP','蘇黎世':'ETH','800VDC':'800V','800 VDC':'800V','48V':'54V','固態變壓器':'SST','母排':'匯流排','Busbar':'匯流排','busbar':'匯流排','母線槽':'Busway','busway':'Busway','電源櫃':'Sidecar','Power Rack':'Sidecar','邊櫃':'Sidecar','Vera Rubin':'Rubin','Rubin Ultra':'Rubin','GB300':'GB200','NVL144':'NVL72','燃料電池':'SOFC','垂直供電':'VPD','固態斷路器':'SSCB','斷路器':'SSCB','Primary Power':'Bridge Power','PDU':'配電盤','整流器':'整流','磁性元件':'電感','雲端業者':'CSP','代工廠':'ODM','電源供應器':'PSU','不斷電系統':'UPS','電源層架':'Power Shelf','電子保險絲':'e-Fuse','碳化矽':'SiC','氮化鎵':'GaN','寬能隙半導體':'寬能隙','高壓直流':'HVDC'};
 const canon=k=>AL[k]||k;
 const keys=Object.keys(G).concat(Object.keys(AL)).sort((a,b)=>b.length-a.length);
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -4163,7 +4975,44 @@ try{
     plab.classList.add('plab-flash');
     flashTimer=setTimeout(()=>plab.classList.remove('plab-flash'),1150);
   };
+  let matrixTimer=0,deepTimer=0;
   document.addEventListener('click',e=>{
+    const dd=e.target.closest('[data-deep-dive]');
+    if(dd){
+      const id=(dd.getAttribute('href')||'').replace(/^#/,'');
+      const target=id?document.getElementById(id):null;
+      if(target){
+        e.preventDefault();
+        let p=target;
+        while(p&&p!==document.body){if(p.classList&&p.classList.contains('rv'))p.classList.add('in');p=p.parentElement}
+        target.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+        target.scrollIntoView({behavior:'smooth',block:'start'});
+        const hd=target.querySelector('h3.sub')||target;
+        clearTimeout(deepTimer);
+        hd.classList.remove('deep-flash');
+        void hd.offsetWidth;
+        hd.classList.add('deep-flash');
+        deepTimer=setTimeout(()=>hd.classList.remove('deep-flash'),1500);
+      }
+      return;
+    }
+    const cv=e.target.closest('[data-comp-view]');
+    if(cv){
+      const id=(cv.getAttribute('href')||'').replace(/^#/,'');
+      const target=id?document.getElementById(id):null;
+      if(target){
+        e.preventDefault();
+        const tbl=target.nextElementSibling;
+        let p=target;
+        while(p&&p!==document.body){if(p.classList&&p.classList.contains('rv'))p.classList.add('in');p=p.parentElement}
+        if(tbl&&tbl.classList)tbl.classList.add('in');
+        target.scrollIntoView({behavior:'smooth',block:'start'});
+        clearTimeout(matrixTimer);
+        [target,tbl].forEach(el=>{if(!el)return;el.classList.remove('matrix-flash');void el.offsetWidth;el.classList.add('matrix-flash')});
+        matrixTimer=setTimeout(()=>{[target,tbl].forEach(el=>{if(el)el.classList.remove('matrix-flash')})},1500);
+      }
+      return;
+    }
     const a=e.target.closest('[data-back-gtc]');
     if(!a)return;
     e.preventDefault();
@@ -4179,6 +5028,65 @@ try{
     window.addEventListener('scroll',updateFab,{passive:true});
     window.addEventListener('resize',updateFab,{passive:true});
     updateFab();
+  }
+  const compBar=document.getElementById('compBar');
+  const compTbl=document.getElementById('compMasterTbl');
+  if(compBar&&compTbl){
+    let fType='all',fSt='all',fQ='';
+    const rows=[...compTbl.querySelectorAll('tbody tr')];
+    const cntEl=document.getElementById('compCnt');
+    const searchEl=document.getElementById('compSearch');
+    const resetEl=document.getElementById('compReset');
+    let emptyRow=null;
+    const applyCompFilter=()=>{
+      const q=fQ.trim().toLowerCase();
+      let shown=0;
+      rows.forEach(tr=>{
+        const okT=fType==='all'||tr.dataset.type===fType;
+        const okS=fSt==='all'||tr.dataset.st===fSt;
+        const okQ=!q||tr.textContent.toLowerCase().includes(q);
+        const ok=okT&&okS&&okQ;
+        tr.hidden=!ok;
+        if(ok)shown++;
+      });
+      if(cntEl){
+        const isEn=window.hvdcGetLang&&window.hvdcGetLang()==='en';
+        cntEl.textContent=isEn?`Showing ${shown} / ${rows.length} items`:`顯示 ${shown} / ${rows.length} 項`;
+      }
+      if(shown===0){
+        if(!emptyRow){
+          emptyRow=document.createElement('tr');
+          emptyRow.innerHTML='<td colspan="6" class="comp-empty">查無符合條件的零組件項目，請放寬篩選或點選「重設篩選」。</td>';
+          compTbl.querySelector('tbody').appendChild(emptyRow);
+        }
+        emptyRow.hidden=false;
+      }else if(emptyRow){
+        emptyRow.hidden=true;
+      }
+    };
+    compBar.addEventListener('click',e=>{
+      const tb=e.target.closest('.cf-btn');
+      if(tb){
+        fType=tb.dataset.type||'all';
+        compBar.querySelectorAll('.cf-btn').forEach(b=>b.classList.toggle('on',b===tb));
+        applyCompFilter();
+        return;
+      }
+      const sb=e.target.closest('.cs-btn');
+      if(sb){
+        fSt=sb.dataset.st||'all';
+        compBar.querySelectorAll('.cs-btn').forEach(b=>b.classList.toggle('on',b===sb));
+        applyCompFilter();
+      }
+    });
+    if(searchEl)searchEl.addEventListener('input',()=>{fQ=searchEl.value;applyCompFilter()});
+    if(resetEl)resetEl.addEventListener('click',()=>{
+      fType='all';fSt='all';fQ='';
+      if(searchEl)searchEl.value='';
+      compBar.querySelectorAll('.cf-btn').forEach(b=>b.classList.toggle('on',b.dataset.type==='all'));
+      compBar.querySelectorAll('.cs-btn').forEach(b=>b.classList.toggle('on',b.dataset.st==='all'));
+      applyCompFilter();
+    });
   }
 })();
 </script>
