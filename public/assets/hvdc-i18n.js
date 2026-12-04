@@ -1536,18 +1536,18 @@
       return;
     }
     if (root.nodeType !== 1) return;
-    if (SKIP_TAGS.has(root.tagName) || root.id === 'langToggle' || root.closest('#langToggle')) return;
+    if (SKIP_TAGS.has(root.tagName) || root.closest('#langToggle,#adminBtn,#adminModal,#accessGate')) return;
 
     translateAttrs(root);
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
       if (node.nodeType === 1) {
-        if (SKIP_TAGS.has(node.tagName) || node.id === 'langToggle' || node.closest('#langToggle')) continue;
+        if (SKIP_TAGS.has(node.tagName) || node.closest('#langToggle,#adminBtn,#adminModal,#accessGate')) continue;
         translateAttrs(node);
       } else if (node.nodeType === 3) {
         const p = node.parentElement;
-        if (!p || SKIP_TAGS.has(p.tagName) || p.closest('#langToggle')) continue;
+        if (!p || SKIP_TAGS.has(p.tagName) || p.closest('#langToggle,#adminBtn,#adminModal,#accessGate')) continue;
         const v = node.nodeValue;
         if (v && CJK_RE.test(v)) {
           if (!origText.has(node)) origText.set(node, v);

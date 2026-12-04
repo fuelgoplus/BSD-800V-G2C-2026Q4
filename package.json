@@ -5,11 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "build": "node --check server.js",
+    "build": "esbuild src/hvdc-admin.ts --bundle --format=iife --minify --outfile=public/assets/hvdc-admin.js && node --check server.js",
     "start": "node server.js",
-    "lint": "node --check server.js"
+    "lint": "node --check server.js && eslint firestore.rules"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "express": "^4.21.2",
+    "firebase": "^13.4.0"
   }
 }

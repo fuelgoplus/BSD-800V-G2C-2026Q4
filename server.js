@@ -13,11 +13,19 @@ const BLOCKED_PATHS = new Set([
   '/server.js',
   '/package.json',
   '/package-lock.json',
+  '/bun.lock',
   '/metadata.json',
+  '/firebase-applet-config.json',
+  '/firebase-blueprint.json',
+  '/firestore.rules',
+  '/DRAFT_firestore.rules',
+  '/eslint.config.mjs',
+  '/security_spec.md',
+  '/firestore.rules.test.ts',
 ]);
 
 app.use((req, res, next) => {
-  if (BLOCKED_PATHS.has(req.path)) {
+  if (BLOCKED_PATHS.has(req.path) || req.path.startsWith('/src/')) {
     return res.status(404).end();
   }
   next();

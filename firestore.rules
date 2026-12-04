@@ -1,0 +1,269 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===== Pillar 4.1: Global Default-Deny Safety Net =====
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===== Phase 3: Reusable Hardened Global Helpers =====
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isHex64(val) {
+      return val is string && val.size() == 64 && val.matches('^[a-f0-9]{64}$');
+    }
+
+    function isOptionalHex64(val) {
+      return val is string && val.size() <= 64 && (val == '' || val.matches('^[a-f0-9]{64}$'));
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdminEmail(val) {
+      return val is string && (
+        val == 'philiponchang@gmail.com' ||
+        val == 'philip_liao@arlitech.com.tw'
+      );
+    }
+
+    function isValidDomainStr(val) {
+      return val is string
+        && val.size() <= 100
+        && val.matches('^(|[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+)$');
+    }
+
+    function vaultPath() {
+      return /databases/$(database)/documents/admin_vault/credentials;
+    }
+
+    function proofPath() {
+      return /databases/$(database)/documents/admin_vault/write_proof;
+    }
+
+    function isValidAdminToken(token) {
+      return isHex64(token)
+        && exists(vaultPath())
+        && hashing.sha256(token).toHexString().lower() == get(vaultPath()).data.tokenHash;
+    }
+
+    function isValidAdminTokenAfter(token) {
+      return isHex64(token)
+        && existsAfter(vaultPath())
+        && hashing.sha256(token).toHexString().lower() == getAfter(vaultPath()).data.tokenHash;
+    }
+
+    // Atomic WriteBatch verification: caller must write a valid write_proof doc in the same batch
+    function isVerifiedAdminBatch() {
+      return exists(vaultPath())
+        && existsAfter(proofPath())
+        && getAfter(proofPath()).data.ts == request.time
+        && isAdminEmail(getAfter(proofPath()).data.actorEmail)
+        && isHex64(getAfter(proofPath()).data.adminToken)
+        && hashing.sha256(getAfter(proofPath()).data.adminToken).toHexString().lower()
+           == get(vaultPath()).data.tokenHash;
+    }
+
+    // ===== Validation Blueprints =====
+    function isValidVaultCredentials(data) {
+      return data.keys().hasAll(['tokenHash', 'setupByEmail', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['tokenHash', 'setupByEmail', 'createdAt', 'updatedAt'])
+        && isHex64(data.tokenHash)
+        && isAdminEmail(data.setupByEmail)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidWriteProof(data) {
+      return data.keys().hasAll(['actorEmail', 'adminToken', 'ts'])
+        && data.keys().hasOnly(['actorEmail', 'adminToken', 'ts'])
+        && isAdminEmail(data.actorEmail)
+        && isHex64(data.adminToken)
+        && data.ts is timestamp
+        && data.ts == request.time;
+    }
+
+    function isValidAccessPolicyFields(data) {
+      return data.keys().hasAll([
+          'mode',
+          'allowedDomain',
+          'guestCodeHash',
+          'noticeTitle',
+          'noticeMessage',
+          'vaultInitialized',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'mode',
+          'allowedDomain',
+          'guestCodeHash',
+          'noticeTitle',
+          'noticeMessage',
+          'vaultInitialized',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.mode is string
+        && data.mode in ['public', 'restricted', 'disabled']
+        && isValidDomainStr(data.allowedDomain)
+        && isOptionalHex64(data.guestCodeHash)
+        && data.noticeTitle is string
+        && data.noticeTitle.size() >= 1
+        && data.noticeTitle.size() <= 120
+        && data.noticeMessage is string
+        && data.noticeMessage.size() <= 500
+        && data.vaultInitialized is bool
+        && data.vaultInitialized == true
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAccessPolicyCreate(data) {
+      return isValidAccessPolicyFields(data) && data.createdAt == request.time;
+    }
+
+    function isValidAccessPolicyUpdate(data) {
+      return isValidAccessPolicyFields(data);
+    }
+
+    function isValidAccessGrantFields(data) {
+      return data.keys().hasAll(['role', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['role', 'status', 'createdAt', 'updatedAt'])
+        && data.role is string
+        && data.role == 'viewer'
+        && data.status is string
+        && data.status in ['active', 'revoked']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAccessGrantCreate(data) {
+      return isValidAccessGrantFields(data) && data.createdAt == request.time;
+    }
+
+    function isValidAccessGrantUpdate(data) {
+      return isValidAccessGrantFields(data);
+    }
+
+    function isValidAdminDirectoryFields(data) {
+      return data.keys().hasAll(['entries', 'updatedByEmail', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['entries', 'updatedByEmail', 'createdAt', 'updatedAt'])
+        && data.entries is list
+        && data.entries.size() <= 200
+        && (data.entries.size() == 0 || data.entries[0] is map)
+        && isAdminEmail(data.updatedByEmail)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdminDirectoryCreate(data) {
+      return isValidAdminDirectoryFields(data) && data.createdAt == request.time;
+    }
+
+    function isValidAdminDirectoryUpdate(data) {
+      return isValidAdminDirectoryFields(data);
+    }
+
+    // ===== Collection 1: Read-Blocked Admin Vault =====
+    match /admin_vault/{docId} {
+      allow read: if false;
+      allow create: if isValidId(docId) && (
+        (docId == 'credentials'
+          && !exists(vaultPath())
+          && isValidVaultCredentials(incoming())
+          && incoming().createdAt == request.time) ||
+        (docId == 'write_proof'
+          && exists(vaultPath())
+          && isValidWriteProof(incoming())
+          && hashing.sha256(incoming().adminToken).toHexString().lower() == get(vaultPath()).data.tokenHash)
+      );
+      allow update: if isValidId(docId) && (
+        (docId == 'credentials'
+          && isValidVaultCredentials(incoming())
+          && incoming().setupByEmail == existing().setupByEmail
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['tokenHash', 'updatedAt'])
+          && isVerifiedAdminBatch()) ||
+        (docId == 'write_proof'
+          && exists(vaultPath())
+          && isValidWriteProof(incoming())
+          && hashing.sha256(incoming().adminToken).toHexString().lower() == get(vaultPath()).data.tokenHash)
+      );
+      allow delete: if false;
+    }
+
+    // ===== Collection 2: Global URL Access Policy (Zero PII) =====
+    match /access_config/{configId} {
+      allow get: if isValidId(configId) && configId == 'policy';
+      allow list: if false;
+      allow create: if isValidId(configId)
+        && configId == 'policy'
+        && isValidAccessPolicyCreate(incoming())
+        && isVerifiedAdminBatch();
+      allow update: if isValidId(configId)
+        && configId == 'policy'
+        && isValidAccessPolicyUpdate(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().vaultInitialized == existing().vaultInitialized
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'mode',
+          'allowedDomain',
+          'guestCodeHash',
+          'noticeTitle',
+          'noticeMessage',
+          'updatedAt'
+        ])
+        && isVerifiedAdminBatch();
+      allow delete: if false;
+    }
+
+    // ===== Collection 3: Zero-PII Visitor Grants (Keyed by Email SHA-256) =====
+    match /access_grants/{grantId} {
+      allow get: if isHex64(grantId);
+      allow list: if false;
+      allow create: if isHex64(grantId)
+        && isValidAccessGrantCreate(incoming())
+        && isVerifiedAdminBatch();
+      allow update: if isHex64(grantId)
+        && isValidAccessGrantUpdate(incoming())
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && isVerifiedAdminBatch();
+      allow delete: if isHex64(grantId) && isVerifiedAdminBatch();
+    }
+
+    // ===== Collection 4: Admin-Only Authorized Visitor Directory (PII Isolated) =====
+    match /admin_directory/{tokenDocId} {
+      allow get: if isValidAdminToken(tokenDocId);
+      allow list: if false;
+      allow create: if (isValidAdminToken(tokenDocId) || isValidAdminTokenAfter(tokenDocId))
+        && isValidAdminDirectoryCreate(incoming())
+        && isVerifiedAdminBatch();
+      allow update: if isValidAdminToken(tokenDocId)
+        && isValidAdminDirectoryUpdate(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'entries',
+          'updatedByEmail',
+          'updatedAt'
+        ])
+        && isVerifiedAdminBatch();
+      allow delete: if isValidAdminToken(tokenDocId) && isVerifiedAdminBatch();
+    }
+  }
+}

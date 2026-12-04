@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "AdminVaultCredentials": {
+      "title": "AdminVaultCredentials",
+      "description": "Write-protected vault document holding the double-SHA-256 hash of the administrator passcode token. Never readable by clients.",
+      "type": "object",
+      "properties": {
+        "tokenHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase SHA-256 hex digest of the 64-char adminToken."
+        },
+        "setupByEmail": {
+          "type": "string",
+          "enum": ["philiponchang@gmail.com", "philip_liao@arlitech.com.tw"],
+          "description": "Authorized administrator email that initialized the vault (immutable)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial setup (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest passcode update."
+        }
+      },
+      "required": ["tokenHash", "setupByEmail", "createdAt", "updatedAt"]
+    },
+    "AdminWriteProof": {
+      "title": "AdminWriteProof",
+      "description": "Write-only atomic proof written inside every admin WriteBatch to verify administrator identity and passcode hash without exposing secrets.",
+      "type": "object",
+      "properties": {
+        "actorEmail": {
+          "type": "string",
+          "enum": ["philiponchang@gmail.com", "philip_liao@arlitech.com.tw"],
+          "description": "Authorized administrator email performing the batch."
+        },
+        "adminToken": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "64-char hex token whose SHA-256 hash must match AdminVaultCredentials.tokenHash."
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (must equal request.time)."
+        }
+      },
+      "required": ["actorEmail", "adminToken", "ts"]
+    },
+    "AccessPolicy": {
+      "title": "AccessPolicy",
+      "description": "Publicly readable non-PII URL accessibility policy managed exclusively by authorized administrators.",
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["public", "restricted", "disabled"],
+          "description": "Access level: public (open view-only), restricted (authorized emails/domain/guest code view-only), disabled (admins only)."
+        },
+        "allowedDomain": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "pattern": "^(|[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+)$",
+          "description": "Optional lowercase email domain granted view-only access (e.g. arlitech.com.tw), or empty string."
+        },
+        "guestCodeHash": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "pattern": "^(|[a-f0-9]{64})$",
+          "description": "Optional SHA-256 hex digest of a shared visitor view-only access code, or empty string."
+        },
+        "noticeTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Heading shown on the visitor access gate."
+        },
+        "noticeMessage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Explanation shown on the visitor access gate."
+        },
+        "vaultInitialized": {
+          "type": "boolean",
+          "description": "Indicates the administrator passcode vault has been configured."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last policy update."
+        }
+      },
+      "required": [
+        "mode",
+        "allowedDomain",
+        "guestCodeHash",
+        "noticeTitle",
+        "noticeMessage",
+        "vaultInitialized",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccessGrant": {
+      "title": "AccessGrant",
+      "description": "Zero-PII view-only authorization record keyed by the 64-char SHA-256 hex digest of the visitor's lowercase email.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["viewer"],
+          "description": "Strictly view-only visitor role."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "revoked"],
+          "description": "Current grant status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when granted (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["role", "status", "createdAt", "updatedAt"]
+    },
+    "AdminDirectory": {
+      "title": "AdminDirectory",
+      "description": "Admin-only readable directory of authorized visitors (up to 200 entries), keyed by the secret 64-char adminToken so visitors can never access PII.",
+      "type": "object",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "description": "Bounded list (max 200) of visitor records { grantId, email, note, status, role, addedAt }."
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "enum": ["philiponchang@gmail.com", "philip_liao@arlitech.com.tw"],
+          "description": "Authorized administrator email that last updated the directory."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["entries", "updatedByEmail", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admin_vault/{docId}": {
+      "schema": { "$ref": "#/entities/AdminVaultCredentials" },
+      "description": "Read-blocked vault documents: 'credentials' (double-hashed admin passcode) and 'write_proof' (atomic batch verification)."
+    },
+    "/access_config/{configId}": {
+      "schema": { "$ref": "#/entities/AccessPolicy" },
+      "description": "Single global URL accessibility policy document ('policy') containing zero PII."
+    },
+    "/access_grants/{grantId}": {
+      "schema": { "$ref": "#/entities/AccessGrant" },
+      "description": "Zero-PII visitor grant lookup documents keyed by SHA-256 hex digest of normalized lowercase email."
+    },
+    "/admin_directory/{tokenDocId}": {
+      "schema": { "$ref": "#/entities/AdminDirectory" },
+      "description": "Private administrator directory of authorized visitor emails and notes, gated by secret adminToken."
+    }
+  }
+}
