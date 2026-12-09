@@ -291,7 +291,7 @@ const COPY = {
     badgePublic: '公開唯讀',
     badgeRestricted: '授權制唯讀',
     badgeDisabled: '僅限管理員',
-    gateBadge: '唯讀存取管制 · 免 Google 登入',
+    gateBadge: '唯讀存取管制',
     gateDefaultTitle: '此研究報告需授權方可瀏覽',
     gateDefaultMsg:
       '本網址由管理員控管瀏覽權限，所有訪客均為唯讀模式。請輸入授權 Email 或訪客通行碼驗證瀏覽資格。',
@@ -382,7 +382,7 @@ const COPY = {
     badgePublic: 'Public View-Only',
     badgeRestricted: 'Restricted View-Only',
     badgeDisabled: 'Admin Only',
-    gateBadge: 'VIEW-ONLY ACCESS · NO GOOGLE LOGIN',
+    gateBadge: 'VIEW-ONLY ACCESS',
     gateDefaultTitle: 'Authorization Required to View',
     gateDefaultMsg:
       'Access to this URL is managed by administrators. All visitors are view-only. Enter your authorized email or guest code to continue.',

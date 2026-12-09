@@ -1,11 +1,12 @@
-import express from 'express';
+import http from 'node:http';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const PUBLIC_DIR = path.join(__dirname, 'public');
 
-const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
@@ -24,30 +25,100 @@ const BLOCKED_PATHS = new Set([
   '/firestore.rules.test.ts',
 ]);
 
-app.use((req, res, next) => {
-  if (BLOCKED_PATHS.has(req.path) || req.path.startsWith('/src/')) {
-    return res.status(404).end();
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+};
+
+function hasDotSegment(urlPath) {
+  return urlPath.split('/').some((seg) => seg.startsWith('.') && seg.length > 0);
+}
+
+function resolveSafeFile(baseDir, relPath) {
+  const normalizedBase = path.resolve(baseDir);
+  const candidate = path.resolve(normalizedBase, relPath);
+  if (candidate !== normalizedBase && !candidate.startsWith(normalizedBase + path.sep)) {
+    return null;
   }
-  next();
+  try {
+    const stat = fs.statSync(candidate);
+    if (stat.isFile()) return { filePath: candidate, size: stat.size };
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+const server = http.createServer((req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Method Not Allowed');
+    return;
+  }
+
+  let pathname = '/';
+  try {
+    const parsed = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    pathname = decodeURIComponent(parsed.pathname);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
+
+  if (
+    BLOCKED_PATHS.has(pathname) ||
+    pathname.startsWith('/src/') ||
+    pathname.startsWith('/node_modules/') ||
+    hasDotSegment(pathname)
+  ) {
+    res.writeHead(404);
+    res.end();
+    return;
+  }
+
+  const relPath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const found = resolveSafeFile(PUBLIC_DIR, relPath) || resolveSafeFile(__dirname, relPath);
+
+  if (!found) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not Found');
+    return;
+  }
+
+  const ext = path.extname(found.filePath).toLowerCase();
+  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  res.writeHead(200, {
+    'Content-Type': contentType,
+    'Content-Length': found.size,
+  });
+
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
+
+  const stream = fs.createReadStream(found.filePath);
+  stream.on('error', () => {
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  });
+  stream.pipe(res);
 });
 
-app.use(
-  express.static(path.join(__dirname, 'public'), {
-    dotfiles: 'ignore',
-  }),
-);
-
-app.use(
-  express.static(__dirname, {
-    dotfiles: 'ignore',
-    index: 'index.html',
-  }),
-);
-
-app.get('/', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-app.listen(PORT, HOST, () => {
+server.listen(PORT, HOST, () => {
   console.log(`Server listening on http://${HOST}:${PORT}`);
 });
