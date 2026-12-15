@@ -1355,6 +1355,8 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
   <a href="#brokers" class="rx"><i>E</i>券商看法</a>
   <a href="#risk" class="rx"><i>F</i>風險・反方</a>
   <a href="#comp" class="rx"><i>G</i>主被動元件全景</a>
+  <a href="#comp-parts" class="rl sub-rl" data-comp-lens="protection"><em>↳ G.1</em>保護元件總覽</a>
+  <a href="#comp-parts" class="rl sub-rl" data-comp-lens="magnetic"><em>↳ G.2</em>磁性元件總覽</a>
   <a href="#aivsev" class="rx"><i>H</i>AI vs EV 800V</a>
   <a href="#" class="rx gl" data-open-gloss><i>📖</i>名詞速查</a>
   <div class="rail-h">公司篩選</div>
@@ -1943,27 +1945,27 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
       </div>
     </div>
 
-    <h3 class="sub">二、哪些裝置設備擔負起工作（4 大核心次系統設備）<span class="tag-en">4 CORE SIDECAR SUBSYSTEMS</span></h3>
+    <h3 class="sub">二、哪些裝置設備擔負起工作（<b>3 個核心加 1 個選配次系統設備</b>）<span class="tag-en">3 CORE + 1 OPTIONAL SIDECAR SUBSYSTEMS</span></h3>
     <div class="grid rv l5-devs" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
       <div class="card" style="--cc:#b8863b"><span class="corner"></span>
         <h4>1. 集中式 AC/DC 電源框與高功率模組</h4><div class="tagline">Power Shelf &amp; High-Power PSUs · 主力交直流整流核心</div>
-        <p><b>運作方式：</b>通常由 <b>6 層 110kW Power Shelf</b> 疊加（每層整合 6 顆 18.3kW PSU 模組），承擔主要 AC→800V DC 交直流整流、N+1 冗餘並聯與不斷電熱插拔供電。</p>
-        <div class="kd"><b>系統佔比與代表廠：</b>佔 880kW 側櫃 BOM 高達 <b>57%</b>；台達電（2308）、光寶科（2301）、Vertiv、XPC Power 主導。</div>
+        <p>運作方式：基準為 6 層 110 kW Power Shelf 疊加（每層 6 顆 18.3 kW PSU、合計約 660 kW），承擔主要 AC→800V DC 整流、N+1 冗餘並聯與熱插拔供電；<b>各廠規格含 Delta 18.5 kW、Flex 18.4 kW、Vertiv 30 kW × 最多 30 顆（輸出 800 kW）及 XPC AX8-110（110 kW／6 顆 PSU）</b>。<b>冷卻採第一代氣冷（NVIDIA 參考設計、Vertiv PowerDirect 5000），下一代與光寶等部分廠商才導入冷板液冷；效率為 Delta 最高 98%、Vertiv 峰值 98%（滿載 97.25%）、OCP 滿載端到端 &gt;96.5%～97%（原 98.5% 上限查無公布值）</b>。</p>
+        <div class="kd">系統佔比與代表廠：<b>高盛（二手轉述）估 880 kW 側櫃 BOM 佔 57%（約 19.6 萬美元），摩根大通估 660 kW 櫃佔 45%（配置不同、兩口徑並列）</b>；<b>元大估 800VDC 市占為台達電（2308）約 65%、光寶科（2301）約 25%、Vertiv 5%（修正原光寶 15～20%）</b>，另有 Flex、XPC Power。</div>
       </div>
       <div class="card" style="--cc:#2f7a5a"><span class="corner"></span>
-        <h4>2. 機架級高壓電池備援層架</h4><div class="tagline">Rack BBU Shelf · 取代灰區 UPS 的無縫備援</div>
-        <p><b>運作方式：</b>專為 800V／±400V 母線配置的高壓鋰電池組，直掛於直流母排，在市電斷電瞬間無縫放電，平滑切換至備用發電機的空窗期。</p>
-        <div class="kd"><b>系統佔比與代表廠：</b>佔側櫃 BOM <b>19%</b>；Panasonic（市占約 80%）、順達（3211）、AES-KY（6781）、台達／光寶整合層架。</div>
+        <h4>2. 機架級高壓電池備援層架</h4><div class="tagline">Rack BBU Shelf · <b>高壓直流無縫備援（UPS 完全退場屬後期架構）</b></div>
+        <p>運作方式：專為 800V／±400V 母線配置的高壓鋰電池組，直掛於直流母排，在市電斷電瞬間無縫放電以橋接發電機切換。<b>規格為 NVIDIA 參考設計 4 × 20 kW（80 kW 維持 60 秒）、Delta 每層 80 kW（共 480 kW）、Vertiv 至少 50 秒、OCP 規定 45～90 秒；滲透率花旗估 2027 年 &gt;85%，高盛估 Rubin 世代 55～65%、Feynman 世代 &gt;90%（95% 為高盛 2030 年數字）</b>。</p>
+        <div class="kd">系統佔比與代表廠：<b>高盛（二手轉述）估 880 kW 側櫃 BOM 佔 19%（約 6.5 萬美元），摩根大通估 660 kW 櫃佔 35%（配置不同、兩口徑並列）</b>；<b>Panasonic 約 80% 係外資轉述之「電芯層」數字（非模組或整櫃市占）</b>，模組與整合廠含順達（3211）、AES-KY（6781）、台達／光寶。</div>
       </div>
       <div class="card" style="--cc:#c2683f"><span class="corner"></span>
-        <h4>3. 超級電容儲能櫃</h4><div class="tagline">CBU / Capacitor Backup Shelf · 毫秒級尖峰吸收</div>
-        <p><b>運作方式：</b>由超高功率雙電層電容（EDLC）或高能電容模組串並聯構成，專責微秒至毫秒級超高速充放電，平抑 GPU 運算階躍尖峰、穩定母排電壓。</p>
-        <div class="kd"><b>系統佔比與代表廠：</b>佔側櫃 BOM <b>15%</b>；Skeleton Technologies、DG Matrix、台達電、Vertiv 佈局。</div>
+        <h4>3. 超級電容儲能櫃<b>（選配）</b></h4><div class="tagline">CBU / Capacitor Backup Shelf · <b>OCP 規格為選配（NVIDIA 第一代僅 PSU＋BBU）</b></div>
+        <p>運作方式：由超高功率電容模組串並聯構成，<b>依 NVIDIA 多時間尺度儲能定義負責「毫秒到秒級」充放電（電池負責秒到分鐘級）</b>，平抑 GPU 運算階躍尖峰並穩定母排電壓。<b>一手規格：Skeleton GrapheneCBU 800（800VDC／±400VDC、額定 160 kW、峰值 240 kW、320 kJ、液冷 4U）與 Vertiv PowerDirect 5000（最多 36 個 CBU，可承受 160% 負載 400 µs）</b>。</p>
+        <div class="kd">系統佔比與代表廠：<b>高盛（二手轉述）估 880 kW 側櫃 BOM 佔 15%（約 5.2 萬美元）</b>；Skeleton Technologies、Vertiv、台達電、DG Matrix 佈局。</div>
       </div>
       <div class="card" style="--cc:#8a5f22"><span class="corner"></span>
-        <h4>4. 側櫃內部配電單元與機櫃管理控制器</h4><div class="tagline">Sidecar PDU &amp; RMC · 配電保護與數位遙測中樞</div>
-        <p><b>運作方式：</b>整合立式直流銅排、模組輸出快速熔斷器、熱插拔盲插連接器，以及支援 <b>PMBus／Redfish</b> 協議的專屬管理控制器，即時監控各 PSU 與電池模組電壓、電流與健康度。</p>
-        <div class="kd"><b>系統佔比與代表廠：</b>連同結構線材佔 <b>9%</b>；Littelfuse、松川精密（7788）、凡甲（3526）、瀚荃（8103）卡位關鍵件。</div>
+        <h4>4. <b>配電、保護與連接</b></h4><div class="tagline">Sidecar Distribution, Protection &amp; Management · 配電保護與數位遙測中樞</div>
+        <p>運作方式：整合立式直流銅排、熔斷保護、盲插連接器與管理介面；<b>Vertiv 確認每顆 PSU 具熔斷器保護與熔斷偵測，並支援 Modbus 與 Redfish 管理協議（Skeleton CBU 亦支援 Redfish）</b>。<b>連接器方面，凡甲（3526）BBU 用 125～140A 連接器已向電源大廠送樣（原法說 4,200 W ÷ 140 A ≈ 30V，非 800V 額定、不可於 800V 脈絡引用）</b>。</p>
+        <div class="kd">系統佔比與代表廠：<b>高盛（二手轉述）估其他項目佔 880 kW 側櫃 BOM 9%</b>；<b>松川精密（7788）225A／900V 接觸器已小量出貨（單價約為交流繼電器的 20～30 倍、非 20～30 美元，法人推測每櫃 12～28 顆）</b>、凡甲（3526）、瀚荃（8103）；<b>Littelfuse 150～225A 模組級 HVDC 熔斷器待查證（L75QS 額定為 750Vdc，用於 800V 需另行確認）</b>。</div>
       </div>
     </div>
 
@@ -3683,13 +3685,15 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
       </div>
       <div class="comp-arrow" aria-hidden="true">↓</div>
       <div class="comp-tier-split" role="listitem">
-        <div class="comp-tier comp-tier-focus">
+        <div class="comp-tier comp-tier-focus comp-tier-jump" role="button" tabindex="0" data-comp-lens="protection" aria-controls="comp-parts">
           <div class="comp-tier-t">第三層 A：保護元件</div>
           <div class="comp-tier-d">Fuse、TVS、MOV、Surge Protection、eFuse、Current Sensing、Overcurrent Protection 等。</div>
+          <div class="comp-tier-cta">點擊檢視 G.1 保護元件總覽 ↓</div>
         </div>
-        <div class="comp-tier comp-tier-focus">
+        <div class="comp-tier comp-tier-focus comp-tier-jump" role="button" tabindex="0" data-comp-lens="magnetic" aria-controls="comp-parts">
           <div class="comp-tier-t">第三層 B：磁性元件</div>
           <div class="comp-tier-d">Power Inductor、TLVR、Coupled Inductor、Common-mode Choke、Differential-mode Choke、Planar Transformer 等。</div>
+          <div class="comp-tier-cta">點擊檢視 G.2 磁性元件總覽 ↓</div>
         </div>
       </div>
       <div class="comp-arrow" aria-hidden="true">↓</div>
@@ -3721,6 +3725,299 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
           toggle();
         }
       });
+    })();
+    </script>
+  </div>
+
+  <div class="comp-parts rv" id="comp-parts" aria-labelledby="compPartsH">
+    <h3 id="compPartsH" class="sub">元件視角專題總覽：保護元件 × 磁性元件<span class="tag-en">PARTS PERSPECTIVE · PROTECTION &amp; MAGNETIC SUB-SECTIONS</span></h3>
+    <p class="cp-intro">點擊下方「保護元件」或「磁性元件」子區塊，從零組件視角一次盤點對應之<b>核心設備、歸屬站別、主要供應商與已查證商用型號／系列</b>。</p>
+
+    <div class="cp-tabs" role="tablist" aria-label="保護元件與磁性元件子區塊切換">
+      <button type="button" class="cp-tab on" id="comp-prot" data-cp-tab="protection" role="tab" aria-selected="true" aria-controls="cpPanelProt">
+        <span class="cp-tab-k">G.1 · PROTECTION PARTS</span>
+        <span class="cp-tab-t">保護元件總覽（Protection Parts）</span>
+        <span class="cp-tab-d">SSCB · Fuse · 接觸器 · TVS · MOV · eFuse／Hot-Swap · 檢流電阻 · HVIL</span>
+        <span class="cp-tab-meta">12 類核心保護元件 · Station 1–8 · <span class="cp-tab-state">檢視中</span></span>
+      </button>
+      <button type="button" class="cp-tab" id="comp-mag" data-cp-tab="magnetic" role="tab" aria-selected="false" aria-controls="cpPanelMag">
+        <span class="cp-tab-k">G.2 · MAGNETIC PARTS</span>
+        <span class="cp-tab-t">磁性元件總覽（Magnetic Parts）</span>
+        <span class="cp-tab-d">TLVR 耦合電感 · 平面變壓器 · 共模／差模 EMI 扼流圈 · PFC 電感 · SST 高頻磁件 · 負載電抗器</span>
+        <span class="cp-tab-meta">6 類核心磁性元件 · Station 2–8 · <span class="cp-tab-state">點擊檢視 →</span></span>
+      </button>
+    </div>
+
+    <div class="cp-panel" id="cpPanelProt" role="tabpanel" aria-labelledby="comp-prot">
+      <div class="cp-phead">
+        <div>
+          <div class="cp-ptitle">G.1 保護元件全景：對應設備、供應商與查證型號</div>
+          <div class="cp-psub">涵蓋過流與無弧切斷、突波與過壓箝位、熱插拔控制與電流感測互鎖</div>
+        </div>
+        <div class="cp-fbar" data-cp-fbar="protection" role="group" aria-label="保護元件細分篩選">
+          <button type="button" class="cp-fbtn on" data-cp-sub="all">全部（12）</button>
+          <button type="button" class="cp-fbtn" data-cp-sub="ocp">切斷與滅弧（5）</button>
+          <button type="button" class="cp-fbtn" data-cp-sub="surge">突波與過壓（3）</button>
+          <button type="button" class="cp-fbtn" data-cp-sub="sense">熱插拔與感測（4）</button>
+        </div>
+      </div>
+      <div class="cp-tbl-wrap">
+        <table class="tbl cp-tbl" id="cpTblProt">
+          <thead>
+            <tr>
+              <th style="width:18%">保護元件類別與名稱</th>
+              <th style="width:9%">歸屬站別</th>
+              <th style="width:17%">對應核心設備</th>
+              <th style="width:16%">主要供應商</th>
+              <th style="width:20%">已查證商用型號／系列</th>
+              <th style="width:20%">關鍵規格與保護角色</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cp-sub="ocp">
+              <td><b>固態斷路器功率開關</b><span class="cp-en">SSCB · SiC MOSFET / SiC JFET</span></td>
+              <td class="cp-st">St. 4</td>
+              <td>固態斷路器（SSCB）</td>
+              <td>ABB、Infineon、SolarEdge</td>
+              <td><span class="cp-model">ABB SACE Infinitus</span>（IEC 60947-2 認證，達 2,500A）；<span class="cp-model">Infineon CoolSiC™ JFET</span> + SolarEdge 800V AIDC 平台</td>
+              <td>微秒級（μs）完全無弧切斷數千安培 800V 直流短路電流</td>
+            </tr>
+            <tr data-cp-sub="ocp">
+              <td><b>高壓直流快速熔斷器</b><span class="cp-en">HVDC Fast Fuse · Module &amp; Bus</span></td>
+              <td class="cp-st">St. 4 · 5</td>
+              <td>直流母線槽（Busway）、電源櫃進線箱、Power Shelf／BBU 分支</td>
+              <td>Eaton、Littelfuse、Mersen</td>
+              <td><span class="cp-model">Eaton Bussmann</span>（800VDC 15–20A 正式型錄；600–1,000A 待證實）；<span class="cp-model">Littelfuse</span>（800VDC 40–50A；L75QS 750Vdc）</td>
+              <td>800V 浮地系統正負兩極對稱配置，石英砂熔融成玻璃態滅弧之最後實體防線</td>
+            </tr>
+            <tr data-cp-sub="ocp">
+              <td><b>半導體超快速熔斷器</b><span class="cp-en">High-Speed Semiconductor Fuse</span></td>
+              <td class="cp-st">St. 3</td>
+              <td>MW 級集中整流器、固態變壓器（SST）直流輸出端</td>
+              <td>Mersen、Eaton、Littelfuse</td>
+              <td><span class="cp-model">Mersen Protistor® 系列</span>、<span class="cp-model">Eaton Bussmann 系列</span></td>
+              <td>極低熔化熱能積分（<i>I</i>²<i>t</i>），整流橋臂直通瞬間熔斷以保護高價 SiC 模組</td>
+            </tr>
+            <tr data-cp-sub="ocp">
+              <td><b>磁吹高壓直流接觸器</b><span class="cp-en">HVDC Magnetic-Blowout Contactor</span></td>
+              <td class="cp-st">St. 4 · 5</td>
+              <td>磁吹高壓直流接觸器（電源櫃主進線、BBU／CBU 隔離節點）</td>
+              <td>松川精密（7788）、TE Connectivity、ABB</td>
+              <td><span class="cp-model">松川 225A / 900V</span>（小量出貨；單價為交流繼電器 20–30 倍）；<span class="cp-model">TE KILOVAC 系列</span></td>
+              <td>永久磁鐵勞侖茲力拉弧＋H₂/N₂ 陶瓷氣密滅弧腔體，提供 100% 金屬實體隔離</td>
+            </tr>
+            <tr data-cp-sub="ocp">
+              <td><b>數位保護電驛與測試端熔斷器</b><span class="cp-en">Protective Relay / Test Fuse</span></td>
+              <td class="cp-st">St. 2 · 8</td>
+              <td>中壓 GIS 開關設備（161kV／345kV）、1.8MW 雙向直流測試系統</td>
+              <td>中興電（1513）、ABB、Siemens Energy、致茂（2360）、Eaton</td>
+              <td><span class="cp-model">中興電 345kV GIS</span>（唯一認證廠）；<span class="cp-model">致茂 62450D-2000HL</span>（1.8MW 測試台搭配快熔保護）</td>
+              <td>中壓電網工頻短路毫秒級跳脫保護與兆瓦級整櫃燒機測試之實體物理防線</td>
+            </tr>
+            <tr data-cp-sub="surge">
+              <td><b>高壓瞬態電壓抑制二極體</b><span class="cp-en">800V–1,200V TVS Diode &amp; Array</span></td>
+              <td class="cp-st">St. 4 · 7</td>
+              <td>瞬態電壓抑制模組（SPD）、匯流排過壓防護、GPU／HBM 電源軌</td>
+              <td>德微（3675 / 亞昕）、Littelfuse、Diodes</td>
+              <td><span class="cp-model">德微 800VDC TVS</span>（1000V/1200V 布局中；亞昕開發 <span class="cp-model">8kW TVS</span>）；<span class="cp-model">Littelfuse TVS 陣列</span></td>
+              <td>奈秒級（ns）雪崩擊穿箝位反電動勢突波；板端受惠多相多軌供電用量倍增</td>
+            </tr>
+            <tr data-cp-sub="surge">
+              <td><b>高能金屬氧化物壓敏電阻</b><span class="cp-en">High-Energy MOV</span></td>
+              <td class="cp-st">St. 4</td>
+              <td>固態斷路器（SSCB）、高壓配電箱（PDB）</td>
+              <td>Littelfuse、TDK、Panasonic</td>
+              <td><span class="cp-model">高能 ZnO 陶瓷壓敏電阻系列</span>（工業高能級 MOV）</td>
+              <td>並聯於固態開關兩端，吸收微秒驟斷大電流時母線寄生電感釋放之 ½<i>LI</i>² 能量</td>
+            </tr>
+            <tr data-cp-sub="surge">
+              <td><b>氧化鋅突波避雷器</b><span class="cp-en">Metal-Oxide Surge Arrester</span></td>
+              <td class="cp-st">St. 1</td>
+              <td>中壓進線併網與防雷設備（13.8kV–34.5kV MV Switchgear）</td>
+              <td>Siemens Energy、ABB、Eaton、中興電（1513）</td>
+              <td><span class="cp-model">13.8kV–34.5kV ZnO 中壓避雷器系列</span></td>
+              <td>利用非線性電阻吸收中壓電網雷擊與開關切換引發之瞬態過電壓</td>
+            </tr>
+            <tr data-cp-sub="sense">
+              <td><b>隔離型高壓熱插拔控制 IC／eFuse</b><span class="cp-en">Isolated Hot-Swap Controller &amp; eFuse</span></td>
+              <td class="cp-st">St. 5 · 6</td>
+              <td>運算托盤進線保護板（Tray PDB）、48V／54V 中間匯流排與配電板</td>
+              <td>Texas Instruments（TI）</td>
+              <td><span class="cp-model">TI LMI800PS</span>（PREVIEW，5 kVrms 隔離、&gt;8mm 爬電、360 ns 短路反應、DISC 引腳）；48V eFuse 系列</td>
+              <td>800V 級驅動外部高壓功率開關抑制湧浪並主動放電；中低壓軌道採單晶片 eFuse</td>
+            </tr>
+            <tr data-cp-sub="sense">
+              <td><b>高壓熱插拔功率開關與放電網路</b><span class="cp-en">Hot-Swap MOS &amp; Active Discharge</span></td>
+              <td class="cp-st">St. 5 · 6</td>
+              <td>BBU 抽屜保護板、運算托盤高壓進線端（Compute Tray Inlet）</td>
+              <td>博盛（7712）、富鼎（8261）、強茂（2481）、Infineon、onsemi、國巨（2327）、Vishay</td>
+              <td><span class="cp-model">Infineon OptiMOS™</span>、<span class="cp-model">博盛 Hot-Swap MOS</span>（800V BBU 位置待查證）、<span class="cp-model">國巨／Vishay 放電電阻網路</span></td>
+              <td>受控軟啟動限流防拉弧，並於托盤拔出瞬間於 1 秒內強制洩放電容殘餘高壓</td>
+            </tr>
+            <tr data-cp-sub="sense">
+              <td><b>毫歐級精密檢流電阻</b><span class="cp-en">Current Shunt / Current Sensing</span></td>
+              <td class="cp-st">St. 4 · 5</td>
+              <td>固態斷路器（SSCB）、智慧 PDU、BBU 充放電監測模組</td>
+              <td>Vishay、國巨（2327）</td>
+              <td><span class="cp-model">Vishay WSKP / WSL 系列</span>、<span class="cp-model">國巨精密檢流電阻</span></td>
+              <td>超低阻值與低溫漂（Low TCR），提供微秒級母線電流採樣以觸發過流保護</td>
+            </tr>
+            <tr data-cp-sub="sense">
+              <td><b>長短針高壓互鎖端子</b><span class="cp-en">HVIL Interlock Pins</span></td>
+              <td class="cp-st">St. 4 · 8</td>
+              <td>高壓互鎖連接器、Power Whip 線纜束、L11 機櫃 RMC 監控單元</td>
+              <td>貿聯-KY（3665）、TE Connectivity、Amphenol、良維（6290）</td>
+              <td><span class="cp-model">HVIL 長短針高壓互鎖連接器</span>與 <span class="cp-model">100A / 130A Power Whip</span></td>
+              <td>訊號短針先斷開並在毫秒級向上游發出去能信號，杜絕帶載插拔致命直流電弧</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cp-panel" id="cpPanelMag" role="tabpanel" aria-labelledby="comp-mag" hidden>
+      <div class="cp-phead">
+        <div>
+          <div class="cp-ptitle">G.2 磁性元件全景：對應設備、供應商與查證型號</div>
+          <div class="cp-psub">涵蓋板端千安培 TLVR 電感、64:1 高頻平面變壓器、EMI 扼流圈、PFC 電感與 SST／電網變壓磁芯</div>
+        </div>
+        <div class="cp-fbar" data-cp-fbar="magnetic" role="group" aria-label="磁性元件細分篩選">
+          <button type="button" class="cp-fbtn on" data-cp-sub="all">全部（6）</button>
+          <button type="button" class="cp-fbtn" data-cp-sub="board">板端與降壓高頻（2）</button>
+          <button type="button" class="cp-fbtn" data-cp-sub="grid">濾波與變壓磁芯（4）</button>
+        </div>
+      </div>
+      <div class="cp-tbl-wrap">
+        <table class="tbl cp-tbl" id="cpTblMag">
+          <thead>
+            <tr>
+              <th style="width:18%">磁性元件類別與名稱</th>
+              <th style="width:9%">歸屬站別</th>
+              <th style="width:17%">對應核心設備</th>
+              <th style="width:16%">主要供應商</th>
+              <th style="width:20%">已查證商用型號／系列</th>
+              <th style="width:20%">關鍵規格與磁性角色</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cp-sub="board">
+              <td><b>TLVR 雙繞組耦合電感</b><span class="cp-en">TLVR / Coupled Power Inductor + Lc</span></td>
+              <td class="cp-st">St. 7</td>
+              <td>GPU 核心多相 VRM（12V/50V→0.8V）、垂直供電（VPD）模組</td>
+              <td>臺慶科（3357）、台達電（乾坤 Cyntec）、Eaton、今展科（6432 / Arlitech 跨界焦點）</td>
+              <td><span class="cp-model">臺慶科 TLVR 耦合電感</span>（已切入 GB200／GB300 與兩家美系 CSP）；<span class="cp-model">乾坤大電流功率電感</span>；<span class="cp-model">Eaton TLVR 系列</span></td>
+              <td>各相次級繞組串聯加補償電感 <i>L</i><sub>c</sub>，抑制極端 <a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt">d<i>i</i>/d<i>t</i></a> 下電壓跌落（ASP 增 +50–200%）</td>
+            </tr>
+            <tr data-cp-sub="board">
+              <td><b>多層 PCB 埋入式高頻平面變壓器</b><span class="cp-en">Planar Transformer · 800V→12V</span></td>
+              <td class="cp-st">St. 5 · 6</td>
+              <td>64:1 LLC 諧振直流轉換器（800V→12V）、800V 入口降壓層架、高功率 PSU</td>
+              <td>臺慶科（3357）、TDK、台達電（乾坤 Cyntec）、今展科（Arlitech 高變比切入焦點）</td>
+              <td><span class="cp-model">64:1 高變比多層 PCB 平面變壓器</span>（500kHz–1MHz，8mm 薄型化、面積減 26%）</td>
+              <td>扁平銅箔走線結合超薄低損耗鐵氧體磁芯直接貼附水冷板，抑制高頻集膚效應並兼顧 800V 爬電距離</td>
+            </tr>
+            <tr data-cp-sub="grid">
+              <td><b>高頻共模／差模扼流圈</b><span class="cp-en">Common-Mode &amp; Differential-Mode EMI Chokes</span></td>
+              <td class="cp-st">St. 3 · 5</td>
+              <td>MW 級集中整流器 AC 輸入端 EMI 濾波器、SST、Power Shelf 濾波級</td>
+              <td>臺慶科（3357）、TDK、Murata、台達電（乾坤 Cyntec）</td>
+              <td><span class="cp-model">三相高壓高頻 CM / DM EMI 扼流圈系列</span>（臺慶科／TDK／Murata／乾坤）</td>
+              <td>抑制高壓高頻 SiC／GaN 切換產生之傳導電磁干擾與電網雜訊（純濾波元件，非斷路裝置）</td>
+            </tr>
+            <tr data-cp-sub="grid">
+              <td><b>大功率 PFC 功率電感與磁芯</b><span class="cp-en">PFC Power Inductors &amp; Chokes</span></td>
+              <td class="cp-st">St. 5</td>
+              <td>800V 電源側櫃（Sidecar）18.3kW–30kW PSU 多相交錯 PFC 電路</td>
+              <td>臺慶科（3357）、TDK、台達電（乾坤 Cyntec）</td>
+              <td><span class="cp-model">高飽和磁通 PFC 功率電感／磁粉芯</span>（對應 18.3kW–30kW PSU 交錯 PFC）</td>
+              <td>承載高壓大電流交錯功率因數校正儲能與濾波，在高溫與高功率密度下維持低鐵損</td>
+            </tr>
+            <tr data-cp-sub="grid">
+              <td><b>SST 高頻隔離磁性元件與電力變壓器鐵芯</b><span class="cp-en">SST HF Magnetics &amp; Power Transformer Core</span></td>
+              <td class="cp-st">St. 2 · 3</td>
+              <td>中壓電力／配電變壓器（13.8–34.5kV→480V）、固態變壓器（SST）</td>
+              <td>華城（1519）、士電（1503）、中興電（1513）、Eaton、Hitachi Energy、台達電（2308）</td>
+              <td><span class="cp-model">台達電 SST 工程驗證樣機</span>（效率 98.5%、體積減 63%）；<span class="cp-model">華城／士電／Eaton 中壓變壓器</span></td>
+              <td>Station 2 採矽鋼片工頻降壓；Station 3 SST 改用高頻中壓隔離變壓器以大幅縮小佔地</td>
+            </tr>
+            <tr data-cp-sub="grid">
+              <td><b>兆瓦級測試負載電抗器</b><span class="cp-en">Load Reactor / High-Power Test Inductor</span></td>
+              <td class="cp-st">St. 8</td>
+              <td>100kW–1.8MW 雙向直流電源測試機台與整櫃動態負載介面</td>
+              <td>致茂（2360）、Eaton</td>
+              <td><span class="cp-model">致茂 62450D-2000HL</span>（1.8MW 雙向直流測試系統，94% 能量回生搭配大功率電抗）</td>
+              <td>模擬 GPU 兆瓦級動態抽載衝擊，並平滑雙向逆變能量回生至電網之電流波形</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+    (function(){
+      const root=document.getElementById('comp-parts');
+      if(!root)return;
+      const tabs=[...root.querySelectorAll('.cp-tab')];
+      const panels={
+        protection:document.getElementById('cpPanelProt'),
+        magnetic:document.getElementById('cpPanelMag')
+      };
+      const setLens=(lens,scrollToParts)=>{
+        if(!panels[lens])lens='protection';
+        tabs.forEach(btn=>{
+          const on=btn.dataset.cpTab===lens;
+          btn.classList.toggle('on',on);
+          btn.setAttribute('aria-selected',on?'true':'false');
+          const st=btn.querySelector('.cp-tab-state');
+          if(st)st.textContent=on?'檢視中':'點擊檢視 →';
+        });
+        Object.keys(panels).forEach(k=>{
+          if(panels[k])panels[k].hidden=k!==lens;
+        });
+        document.querySelectorAll('#rail a[data-comp-lens]').forEach(a=>{
+          a.classList.toggle('cp-sub-on',a.dataset.compLens===lens);
+        });
+        if(scrollToParts){
+          root.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      };
+
+      tabs.forEach(btn=>btn.addEventListener('click',()=>setLens(btn.dataset.cpTab,false)));
+
+      document.querySelectorAll('[data-comp-lens]').forEach(el=>{
+        el.addEventListener('click',e=>{
+          if(e.target.closest('.term,.gloss-link'))return;
+          const lens=el.dataset.compLens;
+          if(el.tagName==='A')e.preventDefault();
+          setLens(lens,true);
+        });
+        if(el.getAttribute('role')==='button'){
+          el.addEventListener('keydown',e=>{
+            if(e.key==='Enter'||e.key===' '){
+              e.preventDefault();
+              setLens(el.dataset.compLens,true);
+            }
+          });
+        }
+      });
+
+      root.querySelectorAll('.cp-fbar').forEach(bar=>{
+        const key=bar.dataset.cpFbar;
+        const panel=panels[key];
+        if(!panel)return;
+        const fbtns=[...bar.querySelectorAll('.cp-fbtn')];
+        const rows=[...panel.querySelectorAll('tbody tr')];
+        bar.addEventListener('click',e=>{
+          const btn=e.target.closest('.cp-fbtn');
+          if(!btn)return;
+          const sub=btn.dataset.cpSub||'all';
+          fbtns.forEach(b=>b.classList.toggle('on',b===btn));
+          rows.forEach(r=>{r.hidden=sub!=='all'&&r.dataset.cpSub!==sub;});
+        });
+      });
+
+      if(location.hash==='#comp-mag')setLens('magnetic',false);
+      else if(location.hash==='#comp-prot')setLens('protection',false);
     })();
     </script>
   </div>
@@ -5600,6 +5897,51 @@ button:active,.rail a:active,summary:active,a.goto:active{opacity:.65}
 #comp .comp-phys-supp{margin-top:10px;padding:9px 12px;background:#f8f2e7;border-left:3px solid var(--copper);border-radius:0 6px 6px 0}
 #comp .comp-phys-supp-k{display:block;font-size:11.5px;font-weight:800;color:var(--copper-d);letter-spacing:.03em;margin-bottom:4px}
 #comp .comp-phys-supp p{margin:0;font-size:13px;line-height:1.68;color:var(--body)}
+
+/* Section G (#comp): Protection Parts & Magnetic Parts Sub-Section */
+#comp .comp-tier-jump{cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+#comp .comp-tier-jump:hover{border-color:var(--copper-d);background:#fffaf0;box-shadow:0 4px 14px rgba(154,90,42,.1)}
+#comp .comp-tier-jump:focus-visible{outline:2px solid var(--copper-d);outline-offset:2px}
+#comp .comp-tier-cta{margin-top:8px;font-size:12px;font-weight:700;color:var(--copper-d)}
+#comp .comp-parts{margin:28px 0 32px;scroll-margin-top:28px}
+#comp .cp-intro{margin:2px 0 14px;font-size:14px;color:var(--body);line-height:1.7}
+#comp .cp-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+#comp .cp-tab{appearance:none;text-align:left;display:flex;flex-direction:column;gap:5px;padding:16px 18px;background:var(--panel);border:1px solid var(--rule2);border-top:2px solid var(--rule2);border-radius:10px;cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+#comp .cp-tab:hover{border-color:var(--copper);background:#fffdf9;box-shadow:0 4px 14px rgba(34,31,27,.06)}
+#comp .cp-tab:focus-visible{outline:2px solid var(--copper-d);outline-offset:2px}
+#comp .cp-tab[data-cp-tab="protection"].on{border-color:var(--copper-d);border-top-color:var(--copper-d);background:#fffdf9;box-shadow:0 6px 18px rgba(154,90,42,.11)}
+#comp .cp-tab[data-cp-tab="magnetic"].on{border-color:#2f5d50;border-top-color:#2f5d50;background:#fffdf9;box-shadow:0 6px 18px rgba(47,93,80,.11)}
+#comp .cp-tab-k{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut)}
+#comp .cp-tab[data-cp-tab="protection"].on .cp-tab-k{color:var(--copper-d)}
+#comp .cp-tab[data-cp-tab="magnetic"].on .cp-tab-k{color:#2f5d50}
+#comp .cp-tab-t{font-family:var(--serif);font-size:17px;font-weight:800;color:var(--ink);line-height:1.35}
+#comp .cp-tab-d{font-size:12.5px;color:var(--mut);line-height:1.55}
+#comp .cp-tab-meta{margin-top:4px;padding-top:8px;border-top:1px solid var(--rule);font-size:12px;color:var(--body);font-variant-numeric:tabular-nums}
+#comp .cp-tab-state{font-weight:800;color:var(--copper-d)}
+#comp .cp-tab[data-cp-tab="magnetic"].on .cp-tab-state{color:#2f5d50}
+#comp .cp-panel{background:var(--panel);border:1px solid var(--rule2);border-radius:10px;padding:16px 18px;animation:rtFadeSlide .18s ease}
+#comp .cp-panel[hidden]{display:none}
+#comp .cp-phead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+#comp .cp-ptitle{font-family:var(--serif);font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.35}
+#comp .cp-psub{font-size:12.5px;color:var(--mut);margin-top:3px}
+#comp .cp-fbar{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#efe9dd;border:1px solid var(--rule2);border-radius:8px}
+#comp .cp-fbtn{appearance:none;border:none;background:transparent;color:var(--mut);font-size:12px;font-weight:700;padding:5px 11px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+#comp .cp-fbtn:hover{color:var(--ink)}
+#comp .cp-fbtn.on{background:#fffdf9;color:var(--ink);box-shadow:0 1px 3px rgba(34,31,27,.08)}
+#comp .cp-tbl-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:#fffdf9}
+#comp .cp-tbl{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:1.62;font-variant-numeric:tabular-nums}
+#comp .cp-tbl thead th{background:#f3ede1;color:var(--ink);font-weight:800;font-size:12px;padding:10px 12px;border-bottom:1.5px solid var(--rule2);text-align:left;white-space:nowrap}
+#comp .cp-tbl tbody td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--body)}
+#comp .cp-tbl tbody tr:last-child td{border-bottom:none}
+#comp .cp-tbl tbody tr:hover td{background:#fcf9f3}
+#comp .cp-tbl tbody tr[hidden]{display:none}
+#comp .cp-en{display:block;font-family:var(--mono);font-size:11px;color:var(--mut);font-weight:500;margin-top:2px;line-height:1.4}
+#comp .cp-st{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--copper-d);white-space:nowrap}
+#comp .cp-model{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);background:#f5efe3;padding:1px 5px;border-radius:3px}
+@media(max-width:760px){
+  #comp .cp-tabs{grid-template-columns:1fr}
+  #comp .cp-panel{padding:14px 12px}
+}
 
 /* ===== Section H (#aivsev): AI 800V vs EV 800V Editorial Benchmark ===== */
 #aivsev{margin-top:56px}
