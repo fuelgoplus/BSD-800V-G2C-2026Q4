@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>路線之爭：五個還沒定案的技術選擇｜800V HVDC 供電架構解析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts (Traditional Chinese primary + Briefing Latin pairings) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --active-ring: 0 0 0 2px var(--secondary);
+      --card-shadow-hover: 0 4px 14px color-mix(in srgb, var(--on-surface) 8%, transparent);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+    .dossier-meta-en {
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Typography */
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 65ch;
+    }
+    .hero-lede {
+      margin: var(--space-md) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 68ch;
+    }
+
+    /* Key KPI strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .figure-note {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.125rem 0.4rem;
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tags & badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .tag-gold {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-pine {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-warn {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .tag-solid-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Section 01: Three Routes */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .route-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-top: 3px solid var(--secondary);
+    }
+    .route-card[data-route="2"] {
+      border-top-color: var(--data-2);
+    }
+    .route-card[data-route="3"] {
+      border-top-color: var(--data-3);
+    }
+    .route-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .route-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .route-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .route-spec {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .route-diagram {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .route-diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .route-dl {
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+    }
+    .route-dl-item {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .route-dl-item dt {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .route-dl-item dd {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .callout-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box h3 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    /* Section 02: Interactive 5 Undecided Technology Choices */
+    .interaction-hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+    .interaction-hint-bar strong {
+      color: var(--on-surface);
+    }
+    .choice-nav-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* 5-Block Grid */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .choice-block {
+      position: relative;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 158px;
+      transition:
+        background-color var(--dur-short) var(--ease-out),
+        box-shadow var(--dur-short) var(--ease-out),
+        transform var(--dur-micro) var(--ease-out);
+      color: var(--on-surface);
+    }
+    .choice-block:hover {
+      background: var(--surface-container-low);
+      box-shadow: var(--card-shadow-hover);
+      transform: translateY(-2px);
+    }
+    .choice-block:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .choice-block.is-active {
+      background: var(--surface-container-low);
+      box-shadow: var(--active-ring), var(--card-shadow-hover);
+    }
+    .choice-block.is-active::after {
+      content: "";
+      position: absolute;
+      left: var(--space-md);
+      right: var(--space-md);
+      bottom: 0;
+      height: 3px;
+      background: var(--primary-container);
+      border-radius: var(--badge-radius);
+    }
+    .choice-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .choice-block-cat {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .choice-block-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .choice-block-question {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .choice-block-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Live Detail Inspector Panel */
+    .inspector-panel {
+      margin-top: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 440px;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .inspector-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .inspector-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .inspector-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .inspector-controversy {
+      margin: 0;
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.98rem;
+      max-width: 72ch;
+    }
+    .inspector-lead-pill {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      max-width: 360px;
+    }
+    .inspector-lead-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .inspector-lead-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .inspector-body {
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0.35; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .contenders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .contender-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .contender-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .contender-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .contender-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .contender-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+    }
+    .contender-list li {
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .item-key {
+      font-weight: 700;
+      color: var(--secondary);
+      margin-right: var(--space-xs);
+    }
+
+    /* Inline SVG chart inside Choice 4 or Choice 5 matrix */
+    .sub-table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .briefing-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    .briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .inspector-callout {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    .inspector-callout strong {
+      color: var(--on-surface);
+    }
+
+    .penetration-chart-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .penetration-chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .penetration-chart-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Section 03: Supply Chain Matrix */
+    .matrix-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .filter-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface);
+      padding: 0.45rem 0.9rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+    }
+    .filter-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .filter-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matrix-row-hidden {
+      display: none;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .routes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .choices-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .callout-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .routes-grid,
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+      .choice-block {
+        min-height: auto;
+      }
+      .inspector-panel {
+        padding: var(--space-md);
+        min-height: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / BRIEFING HOOK -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BRIEFING</span>
+          <span class="dossier-meta"><span class="dossier-meta-en">TECHNOLOGY BETS · SECTION A</span>｜AI 資料中心供電架構深度解析</span>
+        </div>
+        <span class="dossier-meta">依據來源：HVDC 供電路線之爭（2026Q4）</span>
+      </div>
+
+      <h1 class="hero-title">路線之爭：五個還沒定案的技術選擇</h1>
+      <p class="hero-standfirst">從電網中壓到 GPU 晶片，AI 機櫃功耗正從 40–120kW 跨向 600kW–1MW+。同一項供電功能，業界有多套架構同時競逐——哪些技術已率先出貨、誰正在領先、台廠又站在哪一邊？</p>
+      <p class="hero-lede">傳統 54V 機櫃在 600kW 下電流將飆破 11,000 安培、電源與電池更需占去 64U 空間。升壓與電源櫃解耦雖成共識，但在「匯流排電壓、機櫃內外配置、中壓整流、儲能形式、功率半導體材料」五個戰場上，業界路線仍未定案。</p>
+
+      <div class="kpi-strip">
+        <article class="figure-card">
+          <div class="figure-label"><span class="index-num">KEY 01</span> 2026 實際出貨主體</div>
+          <div class="figure-value">±400V 對稱架構</div>
+          <div class="figure-note">2026 Q3 量產、下半年出貨，CSP 自研 ASIC 機櫃先行（非原生 800V）。</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label"><span class="index-num">KEY 02</span> 原生 800V 主力拐點</div>
+          <div class="figure-value">2027–2028 年</div>
+          <div class="figure-note">2027 Vera Rubin 採用率約 10%，Rubin Ultra / Kyber 才是規模放量期。</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label"><span class="index-num">KEY 03</span> 單櫃電源產值躍升</div>
+          <div class="figure-value">3.6 萬 → 40 萬美元</div>
+          <div class="figure-note">較傳統交流設備放大約 10 倍；Sidecar 市場 2028 年峰值估約 110 億美元。</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label"><span class="index-num">KEY 04</span> 下一個關鍵觀察點</div>
+          <div class="figure-value">OCP Global Summit</div>
+          <div class="figure-note">2026/10/12–15 聚焦尚未公開的原生 800V「Mt Diablo 2.0」規格動向。</div>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: THE THREE ROUTES -->
+    <section aria-labelledby="sec-routes-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PART 01</span>
+          <span class="dossier-meta">電壓架構分流｜THE THREE ROUTES</span>
+        </div>
+        <span class="dossier-meta">±400V vs 0–800V vs 50V ORW</span>
+      </div>
+
+      <h2 id="sec-routes-heading" class="section-title">先看三條路線：機櫃匯流排的三種截然不同解法</h2>
+      <p class="section-standfirst">在資料中心高壓直流轉型中，針對「機櫃層級究竟要採用何種電壓與匯流排規格」，業界分化出三條明確路線——兩條高壓直流路線，以及 AMD 選擇不升壓的第三條路線。</p>
+
+      <div class="routes-grid">
+        <!-- Route 1 -->
+        <article class="route-card" data-route="1">
+          <div class="route-header">
+            <div class="route-top-row">
+              <span class="index-num">路線 1</span>
+              <span class="tag tag-slate">2026 實際出貨主力</span>
+            </div>
+            <h3 class="route-name">±400V（正負對稱）</h3>
+            <div class="route-spec">Mt. Diablo (OCP) · 3 線 (+400V / 0V / −400V)</div>
+          </div>
+
+          <div class="route-diagram" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96">
+              <line x1="18" y1="22" x2="215" y2="22" stroke="var(--data-1)" stroke-width="3"/>
+              <line x1="18" y1="48" x2="215" y2="48" stroke="var(--on-surface-variant)" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="18" y1="74" x2="215" y2="74" stroke="var(--data-1)" stroke-width="3"/>
+              <text x="20" y="16" font-family="var(--font-label)" font-size="10" fill="var(--data-1)" font-weight="600">+400V</text>
+              <text x="20" y="42" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">0V 中點（接地參考）</text>
+              <text x="20" y="68" font-family="var(--font-label)" font-size="10" fill="var(--data-1)" font-weight="600">−400V</text>
+              <line x1="228" y1="22" x2="228" y2="74" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <circle cx="228" cy="22" r="3" fill="var(--data-1)"/>
+              <circle cx="228" cy="74" r="3" fill="var(--data-1)"/>
+              <text x="236" y="45" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)" font-weight="600">極間 800V</text>
+              <text x="236" y="60" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">對地 400V</text>
+            </svg>
+          </div>
+
+          <dl class="route-dl">
+            <div class="route-dl-item">
+              <dt>主要推手</dt>
+              <dd>Google、Meta、Microsoft（+ AWS 部分）貢獻給 OCP 的 Mt. Diablo 規格，對應 100s kW 到 1MW+。</dd>
+            </div>
+            <div class="route-dl-item">
+              <dt>優點與代價</dt>
+              <dd><strong>優點：</strong>對地僅 400V，可沿用 380V 直流生態、安規門檻低一級，並使用成熟便宜的 <strong>650V 矽元件</strong>。<br><strong>代價：</strong>需 3 根直流導線，且需正負負載平衡控制。</dd>
+            </div>
+            <div class="route-dl-item">
+              <dt>量產時程與台廠</dt>
+              <dd><strong>2026 Q3 量產、2026 下半年出貨</strong>，CSP 的 ASIC 機櫃先行；部分 400V 案件因量小加缺料延至 2027（華南 9/29）。台廠：台達電（±400V 180kW 機架 + 150kW BBU，900kW 櫃 2026 占營收約 1%）、光寶科、AES-KY／順達（±400V BBU 已出貨）。</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Route 2 -->
+        <article class="route-card" data-route="2">
+          <div class="route-header">
+            <div class="route-top-row">
+              <span class="index-num">路線 2</span>
+              <span class="tag tag-gold">2027–2028 放量拐點</span>
+            </div>
+            <h3 class="route-name">0–800V 單極</h3>
+            <div class="route-spec">NVIDIA 架構 · 2 線 (+800V / 0V) · 預留 ±750V</div>
+          </div>
+
+          <div class="route-diagram" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96">
+              <line x1="18" y1="26" x2="215" y2="26" stroke="var(--data-2)" stroke-width="3.5"/>
+              <line x1="18" y1="70" x2="215" y2="70" stroke="var(--on-surface)" stroke-width="3"/>
+              <text x="20" y="19" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)" font-weight="600">+800V（未來可升 ±750V）</text>
+              <text x="20" y="63" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)" font-weight="600">0V 回流母線</text>
+              <line x1="228" y1="26" x2="228" y2="70" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <circle cx="228" cy="26" r="3" fill="var(--data-2)"/>
+              <circle cx="228" cy="70" r="3" fill="var(--on-surface)"/>
+              <text x="236" y="45" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)" font-weight="600">極間 800V</text>
+              <text x="236" y="60" font-family="var(--font-label)" font-size="10" fill="var(--error)">對地 800V</text>
+            </svg>
+          </div>
+
+          <dl class="route-dl">
+            <div class="route-dl-item">
+              <dt>主要推手</dt>
+              <dd>NVIDIA（660kW 參考設計、800V Safe Busway、機櫃最後一段 800V 2-wire）、AWS 傾向；Kyber 標榜「Mt. Diablo 電氣相容」。</dd>
+            </div>
+            <div class="route-dl-item">
+              <dt>優點與代價</dt>
+              <dd><strong>優點：</strong>僅需 2 線、銅用量最省、效率最高，同一基礎設施從 100kW 撐到 1MW+，可借鏡 EV 800V（1,200V SiC）生態。<br><strong>代價：</strong>對地 800V 使絕緣與防電弧要求倍增，需 <strong>1,200V 級元件</strong>與固態斷路器；NEC 2029 版才開始納入。</dd>
+            </div>
+            <div class="route-dl-item">
+              <dt>量產時程與台廠</dt>
+              <dd><strong>2026 下半年 &lt;500 台小量、2027 Vera Rubin 採用率約 10%、Rubin Ultra／Kyber 才是主力</strong>（SemiAnalysis 估原生 800V 量產要 2028）。台廠：台達電、光寶科（660kW 全液冷 Sidecar，2027 Q1 大量出貨）、貿聯（唯一入列的連接器台廠）。</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Route 3 -->
+        <article class="route-card" data-route="3">
+          <div class="route-header">
+            <div class="route-top-row">
+              <span class="index-num">路線 3</span>
+              <span class="tag tag-pine">不升壓硬扛方案</span>
+            </div>
+            <h3 class="route-name">AMD Helios（50V BUS）</h3>
+            <div class="route-spec">ORW 寬體機櫃 (120cm × 44OU) · 50V 匯流排</div>
+          </div>
+
+          <div class="route-diagram" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96">
+              <rect x="18" y="20" width="197" height="56" rx="4" fill="var(--positive-soft)" stroke="var(--data-3)" stroke-width="1.5"/>
+              <line x1="28" y1="38" x2="205" y2="38" stroke="var(--data-3)" stroke-width="5"/>
+              <line x1="28" y1="58" x2="205" y2="58" stroke="var(--on-surface)" stroke-width="5"/>
+              <text x="30" y="32" font-family="var(--font-label)" font-size="10" fill="var(--data-3)" font-weight="600">50V 粗導體匯流排</text>
+              <text x="30" y="71" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">全機直接液冷（18 托盤 / 72 GPU）</text>
+              <text x="226" y="42" font-family="var(--font-label)" font-size="10" fill="var(--data-3)" font-weight="600">維持 50V</text>
+              <text x="226" y="57" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">48V 風扇 IC</text>
+            </svg>
+          </div>
+
+          <dl class="route-dl">
+            <div class="route-dl-item">
+              <dt>技術規格與算力</dt>
+              <dd>採 ORW 規格（寬 120cm、高 44OU），維持 <strong>50V 匯流排</strong>搭配全機直接液冷。18 組運算托盤、全櫃 72 顆 GPU、31TB HBM4、1.7PB/s；較 Vera Rubin NVL72 之 FP4 算力 / HBM / Scale-out 頻寬高出 15% / 50% / 50%。</dd>
+            </div>
+            <div class="route-dl-item">
+              <dt>核心代價</dt>
+              <dd>不走高壓直流、改以全機液冷與更粗導體硬扛，代價轉移至散熱與連接：<strong>風扇驅動 IC 用量升至 400–500 顆</strong>且改用 48V，單價較 12V 倍增（元富／中信 2026/8/26）。</dd>
+            </div>
+            <div class="route-dl-item">
+              <dt>量產時程與判讀警示</dt>
+              <dd><strong>2026 下半年量產</strong>（國泰證期 2026/8/28）；目標出貨 3,000 台、2027 年目標市占 15%（元富／中信投顧 2026/8/26）。<span class="tag tag-warn">注意</span> 券商報告未揭露整櫃總功率，不可直接推論為「高功率也不必升壓」。</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="callout-pair">
+        <div class="aside-box">
+          <h3><span class="tag tag-slate">名詞釋義</span> 「極間」與「對地」電壓為何關鍵？</h3>
+          <p><strong>極間電壓</strong>是兩條供電線之間的壓差（±400V 與 0–800V 兩邊都是 800V）；<strong>對地電壓</strong>則是人或機殼誤觸時承受的電壓，越低越安全、零件耐壓門檻與成本越低。±400V 對地僅 400V（650V 元件級），800V 單極對地則是 800V（1,200V 元件級）。</p>
+        </div>
+        <div class="aside-box">
+          <h3><span class="tag tag-solid-gold">市場迷思</span> 最容易搞錯的一件事：2026 出貨主體不是 800V</h3>
+          <p>目前已公開的 OCP 側掛規格是 <strong>±400V（Diablo 400 v0.7）</strong>，原生 800V 的「Mt Diablo 2.0」尚未公開。台廠 2026 年真正放量出貨的是 CSP 自研 ASIC 的 ±400V 機櫃，而非 NVIDIA 800V。不過 Sidecar 電源櫃的「空間解耦」兩邊都會發生，純寬能隙（SiC／GaN）廠則需等單極 800V 才迎來真正的內容價值拐點。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE FIVE UNDECIDED TECHNOLOGY CHOICES -->
+    <section aria-labelledby="sec-choices-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PART 02</span>
+          <span class="dossier-meta">互動戰場圖譜｜FIVE UNDECIDED TECHNOLOGY CHOICES</span>
+        </div>
+        <span class="dossier-meta">懸停 / 點擊方格檢視完整技術對比</span>
+      </div>
+
+      <h2 id="sec-choices-heading" class="section-title">五個還沒定案的技術選擇</h2>
+      <p class="section-standfirst">從機櫃匯流排、電源擺放位置、中壓前端轉換、儲能備援配置到功率半導體材料，五大關鍵選擇決定未來三到五年的系統成本與供應鏈贏家。</p>
+
+      <div class="interaction-hint-bar" role="status" aria-live="polite">
+        <span><strong>互動方式：</strong>將游標移至下方任一方格（或在觸控／鍵盤上點選與切換），右側／下方細節面板將即時展開該技術選擇的規格、時程、瓶頸與台廠位置。</span>
+        <span class="choice-nav-counter" id="choice-counter">目前檢視：01 / 05</span>
+      </div>
+
+      <!-- 5-Block Interactive Grid -->
+      <div class="choices-grid" role="tablist" aria-label="五個還沒定案的技術選擇">
+        <button type="button" class="choice-block is-active" role="tab" aria-selected="true" aria-controls="choice-inspector" id="tab-choice-0"
+          onmouseenter="activateChoice(0)" onfocus="activateChoice(0)" onclick="activateChoice(0)" onkeydown="handleChoiceKey(event, 0)">
+          <div>
+            <div class="choice-block-head">
+              <span class="index-num">01</span>
+              <span class="choice-block-cat">匯流排電壓</span>
+            </div>
+            <h3 class="choice-block-title">±400V vs 800V</h3>
+            <p class="choice-block-question">3 線對稱 400V 對地，還是 2 線單極 800V？抑或 50V ORW 不升壓？</p>
+          </div>
+          <div class="choice-block-status">
+            <span>2026：±400V 先行</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" class="choice-block" role="tab" aria-selected="false" aria-controls="choice-inspector" id="tab-choice-1"
+          onmouseenter="activateChoice(1)" onfocus="activateChoice(1)" onclick="activateChoice(1)" onkeydown="handleChoiceKey(event, 1)">
+          <div>
+            <div class="choice-block-head">
+              <span class="index-num">02</span>
+              <span class="choice-block-cat">機櫃拓撲</span>
+            </div>
+            <h3 class="choice-block-title">電源放櫃內 vs 獨立電源櫃</h3>
+            <p class="choice-block-question">PSU 續留 54V GPU 櫃內，還是外移獨立成 660kW Sidecar？</p>
+          </div>
+          <div class="choice-block-status">
+            <span>250kW 分水嶺・雙軌並存</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" class="choice-block" role="tab" aria-selected="false" aria-controls="choice-inspector" id="tab-choice-2"
+          onmouseenter="activateChoice(2)" onfocus="activateChoice(2)" onclick="activateChoice(2)" onkeydown="handleChoiceKey(event, 2)">
+          <div>
+            <div class="choice-block-head">
+              <span class="index-num">03</span>
+              <span class="choice-block-cat">中壓前端</span>
+            </div>
+            <h3 class="choice-block-title">變壓器＋整流 vs SST</h3>
+            <p class="choice-block-question">沿用電磁變壓器配 MW 級整流，還是 SST 中壓直轉 800V？</p>
+          </div>
+          <div class="choice-block-status">
+            <span>SST 估 2029 後普及</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" class="choice-block" role="tab" aria-selected="false" aria-controls="choice-inspector" id="tab-choice-3"
+          onmouseenter="activateChoice(3)" onfocus="activateChoice(3)" onclick="activateChoice(3)" onkeydown="handleChoiceKey(event, 3)">
+          <div>
+            <div class="choice-block-head">
+              <span class="index-num">04</span>
+              <span class="choice-block-cat">備援與瞬態</span>
+            </div>
+            <h3 class="choice-block-title">BBU vs 超級電容</h3>
+            <p class="choice-block-question">4 分鐘斷電備援靠鋰電 BBU，還是靠 CBU 吃掉 1ms 抽載？</p>
+          </div>
+          <div class="choice-block-status">
+            <span>雙軌互補・後期 CBU 崛起</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" class="choice-block" role="tab" aria-selected="false" aria-controls="choice-inspector" id="tab-choice-4"
+          onmouseenter="activateChoice(4)" onfocus="activateChoice(4)" onclick="activateChoice(4)" onkeydown="handleChoiceKey(event, 4)">
+          <div>
+            <div class="choice-block-head">
+              <span class="index-num">05</span>
+              <span class="choice-block-cat">功率半導體</span>
+            </div>
+            <h3 class="choice-block-title">Si vs GaN vs SiC</h3>
+            <p class="choice-block-question">寬能隙半導體是全面取代矽，還是按電壓級距疊加上去？</p>
+          </div>
+          <div class="choice-block-status">
+            <span>不是取代，是疊上去</span>
+            <span>→</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Dynamic Live Detail Inspector -->
+      <article class="inspector-panel" id="choice-inspector" role="tabpanel" aria-labelledby="tab-choice-0">
+        <!-- Populated by JavaScript on load and on hover/click/focus -->
+      </article>
+    </section>
+
+    <!-- SECTION 03: SUPPLY CHAIN & STRATEGIC SUMMARY MATRIX -->
+    <section aria-labelledby="sec-matrix-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PART 03</span>
+          <span class="dossier-meta">台股供應鏈對照表｜SUPPLY CHAIN MAP</span>
+        </div>
+        <span class="dossier-meta">依技術戰場與供應商定位篩選</span>
+      </div>
+
+      <h2 id="sec-matrix-heading" class="section-title">台廠站在哪一邊？五大戰場供應鏈總覽</h2>
+      <p class="section-standfirst">從電源系統集成、連接線束、BBU 儲能到重電設備與功率半導體，台廠在不同架構與時間軸上的受惠程度與卡關位置顯著分化。</p>
+
+      <div class="matrix-filters" role="group" aria-label="篩選供應鏈戰場">
+        <button type="button" class="filter-btn is-selected" onclick="filterMatrix('all', this)">全部戰場（5 項）</button>
+        <button type="button" class="filter-btn" onclick="filterMatrix('power', this)">電源櫃 / 連接 / 重電（①②③）</button>
+        <button type="button" class="filter-btn" onclick="filterMatrix('storage', this)">儲能備援 BBU / CBU（④）</button>
+        <button type="button" class="filter-btn" onclick="filterMatrix('semi', this)">功率半導體 Si / GaN / SiC（⑤）</button>
+      </div>
+
+      <div class="sub-table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>技術選擇</th>
+              <th>目前演進方向與量產節奏</th>
+              <th>台廠已卡位／受惠名單</th>
+              <th>結構限制與空白區</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody">
+            <tr data-cat="power">
+              <td><strong>① ±400V vs 800V</strong><br><span class="tag tag-slate">含 Helios 50V</span></td>
+              <td>2026 出貨主體為 ±400V（CSP 自研 ASIC）；單極 800V 需等 Rubin Ultra／Kyber（2027–2028）；Helios 2026 下半年量產（3,000 台目標）。</td>
+              <td><strong>±400V：</strong>台達電、光寶科、AES-KY、順達。<br><strong>800V：</strong>台達電、光寶科（660kW 液冷 Sidecar 2027 Q1 放量）、貿聯（唯一入列連接器台廠）。</td>
+              <td>部分 400V 案件因量小＋缺料延至 2027；純 WBG 內容拐點需待單極 800V；Helios 推升 48V 風扇驅動 IC 用量至 400–500 顆。</td>
+            </tr>
+            <tr data-cat="power">
+              <td><strong>② 電源放櫃內 vs 獨立電源櫃</strong></td>
+              <td>200–250kW 為分水嶺；FOMO 研究院預期雙軌並存數年（舊機房 Brownfield 終點為 Sidecar，新建 Greenfield 才有機會 DC-native 一步到位）。</td>
+              <td><strong>櫃內：</strong>台達電（PSU 市占 55–65%）、金山電（牛角電容 5→16–18 顆）。<br><strong>獨立櫃：</strong>台達電、光寶科、順達／AES-KY／新盛力、貿聯（Power Whip 8→32 條）。</td>
+              <td>「系統」生意毛利率低於零組件（台達自述 35% 合理）；800V 遞延反而延長既有灰區交流 UPS 廠（Vertiv／Legrand／Schneider）跑道。</td>
+            </tr>
+            <tr data-cat="power">
+              <td><strong>③ 變壓器＋整流 vs SST</strong></td>
+              <td>第一至三階段採傳統變壓器＋MW 級整流器（成熟、具 UL 認證）；第四階段 SST 估 2029 年後普及（受限 NEC 2029 與 3–6MW 持續負載認證）。</td>
+              <td><strong>重電傳統派：</strong>華城 1519、士電 1503、亞力 1514、中興電 1513。<br><strong>SST 先行者：</strong>台達電（22.8／33kV→800V「已完全準備量產」，送樣四大 CSP）。</td>
+              <td>2026/5 前尚無任何資料中心 SST 取得 UL 認證；台達藉由 SST 往上切入重電機房系統層、往下貼晶片層，確保零件賣得更多更貴。</td>
+            </tr>
+            <tr data-cat="storage">
+              <td><strong>④ BBU vs 超級電容</strong></td>
+              <td>BBU 負責 4 分鐘斷電備援（2027 滲透率 &gt;85%）；超級電容負責 1ms 吸收 300–500kW 瞬態抽載（Rubin Ultra／Kyber 滲透率 &gt;50%）。</td>
+              <td><strong>BBU：</strong>AES-KY（9%）、順達（8%）、新盛力（2%）、系統電（追隨 Panasonic 80%）。<br><strong>CBU 超級電容：</strong>目前各券商報告點名之台廠名單空白。</td>
+              <td>Citi 提醒 BBU 在 GB200／GB300 已是標配，順達 25kW HVDC 模組要到 2028 下半年才有意義貢獻；CBU 散熱與供給緊張是主要瓶頸。</td>
+            </tr>
+            <tr data-cat="semi">
+              <td><strong>⑤ Si vs GaN vs SiC</strong></td>
+              <td>不是取代，是疊上去。Si（1–12V POL）未來 5 年仍主流；Sidecar 時代 GaN 增量最大；SST／DC-native 時代 SiC 用量暴增 7–10 倍。</td>
+              <td><strong>Si 主場：</strong>強茂 2481、富鼎 8261、大中、尼克森、杰力、台半、漢磊／嘉晶、世界。<br><strong>GaN／SiC：</strong>台積電／世界（GaN 代工）；環球晶／中美晶（SiC 基板）、漢磊／嘉晶／茂矽、新聿科（電感）。</td>
+              <td>GaN 元件端幾乎無台廠；核心 800V+ SiC 元件由歐美 IDM（Infineon、Wolfspeed、ST、onsemi、ROHM）主導，台廠進 SST 仍面臨極大門檻。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>資料依據：HVDC_供電路線之爭.md（《800V HVDC 全解：跟著電走——從電網到 GPU 的 8 站與台股供應鏈》，BSD 研究筆記 2026Q4，#routes 章節）；背景數據參照《3 分鐘簡報_Time for 800V》。</span>
+      <span>本頁面忠實彙整原筆記明載之數據、券商報告口徑與技術警語。</span>
+    </footer>
+  </main>
+
+  <script>
+    const CHOICES_DATA = [
+      {
+        index: `01`,
+        category: `匯流排電壓`,
+        title: `① ±400V vs 800V（含第三條路線：AMD Helios 50V）`,
+        controversy: `機櫃直流匯流排要採對地 400V 的 3 線對稱架構、對地 800V 的 2 線單極架構，還是維持 50V 低壓靠液冷與粗導體硬扛？`,
+        leadStatus: `2026 出貨主體為 ±400V（CSP 自研 ASIC）；原生單極 800V 需等 Rubin Ultra／Kyber（2027–2028）。`,
+        contenders: [
+          {
+            name: `路線 1：±400V（正負對稱）`,
+            sub: `Mt. Diablo (OCP) · 3 線 · 650V 元件級`,
+            points: [
+              { k: `推手與規格`, v: `Google、Meta、Microsoft（+ AWS 部分）；+400V / 0V 中點 / −400V，極間 800V、對地 400V。` },
+              { k: `優勢與代價`, v: `對地僅 400V，可用成熟便宜 650V 矽元件與兩電平拓撲、沿用 380V 直流生態與安規；代價為需 3 根導線及正負負載平衡控制。` },
+              { k: `時程與警語`, v: `2026 Q3 量產、2026 下半年出貨，CSP ASIC 機櫃先行；台達電 900kW 電源櫃訂單明確、2026 占營收約 1%（華南 9/29 訪談指部分 400V 案因量小＋缺料延至 2027）。` },
+              { k: `台廠受惠`, v: `台達電（±400V 180kW 機架 + 150kW BBU）、光寶科、AES-KY／順達（±400V BBU 已出貨）。` }
+            ]
+          },
+          {
+            name: `路線 2：0–800V 單極`,
+            sub: `NVIDIA 主導 · 2 線 · 1,200V 元件級`,
+            points: [
+              { k: `推手與規格`, v: `NVIDIA（660kW 參考設計、800V Safe Busway、最後一段 2-wire）、AWS 傾向；Kyber 標榜與 Mt. Diablo 電氣相容；未來可升 ±750V。` },
+              { k: `優勢與代價`, v: `只要 2 線、銅用量最省、效率最高，一套基建從 100kW 撐到 1MW+，可借 EV 800V 生態；代價是對地 800V 防電弧要求更嚴、需 1,200V SiC 與 SSCB，NEC 2029 才納入。` },
+              { k: `時程與節奏`, v: `2026 下半年 <500 台小量、2027 Vera Rubin 採用率約 10%、Rubin Ultra／Kyber 才是主力；SemiAnalysis 估原生 800V 量產要 2028。` },
+              { k: `台廠受惠`, v: `台達電、光寶科（660kW 全液冷 Sidecar，2027 Q1 大量出貨）、貿聯（唯一入列的連接器台廠）。` }
+            ]
+          },
+          {
+            name: `路線 3：AMD Helios（50V BUS）`,
+            sub: `ORW 寬體機櫃 · 全機直接液冷`,
+            points: [
+              { k: `架構與算力`, v: `ORW 機櫃（寬 120cm、高 44OU）、50V 匯流排、18 組運算托盤、72 顆 GPU、31TB HBM4、1.7PB/s（FP4／HBM／Scale-out 較 VR NVL72 高 15%／50%／50%）。` },
+              { k: `時程與目標`, v: `2026 下半年量產（國泰證期 2026/8/28）；目標出貨 3,000 台、2027 目標市占 15%（元富／中信投顧 2026/8/26）。` },
+              { k: `代價與缺口`, v: `風扇驅動 IC 用量升至 400–500 顆且改用 48V（單價較 12V 倍增）。注意：券商未揭露 Helios 整櫃總功率，不能推論高功率不必升壓。` }
+            ]
+          }
+        ],
+        callout: `<strong>原頁重點提示：</strong>已公開的 OCP 側掛規格是 ±400V（Diablo 400 v0.7），原生 800V 的「Mt Diablo 2.0」尚未公開，下一個觀察點在 OCP 2026 Global Summit（10/12–15）。Ted Yu（半導體供應鏈分析）指出：「NVIDIA 選 0–800V 是為了未來走向 ±750V。」Sidecar 的搬家在 ±400V 與 800V 兩邊都會發生，但純寬能隙廠要等單極 800V 才迎來真正的內容價值拐點。`,
+        extraHtml: ``
+      },
+      {
+        index: `02`,
+        category: `機櫃拓撲`,
+        title: `② 電源放櫃內 vs 獨立電源櫃（Sidecar）`,
+        controversy: `Power Shelf（PSU）要繼續留在 GPU 機櫃內（54V in-rack），還是搬出來獨立成 660kW 的 Power Rack / Sidecar（800V）？`,
+        leadStatus: `200–250kW 為分水嶺；FOMO 研究院主張兩種架構將雙軌並存數年。`,
+        contenders: [
+          {
+            name: `電源留在 GPU 機櫃內`,
+            sub: `Oberon / OCP 54V In-Rack · 極限 ~200–250kW`,
+            points: [
+              { k: `做法與配置`, v: `AC 進機櫃 → Power Shelf（PSU）→ 54V 銅排 → 托盤；GB200 配 4 個 33kW Shelf、Vera Rubin 配 3×3U 110kW Shelf。` },
+              { k: `物理極限`, v: `約 200–250kW；Morgan Stanley 分水嶺為「<250kW 用 50V DC、>250kW 走 800V Sidecar」；Vera Rubin NVL72（190–230kW）被視為 Oberon 機櫃最後一代。` },
+              { k: `好處與現實`, v: `改動最小、95% 以上既有機房仍是 AC 架構、可靠性優先（「不能在飛行中換引擎」）。` },
+              { k: `受惠名單`, v: `PSU 廠（台達 PSU 市占 55–65%）、牛角電容（金山電：PSU 5.5→18kW，顆數 5→16–18 顆）、既有灰區 UPS 廠（800V 遞延＝Vertiv／Legrand／Schneider 跑道延長）。` }
+            ]
+          },
+          {
+            name: `獨立電源櫃（Power Rack / Sidecar）`,
+            sub: `660kW–880kW 獨立櫃 · 騰出 8–18U 空間`,
+            points: [
+              { k: `做法與配置`, v: `PSU 集中至旁邊一座 660kW 電源櫃（6×110kW Shelf + 800V BBU + 超級電容），輸出 ±400V／800V 直流進 1–4 座運算櫃；GPU 櫃騰出 8–18U 全放算力。` },
+              { k: `產值與市場`, v: `單櫃電源價值由 3.6 萬跳升至 40 萬美元；電源櫃 ASP 40–50 萬美元／台（≈50 萬美元／MW，既有交流設備的 10 倍）；Sidecar 市場 2028 年峰值估約 110 億美元。` },
+              { k: `商業代價`, v: `「系統」生意毛利率低於零組件（台達自述 35% 合理）；HVDC 電源櫃與 IT 運算櫃比例約 1:2 至 2:1（各家口徑不同）。` },
+              { k: `受惠名單`, v: `台達電、光寶科、Vertiv、Flex、Schneider；BBU（順達／AES-KY／新盛力）、超級電容、連接器（貿聯 Power Whip 由 8 條增至 32 條）。` }
+            ]
+          }
+        ],
+        callout: `<strong>FOMO 研究院關鍵觀點（雙軌並存）：</strong>市場直覺往往認為 DC-native 會迅速取代 Sidecar，但實務上兩種架構將雙軌並存數年——舊機房（Brownfield）改造升級的終點就是 Sidecar；唯有 2026 年後動工、數百 MW 規模的全新機房（Greenfield）才具備條件一步到位。「真正的贏家是能同時供應兩種架構的玩家。」`,
+        extraHtml: ``
+      },
+      {
+        index: `03`,
+        category: `中壓前端`,
+        title: `③ 變壓器＋MW 級整流器 vs SST 固態變壓器`,
+        controversy: `中壓電網進機房後，走「傳統電磁式變壓器＋MW 級整流器」，還是用「SST 固態變壓器」中壓直接轉成 800V DC？`,
+        leadStatus: `第一～三階段採變壓器＋整流器（成熟、有 UL）；SST 屬第四階段，2029 年後普及。`,
+        contenders: [
+          {
+            name: `變壓器＋MW 級整流器`,
+            sub: `第一～三階段過渡與主流 · 成熟且具 UL 認證`,
+            points: [
+              { k: `電力路徑`, v: `中壓電網 → 傳統電磁式變壓器 → 480V AC → 集中整流成 800V DC；第一代整流器可能先用 1,200–1,700V 矽 IGBT／晶閘管，SiC 屬中長期替代。` },
+              { k: `核心優勢`, v: `技術成熟、已有完整 UL 認證、重電大廠具備現成產品線（Eaton「四大積木」＝ MV SST／DC 斷路器／UPS／液冷）。` },
+              { k: `受惠與玩家`, v: `台股重電（華城 1519、士電 1503、亞力 1514、中興電 1513）；國際重電（Eaton、Siemens Energy、GE Vernova、日立能源；ABB／Schneider 整流方案）。` }
+            ]
+          },
+          {
+            name: `SST 固態變壓器`,
+            sub: `第四階段終極架構 · 單體 3–7.5MW · 2029 後普及`,
+            points: [
+              { k: `架構與效益`, v: `以 SiC 高頻功率電子直接吃進 13.8–35kV 中壓、直接輸出 800V DC，省掉變壓器＋UPS 兩層。佔地縮 63%、體積重量減 30%（另一版估重量 −40 倍、體積 −14 倍）、總成本降 46%、效率達 97.5–98.5%（ETH 樣機 98%@400kW）。2030 市場估 130–320 億美元、CAGR >30%。` },
+              { k: `卡關瓶頸`, v: `3–6MW 級「持續負載 >99%」尚無人做到；2026/5 前無任何資料中心 SST 取得 UL 認證；NEC 2029 版才開始納入，仍需數年法令規範且成本偏高。` },
+              { k: `主要玩家`, v: `台達電（22.8／33kV→800V「已完全準備量產」、送樣四大 CSP、某美系 CSP 期望 2028 導入）、Eaton（Resilient Power）、DG Matrix、Amperesand（Wolfspeed 3.3kV SiC）、Heron Power（4.2MW、40GW 產能）、Enphase（342 個 4kVA GaN 單元）；相關新創 12 個月融資 >3.2 億美元。` }
+            ]
+          }
+        ],
+        callout: `<strong>SST 對台達電的戰略意義：</strong>NVIDIA 將台達歸類在「電源零件模組層」，但台達藉由 SST 往上打進重電大廠的「機房系統層」（Vertiv 在這一格原生技術是空的），同時往下貼近晶片層——「藉由賣系統，來確保自家零件賣得更多、更貴」。此優勢具有時間窗口：2027 年後各廠真正要比拚的是中壓直轉與電熱整合能力。`,
+        extraHtml: ``
+      },
+      {
+        index: `04`,
+        category: `備援與瞬態`,
+        title: `④ BBU 鋰電池備援 vs 超級電容 CBU`,
+        controversy: `機櫃直流備援與瞬態穩壓，究竟靠鋰電池備援單元（BBU）還是超級電容備援單元（CBU）？`,
+        leadStatus: `兩者功能互補而非單純替代：BBU 管分鐘級斷電備援（2027 >85%）；CBU 管 1ms 瞬態抽載（Rubin Ultra >50%）。`,
+        contenders: [
+          {
+            name: `BBU 鋰電池備援（分布式 UPS）`,
+            sub: `4 分鐘斷電備援 · 2027 滲透率 >85%`,
+            points: [
+              { k: `角色與效能`, v: `直掛 800V 母排，有電充電、斷電放電，提供約 4 分鐘備援以取代集中式 AC UPS（DC/DC 效率 98% vs 88%、壽命 5–10 年 vs 2.5–3 年、體積縮一半）。` },
+              { k: `滲透率與單價`, v: `花旗以 AI 機櫃計：2025 年 40–45% → 2026 年 60–65% → 2027 年 >85%。單櫃價值 GB300 1.5–1.6 萬 → Rubin 1.7–1.8 萬 → Rubin Ultra 3.3–3.4 萬美元；模組 3kW 270 → 5kW 400 → 25kW 1,200 美元（25–30kW 近 2,000 美元）。` },
+              { k: `市占與門檻`, v: `Panasonic 80%、AES-KY 9%、順達 8%、新盛力 2%、系統電；電芯占成本 60%，PSU 廠因 BMS／熱管理／UL 9540A 門檻不太可能自製。` }
+            ]
+          },
+          {
+            name: `超級電容 CBU（電容備援單元）`,
+            sub: `1ms 吸收 300–500kW 瞬態 · 50 萬–100 萬次循環`,
+            points: [
+              { k: `角色與效能`, v: `平抑 GPU 毫秒級瞬間抽載（平均負載 170–200%、變化 <10ms）：1ms 內吸收 300–500kW；循環壽命高達 50 萬–100 萬次（對比鋰電 3,000–5,000 次）。` },
+              { k: `滲透率與規模`, v: `GB200 <5% → GB300 10–20% → Rubin 30–50% → Rubin Ultra／Kyber >50%（2028 後，BBU 屆時「僅保留部分應用」）。在 800V 電源櫃 BOM 中佔 15%（約 5.3 萬美元）；CBU 市場 2030 年估 5–10 億美元、CAGR 20–40%。` },
+              { k: `供給與瓶頸`, v: `UBS 指出明年 ASIC 機架組合受限於「超級電容供應緊張」；散熱亦是 CBU 主要瓶頸；目前各券商報告點名之台廠名單仍為空白。` }
+            ]
+          }
+        ],
+        callout: `<strong>花旗（Citi）的投資提醒：</strong>HVDC 是 BBU「內容價值的增量驅動」，而非 BBU 被採用的必要條件——BBU 在 GB200／GB300 就已是標配；順達 25kW HVDC 模組要到 2028 下半年才有顯著營收貢獻，切勿將 BBU 股單純當成純 800V 概念股操作。`,
+        extraHtml: `
+          <div class="penetration-chart-box">
+            <h4 class="penetration-chart-title">滲透率演進軌跡：BBU 率先普及 vs. CBU 隨高算力瞬態爆發</h4>
+            <p class="penetration-chart-sub">資料口徑：BBU 依花旗 AI 機櫃滲透率中位數；CBU 依原筆記世代滲透率區間中位數（2028 後 BBU 僅保留部分應用）</p>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 175" style="width:100%;height:auto;display:block;" aria-hidden="true">
+              <!-- Gridlines -->
+              <line x1="60" y1="20" x2="640" y2="20" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="60" y1="55" x2="640" y2="55" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="60" y1="90" x2="640" y2="90" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="60" y1="125" x2="640" y2="125" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="12" y="24" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">100%</text>
+              <text x="18" y="59" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">67%</text>
+              <text x="18" y="94" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">33%</text>
+              <text x="24" y="129" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0%</text>
+              <!-- BBU Bars (Data-1) -->
+              <rect x="95" y="80" width="38" height="45" fill="var(--data-1)"/>
+              <text x="114" y="74" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--data-1)" font-weight="600">42.5%</text>
+              <rect x="240" y="59" width="38" height="66" fill="var(--data-1)"/>
+              <text x="259" y="53" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--data-1)" font-weight="600">62.5%</text>
+              <rect x="385" y="34" width="38" height="91" fill="var(--data-1)"/>
+              <text x="404" y="28" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--data-1)" font-weight="600">&gt;85%</text>
+              <!-- CBU Bars (Data-2) -->
+              <rect x="139" y="121" width="38" height="4" fill="var(--data-2)"/>
+              <text x="158" y="115" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)" font-weight="600">&lt;5%</text>
+              <rect x="284" y="109" width="38" height="16" fill="var(--data-2)"/>
+              <text x="303" y="103" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)" font-weight="600">15%</text>
+              <rect x="429" y="83" width="38" height="42" fill="var(--data-2)"/>
+              <text x="448" y="77" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)" font-weight="600">40%</text>
+              <rect x="550" y="67" width="46" height="58" fill="var(--data-2)"/>
+              <text x="573" y="61" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)" font-weight="600">&gt;50%</text>
+              <!-- X Axis Labels -->
+              <text x="136" y="144" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">2025 / GB200</text>
+              <text x="281" y="144" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">2026 / GB300</text>
+              <text x="426" y="144" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">2027 / Rubin</text>
+              <text x="573" y="144" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">2028+ Ultra/Kyber</text>
+              <!-- Legend -->
+              <rect x="60" y="158" width="12" height="10" fill="var(--data-1)"/>
+              <text x="78" y="167" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">BBU 鋰電備援</text>
+              <rect x="190" y="158" width="12" height="10" fill="var(--data-2)"/>
+              <text x="208" y="167" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">CBU 超級電容</text>
+            </svg>
+          </div>
+        `
+      },
+      {
+        index: `05`,
+        category: `功率半導體`,
+        title: `⑤ Si vs GaN vs SiC（材料分工與疊加）`,
+        controversy: `功率半導體在不同電壓與功率級距如何分工？第三代半導體是否將取代傳統矽元件？`,
+        leadStatus: `不是取代，是疊上去：Si 未來 5 年仍在低壓板端主流；Sidecar 期 GaN 增量最大；SST 期 SiC 用量暴增 7–10 倍。`,
+        contenders: [
+          {
+            name: `矽 Si（1–12V · <1kW POL）`,
+            sub: `未來 5 年仍主流 · 台廠主場`,
+            points: [
+              { k: `技術定位`, v: `板端 POL、DrMOS、中低壓 MOSFET；±400V 架構亦能沿用 650V 矽超接面。隨 DC-DC 相數（10→32 相）與 DrMOS（每 GPU 20→50 顆）倍增，用量同步放大。` },
+              { k: `歐美與台廠`, v: `國際：Infineon、TI、MPS、onsemi、Vishay。台廠：強茂 2481（80–100V Si MOSFET，AI 占比 11%→15%）、富鼎 8261（48V ORing／同步整流）、大中、尼克森、杰力、台半、漢磊／嘉晶（磊晶）、世界（代工）。` }
+            ]
+          },
+          {
+            name: `氮化鎵 GaN（48–650V · 1–10kW）`,
+            sub: `HV-IBC 一次側無對手 · Sidecar 期增量最大`,
+            points: [
+              { k: `技術定位`, v: `甜蜜點在 650V HV-IBC 一次側與 PFC；Kyber 64:1 LLC、800V→12V 模組（EPC×NVIDIA 6kW 用 16 顆 150V＋32 顆 40V GaN）；800V DC/DC 模組功率密度達 2,600 W/in³。` },
+              { k: `玩家與台廠`, v: `國際：Navitas、Innoscience（港 2577）、EPC、Infineon（目標 AI DC 電源 40% 份額）、TI、Power Integrations。台廠：台積電／世界 GaN 代工題材，元件端幾乎無台廠。` }
+            ]
+          },
+          {
+            name: `碳化矽 SiC（>800V · >10kW）`,
+            sub: `單極 800V／SST 拐點 · 核心由歐美 IDM 主導`,
+            points: [
+              { k: `技術定位`, v: `1MW Sidecar PFC 約需 408 顆 1,200V SiC（Infineon 方案）或 372–600 顆（ROHM 全 SiC）；SST 全靠 SiC。注意：SiC 在 150°C 下導通電阻升 1.5–2 倍，散熱不佳將自我惡化。` },
+              { k: `玩家與台廠`, v: `國際：Infineon、Wolfspeed（光寶 Sidecar）、ST、onsemi、ROHM。台廠：環球晶／中美晶（基板）、漢磊、嘉晶、茂矽、新聿科（電感）；國票指出台廠進 SST 或 1,200V 以上核心系統仍面臨極大困難。` }
+            ]
+          }
+        ],
+        callout: `<strong>結構數字與漲價循環：</strong>SiC 成本結構為「基板 50%／磊晶 25%／製造 15%／封測 10%」，價值集中在前段材料，故 SiC 須垂直整合、GaN 更適合 IDM；SiC＋GaN 在資料中心電源滲透率估由 2026 年 17% 升至 2030 年 &gt;30%。漲價循環同步展開：Infineon 4/1 漲 5–15%、7/1 車規高壓模組再漲 10–20%、交期 12–52 週（提前投 5 億歐元擴產），AI 電源營收 FY25 7 億 → FY26 15 億 → FY27 25 億歐元；TI 7/1 漲 5–15%、2026 Q1 資料中心營收 +90%；富昌電子 7 月回報功率元件交期多數已達上限 52 週。`,
+        extraHtml: `
+          <div class="sub-table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>材料</th>
+                  <th>Sidecar 時代（～2028）</th>
+                  <th>DC-native／SST 時代（2029 後）</th>
+                  <th>台廠供應鏈位置</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>GaN</strong></td>
+                  <td><strong>增量最大：</strong>傳統 AC 伺服器幾乎不用，Sidecar 創造「從無到有」的增量（800V→48/50V、±400V 之 650V 甜蜜點）。</td>
+                  <td>800V 直降 12.5V／6V 逼出更高密度的極高頻 GaN 模組。</td>
+                  <td>元件端幾乎無台廠；台積電、世界先進受惠代工題材。</td>
+                </tr>
+                <tr>
+                  <td><strong>SiC</strong></td>
+                  <td>溫和：1,200V SiC 成熟、供應足且競爭激烈，單一電源櫃價值僅數千美元。</td>
+                  <td><strong>用量大增：</strong>相同 MW 下，SST 消耗的 SiC 價值是 Sidecar 的 7–10 倍。</td>
+                  <td>前段基板（環球晶、中美晶）、磊晶（漢磊、嘉晶）；核心 800V+ 元件仍由歐美 IDM 主導。</td>
+                </tr>
+                <tr>
+                  <td><strong>Si</strong></td>
+                  <td>用量隨 DrMOS（20→50 顆/GPU）與相數（10→32）倍增，第三代半導體是疊上去而非取代。</td>
+                  <td>板端 POL 未來 5 年仍為主流。</td>
+                  <td><strong>台廠主場：</strong>強茂、富鼎、大中、尼克森、杰力、台半、世界代工。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      }
+    ];
+
+    let activeIndex = 0;
+
+    function renderChoiceInspector(idx) {
+      const data = CHOICES_DATA[idx];
+      const panel = document.getElementById(`choice-inspector`);
+      const counter = document.getElementById(`choice-counter`);
+      if (!panel || !data) return;
+
+      if (counter) {
+        counter.textContent = `目前檢視：${data.index} / 05`;
+      }
+      panel.setAttribute(`aria-labelledby`, `tab-choice-${idx}`);
+
+      const contendersHtml = data.contenders.map((c) => {
+        const itemsHtml = c.points.map((pt) => {
+          return `<li><span class="item-key">${pt.k}：</span>${pt.v}</li>`;
+        }).join(``);
+        return `
+          <section class="contender-card">
+            <div class="contender-head">
+              <h4 class="contender-name">${c.name}</h4>
+              <span class="contender-sub">${c.sub}</span>
+            </div>
+            <ul class="contender-list">${itemsHtml}</ul>
+          </section>
+        `;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div class="inspector-header">
+          <div class="inspector-title-group">
+            <div class="inspector-kicker">
+              <span class="index-num">技術選擇 ${data.index}</span>
+              <span class="tag tag-slate">${data.category}</span>
+            </div>
+            <h3 class="inspector-title">${data.title}</h3>
+            <p class="inspector-controversy">${data.controversy}</p>
+          </div>
+          <div class="inspector-lead-pill">
+            <span class="inspector-lead-label">目前領先／演進共識</span>
+            <span class="inspector-lead-text">${data.leadStatus}</span>
+          </div>
+        </div>
+        <div class="inspector-body">
+          <div class="contenders-grid">${contendersHtml}</div>
+          ${data.extraHtml}
+          <div class="inspector-callout">${data.callout}</div>
+        </div>
+      `;
+    }
+
+    function activateChoice(idx) {
+      if (idx < 0 || idx >= CHOICES_DATA.length) return;
+      activeIndex = idx;
+      const tabs = document.querySelectorAll(`.choice-block`);
+      tabs.forEach((btn, i) => {
+        const isCurrent = i === idx;
+        btn.classList.toggle(`is-active`, isCurrent);
+        btn.setAttribute(`aria-selected`, isCurrent ? `true` : `false`);
+      });
+      renderChoiceInspector(idx);
+    }
+
+    function handleChoiceKey(event, idx) {
+      let nextIdx = idx;
+      if (event.key === `ArrowRight` || event.key === `ArrowDown`) {
+        nextIdx = (idx + 1) % CHOICES_DATA.length;
+      } else if (event.key === `ArrowLeft` || event.key === `ArrowUp`) {
+        nextIdx = (idx - 1 + CHOICES_DATA.length) % CHOICES_DATA.length;
+      } else {
+        return;
+      }
+      event.preventDefault();
+      const targetBtn = document.getElementById(`tab-choice-${nextIdx}`);
+      if (targetBtn) {
+        targetBtn.focus();
+      }
+      activateChoice(nextIdx);
+    }
+
+    function filterMatrix(cat, btnEl) {
+      const buttons = document.querySelectorAll(`.filter-btn`);
+      buttons.forEach((b) => b.classList.remove(`is-selected`));
+      if (btnEl) {
+        btnEl.classList.add(`is-selected`);
+      }
+
+      const tbody = document.getElementById(`matrix-tbody`);
+      if (!tbody) return;
+      const rows = tbody.querySelectorAll(`tr`);
+      rows.forEach((row) => {
+        const rowCat = row.getAttribute(`data-cat`);
+        if (cat === `all` || rowCat === cat) {
+          row.classList.remove(`matrix-row-hidden`);
+        } else {
+          row.classList.add(`matrix-row-hidden`);
+        }
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      activateChoice(0);
+    });
+  </script>
+</body>
+</html>

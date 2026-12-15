@@ -699,7 +699,7 @@ section.layer{margin-top:54px;scroll-margin-top:24px}
 .chainseg details.acc{margin-top:10px}
 /* cross-cutting sections */
 section.xsec{margin-top:60px;scroll-margin-top:24px}
-#why,#routes,#road,#value,#risk,#comp{scroll-margin-top:24px}
+#why,#routes,#road,#value,#risk,#comp,#aivsev{scroll-margin-top:24px}
 @media(max-width:1000px){
   .page{display:block}
   .rail{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--rule2);display:flex;flex-wrap:wrap;gap:2px 10px;padding-bottom:10px;margin-bottom:10px}
@@ -753,6 +753,10 @@ button.mo:hover{border-color:var(--rust)}
 #gloss .g-ul{margin:2px 0 4px;padding-left:18px}
 #gloss .g-ul li{margin:2px 0}
 #gloss .g-em{font-weight:700;color:var(--ink)}
+#gloss dt.g-focus{background:#fbf2de;border-left:3px solid var(--copper-d);padding:6px 10px 4px;margin-left:-10px;margin-right:-10px;border-radius:6px 6px 0 0;color:var(--copper-d)}
+#gloss dd.g-focus{background:#fbf2de;border-left:3px solid var(--copper-d);padding:2px 10px 10px;margin-left:-10px;margin-right:-10px;border-radius:0 0 6px 6px}
+a.gloss-link{color:var(--copper-d);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-thickness:1.5px;font-weight:700;cursor:pointer;border-radius:3px;padding:0 2px;transition:color .15s ease,background .15s ease}
+a.gloss-link:hover,a.gloss-link:focus-visible{color:var(--rust);background:rgba(184,134,59,.15);text-decoration-style:solid;outline:none}
 .rail a.gl{color:var(--rust);font-weight:800}
 .acc .s-no{display:flex;flex-direction:column;align-items:center;line-height:1}
 .acc .s-no small{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;color:var(--faint);font-weight:800;margin-bottom:3px;white-space:nowrap}
@@ -1351,6 +1355,7 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
   <a href="#brokers" class="rx"><i>E</i>券商看法</a>
   <a href="#risk" class="rx"><i>F</i>風險・反方</a>
   <a href="#comp" class="rx"><i>G</i>主被動元件全景</a>
+  <a href="#aivsev" class="rx"><i>H</i>AI vs EV 800V</a>
   <a href="#" class="rx gl" data-open-gloss><i>📖</i>名詞速查</a>
   <div class="rail-h">公司篩選</div>
   <div class="filters" id="chainFilters">
@@ -1929,7 +1934,7 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
       <div class="ampbox">
         <div class="an">3</div>
         <div class="at">多時間維度儲能與瞬態動態解耦機制</div>
-        <p><b>毫秒級（1 ms 瞬態）：</b>GPU 進行 LLM 權重計算時瞬間抽載可暴增 300kW～500kW（高 d<i>i</i>/d<i>t</i>），側櫃內建<b>超級電容（CBU）</b>在毫秒內放電頂住電壓，防止母線欠壓宕機。<br><b>秒級至分鐘級（20 ms 維持至緊急備援）：</b>機架級 <b>BBU 直掛於 800V 直流母排</b>，使灰區龐大、高損耗的<b>集中式 UPS 完全退場</b>（消除 AC→DC→AC 兩次轉換的 4～10% 損耗），BBU 轉為必備標配。</p>
+        <p><b>毫秒級（1 ms 瞬態）：</b>GPU 進行 LLM 權重計算時瞬間抽載可暴增 300kW～500kW（高 <a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt" title="前往名詞速查：di/dt">d<i>i</i>/d<i>t</i></a>），側櫃內建<b>超級電容（CBU）</b>在毫秒內放電頂住電壓，防止母線欠壓宕機。<br><b>秒級至分鐘級（20 ms 維持至緊急備援）：</b>機架級 <b>BBU 直掛於 800V 直流母排</b>，使灰區龐大、高損耗的<b>集中式 UPS 完全退場</b>（消除 AC→DC→AC 兩次轉換的 4～10% 損耗），BBU 轉為必備標配。</p>
       </div>
       <div class="ampbox">
         <div class="an">4</div>
@@ -2307,8 +2312,8 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
     <div class="ampgrid rv l7-mech">
       <div class="ampbox">
         <div class="an">1</div>
-        <div class="at">千安培級極限電流與 d<i>i</i>/d<i>t</i> 瞬態做工</div>
-        <p>單顆 GPU 功耗突破 <b>2kW 以上</b>，在次 1V（Sub-1V）核心工作電壓下電流高達 <b>1,000A～2,000A+</b>。LLM 權重計算引發極劇烈電流階躍（高 d<i>i</i>/d<i>t</i>），轉換器須在<b>微秒級瞬間吐出數千安培電流</b>，否則瞬間壓降（Voltage Droop）將直接導致晶片當機。</p>
+        <div class="at">千安培級極限電流與 <a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt" title="前往名詞速查：di/dt">d<i>i</i>/d<i>t</i></a> 瞬態做工</div>
+        <p>單顆 GPU 功耗突破 <b>2kW 以上</b>，在次 1V（Sub-1V）核心工作電壓下電流高達 <b>1,000A～2,000A+</b>。LLM 權重計算引發極劇烈電流階躍（高 <a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt" title="前往名詞速查：di/dt">d<i>i</i>/d<i>t</i></a>），轉換器須在<b>微秒級瞬間吐出數千安培電流</b>，否則瞬間壓降（Voltage Droop）將直接導致晶片當機。</p>
       </div>
       <div class="ampbox">
         <div class="an">2</div>
@@ -2355,7 +2360,7 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
         <div class="an">B</div>
         <div class="at">被動元件與特殊材料（Passive Components）── 瞬態響應與用量乘數</div>
         <ul class="prot-list">
-          <li><b>電感穿插調節器（TLVR, Trans-Inductor Voltage Regulator）：</b>將各相電感次級繞組串聯，任一相負載突增時所有相位電感瞬間「聯動」供電，極大化 d<i>i</i>/d<i>t</i> 瞬態響應，成為 AI 伺服器主板最昂貴的升級磁性元件（臺慶科 3357、乾坤）。</li>
+          <li><b>電感穿插調節器（TLVR, Trans-Inductor Voltage Regulator）：</b>將各相電感次級繞組串聯，任一相負載突增時所有相位電感瞬間「聯動」供電，極大化 <a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt" title="前往名詞速查：di/dt">d<i>i</i>/d<i>t</i></a> 瞬態響應，成為 AI 伺服器主板最昂貴的升級磁性元件（臺慶科 3357、乾坤）。</li>
           <li><b>板端高密度 TVS 防護陣列：</b>晶片端點獨立供電後，為防止微小突波擊穿昂貴 AI 晶片，單機 TVS 保護元件用量<b>暴增 4～8 倍以上</b>（德微 3675）。</li>
           <li><b>內埋式被動元件基板（iPaS）與海量 MLCC：</b>VPD 須導入村田 <i>iPaS</i> 等高階載板整合電容技術；為平滑數千安培漣波，單一機櫃去耦陶瓷電容（MLCC）用量高達<b>數十萬顆</b>（國巨 2327）。</li>
         </ul>
@@ -2421,7 +2426,7 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
           </ul></td>
           <td>（純被動元件層）</td>
           <td><ul class="prot-list">
-            <li><b>臺慶科 / 乾坤：</b>TLVR 耦合電感（極大化 d<i>i</i>/d<i>t</i> 瞬態響應能力）</li>
+            <li><b>臺慶科 / 乾坤：</b>TLVR 耦合電感（極大化 <a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt" title="前往名詞速查：di/dt">d<i>i</i>/d<i>t</i></a> 瞬態響應能力）</li>
             <li><b>國巨（2327）：</b>超大用量去耦 MLCC 陣列</li>
           </ul></td>
         </tr>
@@ -2447,7 +2452,7 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
       </div>
     </div>
 
-    <div class="callout rv l7-sum"><span class="cl-k">第 7 站總結</span>第 7 站直面 0.8V 千安培級電流與微秒 d<i>i</i>/d<i>t</i> 瞬態考驗，與前段 800V 升壓形成互補的<b>「縮短路徑（VPD＋iPaS）」</b>解法。高階多相控制器與 DrMOS 價值爆發由 <b>MPS、Infineon、Vicor</b> 領銜，而每顆 GPU 獨立供電軌數倍增，則為台灣供應鏈在 <b>TLVR 電感（臺慶科、乾坤）、高容去耦 MLCC（國巨）與板端 TVS 陣列（德微）</b>打開結構性的乘數成長空間。</div>
+    <div class="callout rv l7-sum"><span class="cl-k">第 7 站總結</span>第 7 站直面 0.8V 千安培級電流與微秒 <a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt" title="前往名詞速查：di/dt">d<i>i</i>/d<i>t</i></a> 瞬態考驗，與前段 800V 升壓形成互補的<b>「縮短路徑（VPD＋iPaS）」</b>解法。高階多相控制器與 DrMOS 價值爆發由 <b>MPS、Infineon、Vicor</b> 領銜，而每顆 GPU 獨立供電軌數倍增，則為台灣供應鏈在 <b>TLVR 電感（臺慶科、乾坤）、高容去耦 MLCC（國巨）與板端 TVS 陣列（德微）</b>打開結構性的乘數成長空間。</div>
   </div>
   <div class="chainseg" data-seg="7"></div>
   <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc data-station="6"><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
@@ -2477,163 +2482,605 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
     <div class="ch-no">A</div>
     <div class="ch-tt"><div class="en">TECHNOLOGY BETS</div><h2>路線之爭：五個還沒定案的技術選擇</h2></div>
   </div>
-  <p class="lede">同一個功能，業界有好幾種做法在競爭。點分頁看每一項的兩邊在爭什麼、目前誰領先、台廠站在哪一邊。</p>
+  <p class="rt-standfirst rv">從電網中壓到 GPU 晶片，AI 機櫃功耗正從 40–120kW 跨向 600kW–1MW+。同一項供電功能，業界有多套架構同時競逐——哪些技術已率先出貨、誰正在領先、台廠又站在哪一邊？</p>
+  <p class="lede rt-lede rv">傳統 54V 機櫃在 600kW 下電流將飆破 11,000 安培、電源與電池更需占去 64U 空間。升壓與電源櫃解耦雖成共識，但在「匯流排電壓、機櫃內外配置、中壓整流、儲能形式、功率半導體材料」五個戰場上，業界路線仍未定案。</p>
 
-  <div class="tabs rv" id="rtTabs">
-    <button class="on" data-t="rt1">① ±400V vs 800V</button>
-    <button data-t="rt2">② 電源放櫃內 vs 獨立電源櫃</button>
-    <button data-t="rt3">③ 變壓器＋整流 vs SST</button>
-    <button data-t="rt4">④ BBU vs 超級電容</button>
-    <button data-t="rt5">⑤ Si vs GaN vs SiC</button>
+  <!-- EXECUTIVE KPI STRIP -->
+  <div class="rt-kpis rv">
+    <article class="rt-kpi-card">
+      <div class="rt-kpi-label"><span class="rt-idx">KEY 01</span> 2026 實際出貨主體</div>
+      <div class="rt-kpi-val">±400V 對稱架構</div>
+      <div class="rt-kpi-note">2026 Q3 量產、下半年出貨，CSP 自研 ASIC 機櫃先行（非原生 800V）。</div>
+    </article>
+    <article class="rt-kpi-card">
+      <div class="rt-kpi-label"><span class="rt-idx">KEY 02</span> 原生 800V 主力拐點</div>
+      <div class="rt-kpi-val">2027–2028 年</div>
+      <div class="rt-kpi-note">2027 Vera Rubin 採用率約 10%，Rubin Ultra / Kyber 才是規模放量期。</div>
+    </article>
+    <article class="rt-kpi-card">
+      <div class="rt-kpi-label"><span class="rt-idx">KEY 03</span> 單櫃電源產值躍升</div>
+      <div class="rt-kpi-val">3.6 萬 → 40 萬美元</div>
+      <div class="rt-kpi-note">較傳統交流設備放大約 10 倍；Sidecar 市場 2028 年峰值估約 110 億美元。</div>
+    </article>
+    <article class="rt-kpi-card">
+      <div class="rt-kpi-label"><span class="rt-idx">KEY 04</span> 下一個關鍵觀察點</div>
+      <div class="rt-kpi-val">OCP Global Summit</div>
+      <div class="rt-kpi-note">2026/10/12–15 聚焦尚未公開的原生 800V「Mt Diablo 2.0」規格動向。</div>
+    </article>
   </div>
 
-  <div class="tabpane on" id="rt1">
-    <div class="svgbox rv" style="margin-top:12px">
-    <svg viewBox="0 0 860 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="±400V vs 800V">
-      <rect x="30" y="30" width="360" height="150" fill="#f4f0f8" stroke="#7a5cb8" stroke-width="1.6"/>
-      <text x="210" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#5e46a0" font-family="Georgia,PMingLiU,serif">±400V · Mt. Diablo（OCP）</text>
-      <text x="210" y="78" text-anchor="middle" font-size="11.5" fill="#6a6156">Google・Meta・Microsoft（＋AWS 部分）</text>
-      <g stroke="#5e46a0" stroke-width="2"><path d="M60 110h300"/><path d="M60 128h300" stroke-dasharray="4 3"/><path d="M60 146h300"/></g>
-      <text x="60" y="104" font-size="10.5" fill="#5e46a0">+400V</text><text x="60" y="124" font-size="10.5" fill="#786d5c">0V（中點）</text><text x="60" y="160" font-size="10.5" fill="#5e46a0">−400V　→ 3 線、極間 800V、對地 400V</text>
-      <circle cx="430" cy="105" r="24" fill="#221f1b"/><text x="430" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Georgia,serif">VS</text>
-      <rect x="470" y="30" width="360" height="150" fill="#eef5ee" stroke="#2f7a5a" stroke-width="1.6"/>
-      <text x="650" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#2f7a5a" font-family="Georgia,PMingLiU,serif">0–800V 單極（NVIDIA）</text>
-      <text x="650" y="78" text-anchor="middle" font-size="11.5" fill="#6a6156">NVIDIA・AWS 傾向；Kyber 標榜「Mt. Diablo 電氣相容」</text>
-      <g stroke="#2f7a5a" stroke-width="2"><path d="M500 110h300"/><path d="M500 146h300"/></g>
-      <text x="500" y="104" font-size="10.5" fill="#2f7a5a">+800V</text><text x="500" y="160" font-size="10.5" fill="#2f7a5a">0V　→ 2 線、對地 800V、未來可升 ±750V</text>
-      <text x="430" y="200" text-anchor="middle" font-size="11" fill="#786d5c">兩邊的匯流排「極間」都是 800V——差在對地電壓、線數與安規；元件耐壓需求 650V 級 vs 1,200V 級</text>
-    </svg>
-  <p class="figleg">「極間」＝兩條線之間的電壓（兩邊都是 800V）；「對地」＝人或機殼碰到時承受的電壓，越低越安全、零件越便宜。±400V 對地只有 400V，所以安規門檻低一級；800V 單極對地就是 800V。</p>
-    </div>
-    <div class="routes rv">
-      <div class="route" style="--rc:#7a5cb8">
-        <h4>±400V（正負對稱）</h4>
-        <div class="r-row"><span class="k">推手</span><span class="v">Google、Meta、Microsoft 貢獻給 OCP 的 Mt. Diablo 規格：「±400VDC 與 800VDC differential，100s kW 到 1MW+」</span></div>
-        <div class="r-row"><span class="k">優點</span><span class="v">對地只有 400V → 可用成熟便宜的 650V 矽元件與兩電平拓撲、沿用既有 380V 直流生態與安規；安裝成熟度高</span></div>
-        <div class="r-row"><span class="k">代價</span><span class="v">3 根直流導線、需要正負負載平衡控制</span></div>
-        <div class="r-row"><span class="k">時程</span><span class="v"><b>2026 Q3 量產、2026 下半年 出貨，CSP 的 ASIC 機櫃先行</b>；台達電 ±400V 900kW 電源櫃訂單能見度明確、2026 占營收約 1%；⚠ 華南 9/29 訪談：部分 400V 案件因量小加上缺料延到 2027 年出貨</span></div>
-        <div class="r-row"><span class="k">台廠</span><span class="v">台達電（±400V 180kW 機架＋150kW BBU）、光寶科、AES-KY／順達（±400V BBU 已出貨）</span></div>
+  <!-- PART 01: THE THREE ROUTES -->
+  <div class="rt-part rv" aria-labelledby="rt-part1-h">
+    <div class="rt-bar">
+      <div class="rt-bar-l">
+        <span class="rt-pill">PART 01</span>
+        <span class="rt-bar-meta">電壓架構分流｜THE THREE ROUTES</span>
       </div>
-      <div class="route" style="--rc:#2f7a5a">
-        <h4>0–800V 單極</h4>
-        <div class="r-row"><span class="k">推手</span><span class="v">NVIDIA 660kW 參考設計、800V Safe Busway、機櫃最後一段 800V 2-wire；AWS 傾向</span></div>
-        <div class="r-row"><span class="k">優點</span><span class="v">只要 2 線、銅用量最省、效率最高；同一套基礎設施從 100kW 撐到 1MW+；EV 800V 生態（1,200V SiC）可借</span></div>
-        <div class="r-row"><span class="k">代價</span><span class="v">對地 800V → 絕緣與防電弧要求更嚴、需 1,200V 級元件與固態斷路器；NEC 2029 版才開始納入</span></div>
-        <div class="r-row"><span class="k">時程</span><span class="v"><b>2026 下半年 &lt;500 台小量、2027 Vera Rubin 採用率約 10%、Rubin Ultra／Kyber 才是主力</b>；SemiAnalysis 認為原生 800V 量產要 2028</span></div>
-        <div class="r-row"><span class="k">台廠</span><span class="v">台達電、光寶科（660kW 全液冷 Sidecar，2027 Q1 大量出貨）、貿聯（唯一入列的連接器台廠）</span></div>
+      <span class="rt-bar-meta">±400V vs 0–800V vs 50V ORW</span>
+    </div>
+
+    <h3 id="rt-part1-h" class="rt-sub-title">先看三條路線：機櫃匯流排的三種截然不同解法</h3>
+    <p class="rt-sub-standfirst">在資料中心高壓直流轉型中，針對「機櫃層級究竟要採用何種電壓與匯流排規格」，業界分化出三條明確路線——兩條高壓直流路線，以及 AMD 選擇不升壓的第三條路線。</p>
+
+    <div class="rt-3grid">
+      <!-- Route 1 -->
+      <article class="rt-rcard" data-route="1">
+        <div class="rt-rhead">
+          <div class="rt-rtop">
+            <span class="rt-idx">路線 1</span>
+            <span class="rt-tag rt-tag-slate">2026 實際出貨主力</span>
+          </div>
+          <h4 class="rt-rname">±400V（正負對稱）</h4>
+          <div class="rt-rspec">Mt. Diablo (OCP) · 3 線 (+400V / 0V / −400V)</div>
+        </div>
+
+        <div class="rt-rdiag" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96">
+            <line x1="18" y1="22" x2="215" y2="22" stroke="var(--rt-slate)" stroke-width="3"/>
+            <line x1="18" y1="48" x2="215" y2="48" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="18" y1="74" x2="215" y2="74" stroke="var(--rt-slate)" stroke-width="3"/>
+            <text x="20" y="16" font-size="10" fill="var(--rt-slate)" font-weight="700">+400V</text>
+            <text x="20" y="42" font-size="10" fill="var(--mut)">0V 中點（接地參考）</text>
+            <text x="20" y="68" font-size="10" fill="var(--rt-slate)" font-weight="700">−400V</text>
+            <line x1="228" y1="22" x2="228" y2="74" stroke="var(--ink)" stroke-width="1.5"/>
+            <circle cx="228" cy="22" r="3" fill="var(--rt-slate)"/>
+            <circle cx="228" cy="74" r="3" fill="var(--rt-slate)"/>
+            <text x="236" y="45" font-size="10" fill="var(--ink)" font-weight="700">極間 800V</text>
+            <text x="236" y="60" font-size="10" fill="var(--rt-slate)">對地 400V</text>
+          </svg>
+        </div>
+
+        <dl class="rt-rdl">
+          <div class="rt-rdl-item">
+            <dt>主要推手</dt>
+            <dd>Google、Meta、Microsoft（+ AWS 部分）貢獻給 OCP 的 Mt. Diablo 規格，對應 100s kW 到 1MW+。</dd>
+          </div>
+          <div class="rt-rdl-item">
+            <dt>優點與代價</dt>
+            <dd><strong>優點：</strong>對地僅 400V，可沿用 380V 直流生態、安規門檻低一級，並使用成熟便宜的 <strong>650V 矽元件</strong>。<br><strong>代價：</strong>需 3 根直流導線，且需正負負載平衡控制。</dd>
+          </div>
+          <div class="rt-rdl-item">
+            <dt>量產時程與台廠</dt>
+            <dd><strong>2026 Q3 量產、2026 下半年出貨</strong>，CSP 的 ASIC 機櫃先行；部分 400V 案件因量小加缺料延至 2027（華南 9/29）。台廠：台達電（±400V 180kW 機架 + 150kW BBU，900kW 櫃 2026 占營收約 1%）、光寶科、AES-KY／順達（±400V BBU 已出貨）。</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Route 2 -->
+      <article class="rt-rcard" data-route="2">
+        <div class="rt-rhead">
+          <div class="rt-rtop">
+            <span class="rt-idx">路線 2</span>
+            <span class="rt-tag rt-tag-gold">2027–2028 放量拐點</span>
+          </div>
+          <h4 class="rt-rname">0–800V 單極</h4>
+          <div class="rt-rspec">NVIDIA 架構 · 2 線 (+800V / 0V) · 預留 ±750V</div>
+        </div>
+
+        <div class="rt-rdiag" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96">
+            <line x1="18" y1="26" x2="215" y2="26" stroke="var(--rt-gold)" stroke-width="3.5"/>
+            <line x1="18" y1="70" x2="215" y2="70" stroke="var(--ink)" stroke-width="3"/>
+            <text x="20" y="19" font-size="10" fill="var(--rt-gold-d)" font-weight="700">+800V（未來可升 ±750V）</text>
+            <text x="20" y="63" font-size="10" fill="var(--ink)" font-weight="700">0V 回流母線</text>
+            <line x1="228" y1="26" x2="228" y2="70" stroke="var(--ink)" stroke-width="1.5"/>
+            <circle cx="228" cy="26" r="3" fill="var(--rt-gold)"/>
+            <circle cx="228" cy="70" r="3" fill="var(--ink)"/>
+            <text x="236" y="45" font-size="10" fill="var(--ink)" font-weight="700">極間 800V</text>
+            <text x="236" y="60" font-size="10" fill="var(--rt-warn)">對地 800V</text>
+          </svg>
+        </div>
+
+        <dl class="rt-rdl">
+          <div class="rt-rdl-item">
+            <dt>主要推手</dt>
+            <dd>NVIDIA（660kW 參考設計、800V Safe Busway、機櫃最後一段 800V 2-wire）、AWS 傾向；Kyber 標榜「Mt. Diablo 電氣相容」。</dd>
+          </div>
+          <div class="rt-rdl-item">
+            <dt>優點與代價</dt>
+            <dd><strong>優點：</strong>僅需 2 線、銅用量最省、效率最高，同一基礎設施從 100kW 撐到 1MW+，可借鏡 EV 800V（1,200V SiC）生態。<br><strong>代價：</strong>對地 800V 使絕緣與防電弧要求倍增，需 <strong>1,200V 級元件</strong>與固態斷路器；NEC 2029 版才開始納入。</dd>
+          </div>
+          <div class="rt-rdl-item">
+            <dt>量產時程與台廠</dt>
+            <dd><strong>2026 下半年 &lt;500 台小量、2027 Vera Rubin 採用率約 10%、Rubin Ultra／Kyber 才是主力</strong>（SemiAnalysis 估原生 800V 量產要 2028）。台廠：台達電、光寶科（660kW 全液冷 Sidecar，2027 Q1 大量出貨）、貿聯（唯一入列的連接器台廠）。</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Route 3 -->
+      <article class="rt-rcard" data-route="3">
+        <div class="rt-rhead">
+          <div class="rt-rtop">
+            <span class="rt-idx">路線 3</span>
+            <span class="rt-tag rt-tag-pine">不升壓硬扛方案</span>
+          </div>
+          <h4 class="rt-rname">AMD Helios（50V BUS）</h4>
+          <div class="rt-rspec">ORW 寬體機櫃 (120cm × 44OU) · 50V 匯流排</div>
+        </div>
+
+        <div class="rt-rdiag" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96">
+            <rect x="18" y="20" width="197" height="56" rx="4" fill="var(--rt-pine-soft)" stroke="var(--rt-pine)" stroke-width="1.5"/>
+            <line x1="28" y1="38" x2="205" y2="38" stroke="var(--rt-pine)" stroke-width="5"/>
+            <line x1="28" y1="58" x2="205" y2="58" stroke="var(--ink)" stroke-width="5"/>
+            <text x="30" y="32" font-size="10" fill="var(--rt-pine)" font-weight="700">50V 粗導體匯流排</text>
+            <text x="30" y="71" font-size="10" fill="var(--ink)">全機直接液冷（18 托盤 / 72 GPU）</text>
+            <text x="226" y="42" font-size="10" fill="var(--rt-pine)" font-weight="700">維持 50V</text>
+            <text x="226" y="57" font-size="10" fill="var(--mut)">48V 風扇 IC</text>
+          </svg>
+        </div>
+
+        <dl class="rt-rdl">
+          <div class="rt-rdl-item">
+            <dt>技術規格與算力</dt>
+            <dd>採 <a class="gloss-link" href="#gloss-orw" data-open-gloss="ORW" data-k="ORW">ORW 規格</a>（寬 120cm、高 44OU），維持 <strong>50V 匯流排</strong>搭配全機直接液冷。18 組運算托盤、全櫃 72 顆 GPU、31TB HBM4、1.7PB/s；較 Vera Rubin NVL72 之 FP4 算力 / HBM / Scale-out 頻寬高出 15% / 50% / 50%。</dd>
+          </div>
+          <div class="rt-rdl-item">
+            <dt>核心代價</dt>
+            <dd>不走高壓直流、改以全機液冷與更粗導體硬扛，代價轉移至散熱與連接：<strong>風扇驅動 IC 用量升至 400–500 顆</strong>且改用 48V，單價較 12V 倍增（元富／中信 2026/8/26）。</dd>
+          </div>
+          <div class="rt-rdl-item">
+            <dt>量產時程與判讀警示</dt>
+            <dd><strong>2026 下半年量產</strong>（國泰證期 2026/8/28）；目標出貨 3,000 台、2027 年目標市占 15%（元富／中信投顧 2026/8/26）。<span class="rt-tag rt-tag-warn">注意</span> 券商報告未揭露整櫃總功率，不可直接推論為「高功率也不必升壓」。</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+
+    <div class="rt-callout-pair">
+      <div class="rt-aside">
+        <h4><span class="rt-tag rt-tag-slate">名詞釋義</span> 「極間」與「對地」電壓為何關鍵？</h4>
+        <p><strong>極間電壓</strong>是兩條供電線之間的壓差（±400V 與 0–800V 兩邊都是 800V）；<strong>對地電壓</strong>則是人或機殼誤觸時承受的電壓，越低越安全、零件耐壓門檻與成本越低。±400V 對地僅 400V（650V 元件級），800V 單極對地則是 800V（1,200V 元件級）。</p>
+      </div>
+      <div class="rt-aside rt-aside-warn">
+        <h4><span class="rt-tag rt-tag-solid-gold">市場迷思</span> 最容易搞錯的一件事：2026 出貨主體不是 800V</h4>
+        <p>目前已公開的 OCP 側掛規格是 <strong>±400V（Diablo 400 v0.7）</strong>，原生 800V 的「Mt Diablo 2.0」尚未公開。台廠 2026 年真正放量出貨的是 CSP 自研 ASIC 的 ±400V 機櫃，而非 NVIDIA 800V。不過 Sidecar 電源櫃的「空間解耦」兩邊都會發生，純寬能隙（SiC／GaN）廠則需等單極 800V 才迎來真正的內容價值拐點。</p>
       </div>
     </div>
-    <div class="callout rv" style="background:#fbf1ea;border-left:3px solid var(--red)"><span class="cl-k" style="color:var(--red)">市場最容易搞錯的一件事</span>已公開的 OCP 側掛規格是 <b>±400V（Diablo 400 v0.7）</b>；原生 800V 的「Mt Diablo 2.0」<b>尚未公開</b>。台廠 2026 年真正出貨的量體是 ±400V（CSP 自研 ASIC），不是 NVIDIA 的 800V。下一個觀察點：OCP 2026 Global Summit（10/12～15）。</div>
-    <div class="callout rv"><span class="cl-k">怎麼看</span>Sidecar／Power Rack 的「搬家」<b>兩邊都會發生</b>，差別只在 BBU、DC-DC、功率元件的耐壓等級；純寬能隙（SiC／GaN）廠要等單極 800V 才有真正的內容拐點。Ted Yu（Substack 作者，半導體供應鏈分析）：「NVIDIA 選 0-800V 是為了未來走向 ±750V。」</div>
   </div>
 
-
-      <div class="route rv" style="--rc:#4a5680;margin-top:12px">
-        <h4>第三條路線：AMD Helios 乾脆不升壓<span class="tag-en">ORW · 50V BUS</span></h4>
-        <div class="r-row"><span class="k">做法</span><span class="v">AMD Helios 採 <b>ORW 規格機櫃</b>：寬 120cm、高 44OU、<b>50V 匯流排、全機直接液冷</b>，不走高壓直流。18 組運算托盤、全櫃 72 顆 GPU、31TB HBM4、1.7PB/s。</span></div>
-        <div class="r-row"><span class="k">時程</span><span class="v"><b>2026 下半年量產</b><span class="cit">（國泰證期 2026/8/28）</span>；AMD 目標出貨 3,000 台、2027 年目標市占 15%<span class="cit">（元富／中信投顧 2026/8/26）</span>。</span></div>
-        <div class="r-row"><span class="k">代價</span><span class="v">維持低壓的代價出現在散熱與連接：風扇驅動 IC 用量升到 <b>400～500 顆</b>且改用 48V，單價較 12V 倍增<span class="cit">（元富／中信 2026/8/26）</span>。</span></div>
-        <div class="r-row"><span class="k">為什麼重要</span><span class="v">它提供了第三種分流方式：不是選 ±400V、也不是選 800V，而是<b>維持低壓、靠全機液冷與更粗的導體硬扛</b>。⚠ 但券商報告<b>沒有揭露 Helios 的整櫃功率</b>，所以不能直接推論成「機櫃功率上去也不必升壓」。相較 Vera Rubin NVL72，Helios 的 FP4 算力、HBM 容量、Scale-out 頻寬分別高出 15%／50%／50%。</span></div>
-        <div class="r-row cit-blk"><span class="k">來源</span><span class="v">機櫃規格與量產時程：國泰證期 2026/8/28（網通產業報告）；出貨目標、市占與風扇 IC：元富／中信投顧 2026/8/26</span></div>
+  <!-- PART 02: INTERACTIVE FIVE UNDECIDED TECHNOLOGY CHOICES -->
+  <div class="rt-part rv" aria-labelledby="rt-part2-h">
+    <div class="rt-bar">
+      <div class="rt-bar-l">
+        <span class="rt-pill">PART 02</span>
+        <span class="rt-bar-meta">互動戰場圖譜｜FIVE UNDECIDED TECHNOLOGY CHOICES</span>
       </div>
-
-  <div class="tabpane" id="rt2">
-    <div class="routes rv" style="margin-top:12px">
-      <div class="route" style="--rc:#786d5c">
-        <h4>電源留在 GPU 機櫃內（Oberon／OCP 54V in-rack）</h4>
-        <div class="r-row"><span class="k">做法</span><span class="v">AC 進機櫃 → Power Shelf（PSU）→ 54V 銅排 → 托盤；GB200 4 個 33kW Shelf、Vera Rubin 3×3U 110kW Shelf</span></div>
-        <div class="r-row"><span class="k">極限</span><span class="v">約 200～250kW：MS 分水嶺「&lt;250kW 用 50V DC、&gt;250kW 走 800V Sidecar」；Vera Rubin NVL72（190～230kW）被視為 Oberon 機櫃最後一代</span></div>
-        <div class="r-row"><span class="k">好處</span><span class="v">改動最小、95% 以上既有機房是 AC 架構、可靠性優先（「不能在飛行中換引擎」）</span></div>
-        <div class="r-row"><span class="k">受惠</span><span class="v">PSU 廠（台達 PSU 市占 55～65%）、牛角電容（金山電：PSU 5.5→18kW，顆數 5→16～18）、既有灰區 UPS 廠（800V 遞延＝Vertiv／Legrand／Schneider 跑道延長）</span></div>
-      </div>
-      <div class="route" style="--rc:#a6691a">
-        <h4>獨立電源櫃 Power Rack／Sidecar（800V）</h4>
-        <div class="r-row"><span class="k">做法</span><span class="v">PSU 集中到旁邊一座 660kW 電源櫃（6×110kW Shelf＋BBU＋超級電容），輸出 ±400V／800V 直流進 1～4 個運算櫃；GPU 機櫃騰出 8～18U 全放運算</span></div>
-        <div class="r-row"><span class="k">價值</span><span class="v">單櫃電源價值 3.6 萬 → 40 萬美元；電源櫃 ASP 40～50 萬美元／台≈50 萬美元/MW，是既有交流設備的 10 倍；Sidecar 市場 2028 年峰值約 110 億美元</span></div>
-        <div class="r-row"><span class="k">代價</span><span class="v">「系統」生意毛利率低於零組件（台達自述 35% 合理）；HVDC 櫃與 IT 櫃比例約 1:2～2:1（各家口徑不同）</span></div>
-        <div class="r-row"><span class="k">受惠</span><span class="v">台達、光寶、Vertiv、Flex、Schneider；BBU（順達／AES／新盛力）、超級電容、連接器（貿聯 Power Whip 8→32 條）</span></div>
-      </div>
+      <span class="rt-bar-meta">懸停 / 點擊方格檢視完整技術對比</span>
     </div>
-    <div class="callout rv"><span class="cl-k">FOMO 研究院的看法：兩種架構會並存</span>市場直覺是 DC-native 取代 Sidecar；作者主張<b>雙軌並存數年</b>——舊機房（Brownfield）的升級終點就是 Sidecar，只有 2026 年後動工、數百 MW 的 Greenfield 才有條件一步到位。「真正的贏家是能同時供應兩種架構的玩家。」</div>
+
+    <h3 id="rt-part2-h" class="rt-sub-title">五個還沒定案的技術選擇</h3>
+    <p class="rt-sub-standfirst">從機櫃匯流排、電源擺放位置、中壓前端轉換、儲能備援配置到功率半導體材料，五大關鍵選擇決定未來三到五年的系統成本與供應鏈贏家。</p>
+
+    <div class="rt-hint-bar" role="status" aria-live="polite">
+      <span><strong>互動方式：</strong>將游標移至下方任一方格（或在觸控／鍵盤上點選與切換），下方細節面板將即時展開該技術選擇的規格、時程、瓶頸與台廠位置。</span>
+      <span class="rt-counter" id="rtChoiceCounter">目前檢視：01 / 05</span>
+    </div>
+
+    <!-- 5-Block Interactive Grid -->
+    <div class="rt-choices-grid" id="rtChoicesGrid" role="tablist" aria-label="五個還沒定案的技術選擇">
+      <button type="button" class="rt-choice is-active" role="tab" aria-selected="true" aria-controls="rtInspector" id="rtTab0" data-rt-idx="0">
+        <div>
+          <div class="rt-choice-head">
+            <span class="rt-idx">01</span>
+            <span class="rt-choice-cat">匯流排電壓</span>
+          </div>
+          <h4 class="rt-choice-title">±400V vs 800V</h4>
+          <p class="rt-choice-q">3 線對稱 400V 對地，還是 2 線單極 800V？抑或 50V ORW 不升壓？</p>
+        </div>
+        <div class="rt-choice-foot">
+          <span>2026：±400V 先行</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </button>
+
+      <button type="button" class="rt-choice" role="tab" aria-selected="false" aria-controls="rtInspector" id="rtTab1" data-rt-idx="1">
+        <div>
+          <div class="rt-choice-head">
+            <span class="rt-idx">02</span>
+            <span class="rt-choice-cat">機櫃拓撲</span>
+          </div>
+          <h4 class="rt-choice-title">電源放櫃內 vs 獨立電源櫃</h4>
+          <p class="rt-choice-q">PSU 續留 54V GPU 櫃內，還是外移獨立成 660kW Sidecar？</p>
+        </div>
+        <div class="rt-choice-foot">
+          <span>250kW 分水嶺・雙軌並存</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </button>
+
+      <button type="button" class="rt-choice" role="tab" aria-selected="false" aria-controls="rtInspector" id="rtTab2" data-rt-idx="2">
+        <div>
+          <div class="rt-choice-head">
+            <span class="rt-idx">03</span>
+            <span class="rt-choice-cat">中壓前端</span>
+          </div>
+          <h4 class="rt-choice-title">變壓器＋整流 vs SST</h4>
+          <p class="rt-choice-q">沿用電磁變壓器配 MW 級整流，還是 SST 中壓直轉 800V？</p>
+        </div>
+        <div class="rt-choice-foot">
+          <span>SST 估 2029 後普及</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </button>
+
+      <button type="button" class="rt-choice" role="tab" aria-selected="false" aria-controls="rtInspector" id="rtTab3" data-rt-idx="3">
+        <div>
+          <div class="rt-choice-head">
+            <span class="rt-idx">04</span>
+            <span class="rt-choice-cat">備援與瞬態</span>
+          </div>
+          <h4 class="rt-choice-title">BBU vs 超級電容</h4>
+          <p class="rt-choice-q">4 分鐘斷電備援靠鋰電 BBU，還是靠 CBU 吃掉 1ms 抽載？</p>
+        </div>
+        <div class="rt-choice-foot">
+          <span>雙軌互補・後期 CBU 崛起</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </button>
+
+      <button type="button" class="rt-choice" role="tab" aria-selected="false" aria-controls="rtInspector" id="rtTab4" data-rt-idx="4">
+        <div>
+          <div class="rt-choice-head">
+            <span class="rt-idx">05</span>
+            <span class="rt-choice-cat">功率半導體</span>
+          </div>
+          <h4 class="rt-choice-title">Si vs GaN vs SiC</h4>
+          <p class="rt-choice-q">寬能隙半導體是全面取代矽，還是按電壓級距疊加上去？</p>
+        </div>
+        <div class="rt-choice-foot">
+          <span>不是取代，是疊上去</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Live Detail Inspector Panel -->
+    <article class="rt-inspector" id="rtInspector" role="tabpanel" aria-labelledby="rtTab0"></article>
   </div>
 
-  <div class="tabpane" id="rt3">
-    <div class="routes rv" style="margin-top:12px">
-      <div class="route" style="--rc:#786d5c">
-        <h4>變壓器＋MW 級整流器（第一～三階段）</h4>
-        <div class="r-row"><span class="k">做法</span><span class="v">中壓 → 電磁式變壓器 → 480V AC → 集中整流成 800V DC；第一代整流器可能先用 1,200～1,700V 矽 IGBT／晶閘管，SiC 是中長期替代</span></div>
-        <div class="r-row"><span class="k">好處</span><span class="v">技術成熟、有 UL 認證、重電廠現成產品線；Eaton「四大積木」＝MV SST／DC 斷路器／UPS／液冷</span></div>
-        <div class="r-row"><span class="k">受惠</span><span class="v">華城 1519、士電 1503、亞力 1514、中興電 1513；Eaton、Siemens Energy、GE Vernova、日立能源；ABB／Schneider 整流</span></div>
+  <!-- PART 03: SUPPLY CHAIN & STRATEGIC SUMMARY MATRIX -->
+  <div class="rt-part rv" aria-labelledby="rt-part3-h">
+    <div class="rt-bar">
+      <div class="rt-bar-l">
+        <span class="rt-pill">PART 03</span>
+        <span class="rt-bar-meta">台股供應鏈對照表｜SUPPLY CHAIN MAP</span>
       </div>
-      <div class="route" style="--rc:#b8863b">
-        <h4>SST 固態變壓器（第四階段，2029 年後普及）</h4>
-        <div class="r-row"><span class="k">做法</span><span class="v">SiC 高頻功率電子直接把 13.8～35kV 吃進來、吐出 800V DC；單體 3～7.5MW；省掉變壓器＋UPS 兩層</span></div>
-        <div class="r-row"><span class="k">數字</span><span class="v">佔地縮 63%、體積重量減 30%（另一版：重量 −40 倍、體積 −14 倍）、方案總成本降 46%、效率 97.5～98.5%（ETH 樣機 98%@400kW）；市場 2030 年估 130～320 億美元、CAGR &gt;30%</span></div>
-        <div class="r-row"><span class="k">卡關</span><span class="v">3～6MW 級持續負載 &gt;99% 尚無人做到；2026/5 前無任何資料中心 UL 認證；NEC 2029 版才開始納入；「仍需數年法令規範」；成本仍高</span></div>
-        <div class="r-row"><span class="k">玩家</span><span class="v">台達電（22.8／33kV→800V「已完全準備量產」、送樣四大 CSP、某美系 CSP 期望 2028 導入）、Eaton（Resilient Power）、DG Matrix、Amperesand（Wolfspeed 3.3kV SiC）、Heron Power（4.2MW、40GW 產能）、Enphase（342 個 4kVA GaN 單元）；新創 12 個月融資 &gt;3.2 億美元</span></div>
-      </div>
+      <span class="rt-bar-meta">依技術戰場與供應商定位篩選</span>
     </div>
-    <div class="callout rv"><span class="cl-k">SST 對台達電的意義</span>NVIDIA 把台達歸在「電源零件模組層」，但台達用 SST 往上打進重電的「機房系統層」（Vertiv 在這一格原生技術是空的）、同時往下貼晶片層——「藉由賣系統，來確保自家零件賣得更多、更貴」。這個優勢有時效：2027 年後要比的是中壓直轉與電熱整合的能力。</div>
-  </div>
 
-  <div class="tabpane" id="rt4">
-    <div class="routes rv" style="margin-top:12px">
-      <div class="route" style="--rc:#2f7a5a">
-        <h4>BBU 鋰電池備援（分布式 UPS）</h4>
-        <div class="r-row"><span class="k">角色</span><span class="v">直掛 800V 母排，有電充電、斷電放電，備援約 4 分鐘；取代集中式 AC UPS（DC/DC 效率 98% vs 88%、壽命 5～10 年 vs 2.5～3 年、體積縮一半）</span></div>
-        <div class="r-row"><span class="k">滲透</span><span class="v">花旗（以 AI 機櫃計）：2025 40～45% → 2026 60～65% → <b>2027 &gt;85%</b>；花旗標題稱 BBU 將是 HVDC 機櫃的必備件</span></div>
-        <div class="r-row"><span class="k">價值</span><span class="v">單櫃 GB300 1.5～1.6 萬 → Rubin 1.7～1.8 萬 → Rubin Ultra 3.3～3.4 萬美元；模組 3kW 270 → 5kW 400 → 25kW 1,200 美元（25～30kW 近 2,000）</span></div>
-        <div class="r-row"><span class="k">玩家</span><span class="v">Panasonic 80%、AES-KY 9%、順達 8%、新盛力 2%、系統電；電芯佔成本 60%；PSU 廠不太可能自己做（BMS／熱管理／UL 9540A 門檻）</span></div>
-      </div>
-      <div class="route" style="--rc:#a6691a">
-        <h4>超級電容 CBU（電容備援單元）</h4>
-        <div class="r-row"><span class="k">角色</span><span class="v">吸收 GPU 毫秒級瞬間抽載（平均負載 170～200%、負載變化 &lt;10ms）：1ms 內吸收 300～500kW；循環壽命 50 萬～100 萬次 vs 鋰電 3,000～5,000 次</span></div>
-        <div class="r-row"><span class="k">滲透</span><span class="v">GB200 &lt;5% → GB300 10～20% → Rubin 30～50% → Rubin Ultra／Kyber &gt;50%（2028 後）；BBU 屆時「僅保留部分應用」</span></div>
-        <div class="r-row"><span class="k">價值</span><span class="v">800V 電源櫃 BOM 中超級電容 Shelf 占 15%（5.3 萬美元）；CBU 市場 2030 年 5～10 億美元、CAGR 20～40%</span></div>
-        <div class="r-row"><span class="k">瓶頸</span><span class="v">UBS：明年 ASIC 機架 mix 受<b>超級電容供應緊張</b>限制；散熱是 CBU 的主要瓶頸；台廠供應商名單目前空白（各報告未點名）</span></div>
-      </div>
-    </div>
-    <div class="callout rv"><span class="cl-k">Citi 的提醒</span>HVDC 是 BBU「內容價值的增量驅動」，不是 BBU 被採用的必要條件——BBU 在 GB200／GB300 就已是標配；順達 25kW HVDC 模組要到 2028 下半年 才有意義貢獻。別把 BBU 股當純 800V 概念股。</div>
-  </div>
+    <h3 id="rt-part3-h" class="rt-sub-title">台廠站在哪一邊？五大戰場供應鏈總覽</h3>
+    <p class="rt-sub-standfirst">從電源系統集成、連接線束、BBU 儲能到重電設備與功率半導體，台廠在不同架構與時間軸上的受惠程度與卡關位置顯著分化。</p>
 
-  <div class="tabpane" id="rt5">
-    <div class="grid rv" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin-top:12px">
-      <div class="card" style="--cc:#786d5c"><span class="corner"></span>
-        <h4>矽 Si</h4><div class="tagline">1～12V · &lt;1kW POL · 未來 5 年仍主流</div>
-        <p>板端 POL、DrMOS、中低壓 MOSFET；±400V 架構還能用 650V 矽超接面。用量隨 DC-DC 相數（10→32 相）與 DrMOS（每 GPU 20→50 顆）倍增——<b>第三代半導體不是取代 Si，是疊上去</b>。</p>
-        <div class="kd">玩家：Infineon、TI、MPS、onsemi、Vishay；<b>台廠主場</b>：強茂 2481（80～100V Si MOSFET、AI 占比 11%→15%）、富鼎 8261（48V 中壓、ORing／同步整流）、大中、尼克森、杰力、台半、漢磊／嘉晶（磊晶）、世界（代工）</div>
-      </div>
-      <div class="card" style="--cc:#b8863b"><span class="corner"></span>
-        <h4>氮化鎵 GaN</h4><div class="tagline">48～650V · 1～10kW · HV-IBC 一次側「無對手」</div>
-        <p>甜蜜點不在 48V 而在 650V HV-IBC 一次側與 PFC；Kyber 的 64:1 LLC、800V→12V 模組（EPC×NVIDIA 6kW 用 16 顆 150V＋32 顆 40V GaN）；GaN 800V DC/DC 模組密度 2,600W/in³。</p>
-        <div class="kd">玩家：Navitas、Innoscience（港 2577）、EPC、Infineon（AI DC 電源 40% 份額目標）、TI、Power Integrations；台廠：台積電／世界 GaN 代工題材，元件端幾乎無台廠</div>
-      </div>
-      <div class="card" style="--cc:#c2683f"><span class="corner"></span>
-        <h4>碳化矽 SiC</h4><div class="tagline">&gt;800V · &gt;10kW · HV-IBC／SST／整流器</div>
-        <p>單極 800V 才是 SiC 的內容拐點：1MW Sidecar PFC 約 408 顆 1,200V SiC（Infineon 方案）或 372～600 顆（ROHM 全 SiC）；SST 全靠 SiC。但 SiC 150°C 導通電阻升 1.5～2 倍，散熱不好會自我惡化。</p>
-        <div class="kd">玩家：Infineon、Wolfspeed（光寶 Sidecar）、ST、onsemi、ROHM；台廠：環球晶／中美晶（SiC 基板）、漢磊、嘉晶、茂矽、新聿科（電感）；<b>核心 800V 元件由歐美 IDM 主導，台廠「進 SST 或 1,200V 以上系統仍面臨極大困難」<span class="cit">（國票）</span></b></div>
-      </div>
+    <div class="rt-filters" id="rtMatrixFilters" role="group" aria-label="篩選供應鏈戰場">
+      <button type="button" class="rt-fbtn is-selected" data-rt-cat="all" aria-pressed="true">全部戰場（5 項）</button>
+      <button type="button" class="rt-fbtn" data-rt-cat="power" aria-pressed="false">電源櫃 / 連接 / 重電（①②③）</button>
+      <button type="button" class="rt-fbtn" data-rt-cat="storage" aria-pressed="false">儲能備援 BBU / CBU（④）</button>
+      <button type="button" class="rt-fbtn" data-rt-cat="semi" aria-pressed="false">功率半導體 Si / GaN / SiC（⑤）</button>
     </div>
-    <table class="tbl wrapall rv">
-      <thead><tr><th>材料</th><th>Sidecar 時代（～2028）</th><th>DC-native／SST 時代（2029 後）</th><th>台廠位置</th></tr></thead>
-      <tbody>
-        <tr><td><b>GaN</b></td><td><b>增量最大</b>：傳統 AC 伺服器幾乎不用 GaN，Sidecar 創造「從無到有」的增量（800V→48/50V、±400V 的 650V 甜蜜點）</td><td>800V 直降 12.5V／6V 逼出更密集的高頻 GaN</td><td>元件端幾乎無台廠；代工題材</td></tr>
-        <tr><td><b>SiC</b></td><td>溫和：1,200V SiC 成熟、供應足、競爭激烈，單一電源櫃價值僅數千美元</td><td><b>用量大增</b>：同樣 MW 下 SST 消耗的 SiC 價值是 Sidecar 的 7～10 倍</td><td>基板（環球晶、中美晶）、磊晶（漢磊、嘉晶）；核心元件歐美 IDM 主導</td></tr>
-        <tr><td><b>Si</b></td><td>用量隨 DrMOS（20→50 顆/GPU）與相數（10→32）倍增，第三代半導體是疊上去不是取代</td><td>POL 未來 5 年仍主流</td><td><b>主場</b>：強茂、富鼎、大中、台半、世界代工</td></tr>
-      </tbody>
-    </table>
-    <div class="callout rv"><span class="cl-k">兩個結構數字</span>SiC 成本結構基板 50%／磊晶 25%／製造 15%／封測 10%——價值在最前段的材料，所以 SiC 要垂直整合、GaN 更適合 IDM；SiC＋GaN 在資料中心電源滲透率 2026 年 17% → 2030 年 &gt;30%。</div>
-    <div class="callout rv"><span class="cl-k">漲價循環的具體數字</span>Infineon 4/1 漲 5～15%、7/1 車規高壓模組再漲 10～20%、交期 12～52 週、提前投 5 億歐元擴產；TI 7/1 漲 5～15%、2026 Q1 資料中心營收 +90%；富昌電子 7 月：功率元件交期多數已達上限 52 週。Infineon AI 電源營收 FY25 7 億 → FY26 15 億 → FY27 25 億歐元。</div>
+
+    <div class="rt-tbl-wrap">
+      <table class="rt-table">
+        <thead>
+          <tr>
+            <th>技術選擇</th>
+            <th>目前演進方向與量產節奏</th>
+            <th>台廠已卡位／受惠名單</th>
+            <th>結構限制與空白區</th>
+          </tr>
+        </thead>
+        <tbody id="rtMatrixBody">
+          <tr data-rt-cat="power">
+            <td><strong>① ±400V vs 800V</strong><br><span class="rt-tag rt-tag-slate">含 Helios 50V</span></td>
+            <td>2026 出貨主體為 ±400V（CSP 自研 ASIC）；單極 800V 需等 Rubin Ultra／Kyber（2027–2028）；Helios 2026 下半年量產（3,000 台目標）。</td>
+            <td><strong>±400V：</strong>台達電、光寶科、AES-KY、順達。<br><strong>800V：</strong>台達電、光寶科（660kW 液冷 Sidecar 2027 Q1 放量）、貿聯（唯一入列連接器台廠）。</td>
+            <td>部分 400V 案件因量小＋缺料延至 2027；純 WBG 內容拐點需待單極 800V；Helios 推升 48V 風扇驅動 IC 用量至 400–500 顆。</td>
+          </tr>
+          <tr data-rt-cat="power">
+            <td><strong>② 電源放櫃內 vs 獨立電源櫃</strong></td>
+            <td>200–250kW 為分水嶺；FOMO 研究院預期雙軌並存數年（舊機房 Brownfield 終點為 Sidecar，新建 Greenfield 才有機會 DC-native 一步到位）。</td>
+            <td><strong>櫃內：</strong>台達電（PSU 市占 55–65%）、金山電（牛角電容 5→16–18 顆）。<br><strong>獨立櫃：</strong>台達電、光寶科、順達／AES-KY／新盛力、貿聯（Power Whip 8→32 條）。</td>
+            <td>「系統」生意毛利率低於零組件（台達自述 35% 合理）；800V 遞延反而延長既有灰區交流 UPS 廠（Vertiv／Legrand／Schneider）跑道。</td>
+          </tr>
+          <tr data-rt-cat="power">
+            <td><strong>③ 變壓器＋整流 vs SST</strong></td>
+            <td>第一至三階段採傳統變壓器＋MW 級整流器（成熟、具 UL 認證）；第四階段 SST 估 2029 年後普及（受限 NEC 2029 與 3–6MW 持續負載認證）。</td>
+            <td><strong>重電傳統派：</strong>華城 1519、士電 1503、亞力 1514、中興電 1513。<br><strong>SST 先行者：</strong>台達電（22.8／33kV→800V「已完全準備量產」，送樣四大 CSP）。</td>
+            <td>2026/5 前尚無任何資料中心 SST 取得 UL 認證；台達藉由 SST 往上切入重電機房系統層、往下貼晶片層，確保零件賣得更多更貴。</td>
+          </tr>
+          <tr data-rt-cat="storage">
+            <td><strong>④ BBU vs 超級電容</strong></td>
+            <td>BBU 負責 4 分鐘斷電備援（2027 滲透率 &gt;85%）；超級電容負責 1ms 吸收 300–500kW 瞬態抽載（Rubin Ultra／Kyber 滲透率 &gt;50%）。</td>
+            <td><strong>BBU：</strong>AES-KY（9%）、順達（8%）、新盛力（2%）、系統電（追隨 Panasonic 80%）。<br><strong>CBU 超級電容：</strong>目前各券商報告點名之台廠名單空白。</td>
+            <td>Citi 提醒 BBU 在 GB200／GB300 已是標配，順達 25kW HVDC 模組要到 2028 下半年才有意義貢獻；CBU 散熱與供給緊張是主要瓶頸。</td>
+          </tr>
+          <tr data-rt-cat="semi">
+            <td><strong>⑤ Si vs GaN vs SiC</strong></td>
+            <td>不是取代，是疊上去。Si（1–12V POL）未來 5 年仍主流；Sidecar 時代 GaN 增量最大；SST／DC-native 時代 SiC 用量暴增 7–10 倍。</td>
+            <td><strong>Si 主場：</strong>強茂 2481、富鼎 8261、大中、尼克森、杰力、台半、漢磊／嘉晶、世界。<br><strong>GaN／SiC：</strong>台積電／世界（GaN 代工）；環球晶／中美晶（SiC 基板）、漢磊／嘉晶／茂矽、新聿科（電感）。</td>
+            <td>GaN 元件端幾乎無台廠；核心 800V+ SiC 元件由歐美 IDM（Infineon、Wolfspeed、ST、onsemi、ROHM）主導，台廠進 SST 仍面臨極大門檻。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <script>
   (function(){
-    const tabs=document.querySelectorAll('#rtTabs button');
-    tabs.forEach(b=>b.addEventListener('click',()=>{
-      tabs.forEach(x=>x.classList.toggle('on',x===b));
-      document.querySelectorAll('#routes .tabpane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
-      document.querySelectorAll('#routes .tabpane.on .rv').forEach(e=>e.classList.add('in'));
-    }));
+    const CHOICES = [
+      {
+        index: '01',
+        category: '匯流排電壓',
+        title: '① ±400V vs 800V（含第三條路線：AMD Helios 50V）',
+        controversy: '機櫃直流匯流排要採對地 400V 的 3 線對稱架構、對地 800V 的 2 線單極架構，還是維持 50V 低壓靠液冷與粗導體硬扛？',
+        leadStatus: '2026 出貨主體為 ±400V（CSP 自研 ASIC）；原生單極 800V 需等 Rubin Ultra／Kyber（2027–2028）。',
+        contenders: [
+          {
+            name: '路線 1：±400V（正負對稱）',
+            sub: 'Mt. Diablo (OCP) · 3 線 · 650V 元件級',
+            points: [
+              { k: '推手與規格', v: 'Google、Meta、Microsoft（+ AWS 部分）；+400V / 0V 中點 / −400V，極間 800V、對地 400V。' },
+              { k: '優勢與代價', v: '對地僅 400V，可用成熟便宜 650V 矽元件與兩電平拓撲、沿用 380V 直流生態與安規；代價為需 3 根導線及正負負載平衡控制。' },
+              { k: '時程與警語', v: '2026 Q3 量產、2026 下半年出貨，CSP ASIC 機櫃先行；台達電 900kW 電源櫃訂單明確、2026 占營收約 1%（華南 9/29 訪談指部分 400V 案因量小＋缺料延至 2027）。' },
+              { k: '台廠受惠', v: '台達電（±400V 180kW 機架 + 150kW BBU）、光寶科、AES-KY／順達（±400V BBU 已出貨）。' }
+            ]
+          },
+          {
+            name: '路線 2：0–800V 單極',
+            sub: 'NVIDIA 主導 · 2 線 · 1,200V 元件級',
+            points: [
+              { k: '推手與規格', v: 'NVIDIA（660kW 參考設計、800V Safe Busway、最後一段 2-wire）、AWS 傾向；Kyber 標榜與 Mt. Diablo 電氣相容；未來可升 ±750V。' },
+              { k: '優勢與代價', v: '只要 2 線、銅用量最省、效率最高，一套基建從 100kW 撐到 1MW+，可借 EV 800V 生態；代價是對地 800V 防電弧要求更嚴、需 1,200V SiC 與 SSCB，NEC 2029 才納入。' },
+              { k: '時程與節奏', v: '2026 下半年 <500 台小量、2027 Vera Rubin 採用率約 10%、Rubin Ultra／Kyber 才是主力；SemiAnalysis 估原生 800V 量產要 2028。' },
+              { k: '台廠受惠', v: '台達電、光寶科（660kW 全液冷 Sidecar，2027 Q1 大量出貨）、貿聯（唯一入列的連接器台廠）。' }
+            ]
+          },
+          {
+            name: '路線 3：AMD Helios（50V BUS）',
+            sub: 'ORW 寬體機櫃 · 全機直接液冷',
+            points: [
+              { k: '架構與算力', v: 'ORW 機櫃（寬 120cm、高 44OU）、50V 匯流排、18 組運算托盤、72 顆 GPU、31TB HBM4、1.7PB/s（FP4／HBM／Scale-out 較 VR NVL72 高 15%／50%／50%）。' },
+              { k: '時程與目標', v: '2026 下半年量產（國泰證期 2026/8/28）；目標出貨 3,000 台、2027 目標市占 15%（元富／中信投顧 2026/8/26）。' },
+              { k: '代價與缺口', v: '風扇驅動 IC 用量升至 400–500 顆且改用 48V（單價較 12V 倍增）。注意：券商未揭露 Helios 整櫃總功率，不能推論高功率不必升壓。' }
+            ]
+          }
+        ],
+        callout: '<strong>重點提示：</strong>已公開的 OCP 側掛規格是 ±400V（Diablo 400 v0.7），原生 800V 的「Mt Diablo 2.0」尚未公開，下一個觀察點在 OCP 2026 Global Summit（10/12–15）。Ted Yu（半導體供應鏈分析）指出：「NVIDIA 選 0–800V 是為了未來走向 ±750V。」Sidecar 的搬家在 ±400V 與 800V 兩邊都會發生，但純寬能隙廠要等單極 800V 才迎來真正的內容價值拐點。',
+        extraHtml: ''
+      },
+      {
+        index: '02',
+        category: '機櫃拓撲',
+        title: '② 電源放櫃內 vs 獨立電源櫃（Sidecar）',
+        controversy: 'Power Shelf（PSU）要繼續留在 GPU 機櫃內（54V in-rack），還是搬出來獨立成 660kW 的 Power Rack / Sidecar（800V）？',
+        leadStatus: '200–250kW 為分水嶺；FOMO 研究院主張兩種架構將雙軌並存數年。',
+        contenders: [
+          {
+            name: '電源留在 GPU 機櫃內',
+            sub: 'Oberon / OCP 54V In-Rack · 極限 ~200–250kW',
+            points: [
+              { k: '做法與配置', v: 'AC 進機櫃 → Power Shelf（PSU）→ 54V 銅排 → 托盤；GB200 配 4 個 33kW Shelf、Vera Rubin 配 3×3U 110kW Shelf。' },
+              { k: '物理極限', v: '約 200–250kW；Morgan Stanley 分水嶺為「<250kW 用 50V DC、>250kW 走 800V Sidecar」；Vera Rubin NVL72（190–230kW）被視為 Oberon 機櫃最後一代。' },
+              { k: '好處與現實', v: '改動最小、95% 以上既有機房仍是 AC 架構、可靠性優先（「不能在飛行中換引擎」）。' },
+              { k: '受惠名單', v: 'PSU 廠（台達 PSU 市占 55–65%）、牛角電容（金山電：PSU 5.5→18kW，顆數 5→16–18 顆）、既有灰區 UPS 廠（800V 遞延＝Vertiv／Legrand／Schneider 跑道延長）。' }
+            ]
+          },
+          {
+            name: '獨立電源櫃（Power Rack / Sidecar）',
+            sub: '660kW–880kW 獨立櫃 · 騰出 8–18U 空間',
+            points: [
+              { k: '做法與配置', v: 'PSU 集中至旁邊一座 660kW 電源櫃（6×110kW Shelf + 800V BBU + 超級電容），輸出 ±400V／800V 直流進 1–4 座運算櫃；GPU 櫃騰出 8–18U 全放算力。' },
+              { k: '產值與市場', v: '單櫃電源價值由 3.6 萬跳升至 40 萬美元；電源櫃 ASP 40–50 萬美元／台（≈50 萬美元／MW，既有交流設備的 10 倍）；Sidecar 市場 2028 年峰值估約 110 億美元。' },
+              { k: '商業代價', v: '「系統」生意毛利率低於零組件（台達自述 35% 合理）；HVDC 電源櫃與 IT 運算櫃比例約 1:2 至 2:1（各家口徑不同）。' },
+              { k: '受惠名單', v: '台達電、光寶科、Vertiv、Flex、Schneider；BBU（順達／AES-KY／新盛力）、超級電容、連接器（貿聯 Power Whip 由 8 條增至 32 條）。' }
+            ]
+          }
+        ],
+        callout: '<strong>FOMO 研究院關鍵觀點（雙軌並存）：</strong>市場直覺往往認為 DC-native 會迅速取代 Sidecar，但實務上兩種架構將雙軌並存數年——舊機房（Brownfield）改造升級的終點就是 Sidecar；唯有 2026 年後動工、數百 MW 規模的全新機房（Greenfield）才具備條件一步到位。「真正的贏家是能同時供應兩種架構的玩家。」',
+        extraHtml: ''
+      },
+      {
+        index: '03',
+        category: '中壓前端',
+        title: '③ 變壓器＋MW 級整流器 vs SST 固態變壓器',
+        controversy: '中壓電網進機房後，走「傳統電磁式變壓器＋MW 級整流器」，還是用「SST 固態變壓器」中壓直接轉成 800V DC？',
+        leadStatus: '第一～三階段採變壓器＋整流器（成熟、有 UL）；SST 屬第四階段，2029 年後普及。',
+        contenders: [
+          {
+            name: '變壓器＋MW 級整流器',
+            sub: '第一～三階段過渡與主流 · 成熟且具 UL 認證',
+            points: [
+              { k: '電力路徑', v: '中壓電網 → 傳統電磁式變壓器 → 480V AC → 集中整流成 800V DC；第一代整流器可能先用 1,200–1,700V 矽 IGBT／晶閘管，SiC 屬中長期替代。' },
+              { k: '核心優勢', v: '技術成熟、已有完整 UL 認證、重電大廠具備現成產品線（Eaton「四大積木」＝ MV SST／DC 斷路器／UPS／液冷）。' },
+              { k: '受惠與玩家', v: '台股重電（華城 1519、士電 1503、亞力 1514、中興電 1513）；國際重電（Eaton、Siemens Energy、GE Vernova、日立能源；ABB／Schneider 整流方案）。' }
+            ]
+          },
+          {
+            name: 'SST 固態變壓器',
+            sub: '第四階段終極架構 · 單體 3–7.5MW · 2029 後普及',
+            points: [
+              { k: '架構與效益', v: '以 SiC 高頻功率電子直接吃進 13.8–35kV 中壓、直接輸出 800V DC，省掉變壓器＋UPS 兩層。佔地縮 63%、體積重量減 30%（另一版估重量 −40 倍、體積 −14 倍）、總成本降 46%、效率達 97.5–98.5%（ETH 樣機 98%@400kW）。2030 市場估 130–320 億美元、CAGR >30%。' },
+              { k: '卡關瓶頸', v: '3–6MW 級「持續負載 >99%」尚無人做到；2026/5 前無任何資料中心 SST 取得 UL 認證；NEC 2029 版才開始納入，仍需數年法令規範且成本偏高。' },
+              { k: '主要玩家', v: '台達電（22.8／33kV→800V「已完全準備量產」、送樣四大 CSP、某美系 CSP 期望 2028 導入）、Eaton（Resilient Power）、DG Matrix、Amperesand（Wolfspeed 3.3kV SiC）、Heron Power（4.2MW、40GW 產能）、Enphase（342 個 4kVA GaN 單元）；相關新創 12 個月融資 >3.2 億美元。' }
+            ]
+          }
+        ],
+        callout: '<strong>SST 對台達電的戰略意義：</strong>NVIDIA 將台達歸類在「電源零件模組層」，但台達藉由 SST 往上打進重電大廠的「機房系統層」（Vertiv 在這一格原生技術是空的），同時往下貼近晶片層——「藉由賣系統，來確保自家零件賣得更多、更貴」。此優勢具有時間窗口：2027 年後各廠真正要比拚的是中壓直轉與電熱整合能力。',
+        extraHtml: ''
+      },
+      {
+        index: '04',
+        category: '備援與瞬態',
+        title: '④ BBU 鋰電池備援 vs 超級電容 CBU',
+        controversy: '機櫃直流備援與瞬態穩壓，究竟靠鋰電池備援單元（BBU）還是超級電容備援單元（CBU）？',
+        leadStatus: '兩者功能互補而非單純替代：BBU 管分鐘級斷電備援（2027 >85%）；CBU 管 1ms 瞬態抽載（Rubin Ultra >50%）。',
+        contenders: [
+          {
+            name: 'BBU 鋰電池備援（分布式 UPS）',
+            sub: '4 分鐘斷電備援 · 2027 滲透率 >85%',
+            points: [
+              { k: '角色與效能', v: '直掛 800V 母排，有電充電、斷電放電，提供約 4 分鐘備援以取代集中式 AC UPS（DC/DC 效率 98% vs 88%、壽命 5–10 年 vs 2.5–3 年、體積縮一半）。' },
+              { k: '滲透率與單價', v: '花旗以 AI 機櫃計：2025 年 40–45% → 2026 年 60–65% → 2027 年 >85%。單櫃價值 GB300 1.5–1.6 萬 → Rubin 1.7–1.8 萬 → Rubin Ultra 3.3–3.4 萬美元；模組 3kW 270 → 5kW 400 → 25kW 1,200 美元（25–30kW 近 2,000 美元）。' },
+              { k: '市占與門檻', v: 'Panasonic 80%、AES-KY 9%、順達 8%、新盛力 2%、系統電；電芯占成本 60%，PSU 廠因 BMS／熱管理／UL 9540A 門檻不太可能自製。' }
+            ]
+          },
+          {
+            name: '超級電容 CBU（電容備援單元）',
+            sub: '1ms 吸收 300–500kW 瞬態 · 50 萬–100 萬次循環',
+            points: [
+              { k: '角色與效能', v: '平抑 GPU 毫秒級瞬間抽載（平均負載 170–200%、變化 <10ms）：1ms 內吸收 300–500kW；循環壽命高達 50 萬–100 萬次（對比鋰電 3,000–5,000 次）。' },
+              { k: '滲透率與規模', v: 'GB200 <5% → GB300 10–20% → Rubin 30–50% → Rubin Ultra／Kyber >50%（2028 後，BBU 屆時「僅保留部分應用」）。在 800V 電源櫃 BOM 中佔 15%（約 5.3 萬美元）；CBU 市場 2030 年估 5–10 億美元、CAGR 20–40%。' },
+              { k: '供給與瓶頸', v: 'UBS 指出明年 ASIC 機架組合受限於「超級電容供應緊張」；散熱亦是 CBU 主要瓶頸；目前各券商報告點名之台廠名單仍為空白。' }
+            ]
+          }
+        ],
+        callout: '<strong>花旗（Citi）的投資提醒：</strong>HVDC 是 BBU「內容價值的增量驅動」，而非 BBU 被採用的必要條件——BBU 在 GB200／GB300 就已是標配；順達 25kW HVDC 模組要到 2028 下半年才有顯著營收貢獻，切勿將 BBU 股單純當成純 800V 概念股操作。',
+        extraHtml: '<div class="rt-pen-box"><h4 class="rt-pen-title">滲透率演進軌跡：BBU 率先普及 vs. CBU 隨高算力瞬態爆發</h4><p class="rt-pen-sub">資料口徑：BBU 依花旗 AI 機櫃滲透率中位數；CBU 依原筆記世代滲透率區間中位數（2028 後 BBU 僅保留部分應用）</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 175" style="width:100%;height:auto;display:block" aria-hidden="true"><line x1="60" y1="20" x2="640" y2="20" stroke="var(--rule2)" stroke-width="1"/><line x1="60" y1="55" x2="640" y2="55" stroke="var(--rule2)" stroke-width="1"/><line x1="60" y1="90" x2="640" y2="90" stroke="var(--rule2)" stroke-width="1"/><line x1="60" y1="125" x2="640" y2="125" stroke="var(--ink)" stroke-width="1.5"/><text x="12" y="24" font-size="11" fill="var(--mut)">100%</text><text x="18" y="59" font-size="11" fill="var(--mut)">67%</text><text x="18" y="94" font-size="11" fill="var(--mut)">33%</text><text x="24" y="129" font-size="11" fill="var(--mut)">0%</text><rect x="95" y="80" width="38" height="45" fill="var(--rt-slate)"/><text x="114" y="74" text-anchor="middle" font-size="10" fill="var(--rt-slate)" font-weight="700">42.5%</text><rect x="240" y="59" width="38" height="66" fill="var(--rt-slate)"/><text x="259" y="53" text-anchor="middle" font-size="10" fill="var(--rt-slate)" font-weight="700">62.5%</text><rect x="385" y="34" width="38" height="91" fill="var(--rt-slate)"/><text x="404" y="28" text-anchor="middle" font-size="10" fill="var(--rt-slate)" font-weight="700">&gt;85%</text><rect x="139" y="121" width="38" height="4" fill="var(--rt-gold)"/><text x="158" y="115" text-anchor="middle" font-size="10" fill="var(--rt-gold-d)" font-weight="700">&lt;5%</text><rect x="284" y="109" width="38" height="16" fill="var(--rt-gold)"/><text x="303" y="103" text-anchor="middle" font-size="10" fill="var(--rt-gold-d)" font-weight="700">15%</text><rect x="429" y="83" width="38" height="42" fill="var(--rt-gold)"/><text x="448" y="77" text-anchor="middle" font-size="10" fill="var(--rt-gold-d)" font-weight="700">40%</text><rect x="550" y="67" width="46" height="58" fill="var(--rt-gold)"/><text x="573" y="61" text-anchor="middle" font-size="10" fill="var(--rt-gold-d)" font-weight="700">&gt;50%</text><text x="136" y="144" text-anchor="middle" font-size="11" fill="var(--ink)">2025 / GB200</text><text x="281" y="144" text-anchor="middle" font-size="11" fill="var(--ink)">2026 / GB300</text><text x="426" y="144" text-anchor="middle" font-size="11" fill="var(--ink)">2027 / Rubin</text><text x="573" y="144" text-anchor="middle" font-size="11" fill="var(--ink)">2028+ Ultra/Kyber</text><rect x="60" y="158" width="12" height="10" fill="var(--rt-slate)"/><text x="78" y="167" font-size="11" fill="var(--ink)">BBU 鋰電備援</text><rect x="190" y="158" width="12" height="10" fill="var(--rt-gold)"/><text x="208" y="167" font-size="11" fill="var(--ink)">CBU 超級電容</text></svg></div>'
+      },
+      {
+        index: '05',
+        category: '功率半導體',
+        title: '⑤ Si vs GaN vs SiC（材料分工與疊加）',
+        controversy: '功率半導體在不同電壓與功率級距如何分工？第三代半導體是否將取代傳統矽元件？',
+        leadStatus: '不是取代，是疊上去：Si 未來 5 年仍在低壓板端主流；Sidecar 期 GaN 增量最大；SST 期 SiC 用量暴增 7–10 倍。',
+        contenders: [
+          {
+            name: '矽 Si（1–12V · <1kW POL）',
+            sub: '未來 5 年仍主流 · 台廠主場',
+            points: [
+              { k: '技術定位', v: '板端 POL、DrMOS、中低壓 MOSFET；±400V 架構亦能沿用 650V 矽超接面。隨 DC-DC 相數（10→32 相）與 DrMOS（每 GPU 20→50 顆）倍增，用量同步放大。' },
+              { k: '歐美與台廠', v: '國際：Infineon、TI、MPS、onsemi、Vishay。台廠：強茂 2481（80–100V Si MOSFET，AI 占比 11%→15%）、富鼎 8261（48V ORing／同步整流）、大中、尼克森、杰力、台半、漢磊／嘉晶（磊晶）、世界（代工）。' }
+            ]
+          },
+          {
+            name: '氮化鎵 GaN（48–650V · 1–10kW）',
+            sub: 'HV-IBC 一次側無對手 · Sidecar 期增量最大',
+            points: [
+              { k: '技術定位', v: '甜蜜點在 650V HV-IBC 一次側與 PFC；Kyber 64:1 LLC、800V→12V 模組（EPC×NVIDIA 6kW 用 16 顆 150V＋32 顆 40V GaN）；800V DC/DC 模組功率密度達 2,600 W/in³。' },
+              { k: '玩家與台廠', v: '國際：Navitas、Innoscience（港 2577）、EPC、Infineon（目標 AI DC 電源 40% 份額）、TI、Power Integrations。台廠：台積電／世界 GaN 代工題材，元件端幾乎無台廠。' }
+            ]
+          },
+          {
+            name: '碳化矽 SiC（>800V · >10kW）',
+            sub: '單極 800V／SST 拐點 · 核心由歐美 IDM 主導',
+            points: [
+              { k: '技術定位', v: '1MW Sidecar PFC 約需 408 顆 1,200V SiC（Infineon 方案）或 372–600 顆（ROHM 全 SiC）；SST 全靠 SiC。注意：SiC 在 150°C 下導通電阻升 1.5–2 倍，散熱不佳將自我惡化。' },
+              { k: '玩家與台廠', v: '國際：Infineon、Wolfspeed（光寶 Sidecar）、ST、onsemi、ROHM。台廠：環球晶／中美晶（基板）、漢磊、嘉晶、茂矽、新聿科（電感）；國票指出台廠進 SST 或 1,200V 以上核心系統仍面臨極大困難。' }
+            ]
+          }
+        ],
+        callout: '<strong>結構數字與漲價循環：</strong>SiC 成本結構為「基板 50%／磊晶 25%／製造 15%／封測 10%」，價值集中在前段材料，故 SiC 須垂直整合、GaN 更適合 IDM；SiC＋GaN 在資料中心電源滲透率估由 2026 年 17% 升至 2030 年 &gt;30%。漲價循環同步展開：Infineon 4/1 漲 5–15%、7/1 車規高壓模組再漲 10–20%、交期 12–52 週（提前投 5 億歐元擴產），AI 電源營收 FY25 7 億 → FY26 15 億 → FY27 25 億歐元；TI 7/1 漲 5–15%、2026 Q1 資料中心營收 +90%；富昌電子 7 月回報功率元件交期多數已達上限 52 週。',
+        extraHtml: '<div class="rt-tbl-wrap"><table class="rt-table"><thead><tr><th>材料</th><th>Sidecar 時代（～2028）</th><th>DC-native／SST 時代（2029 後）</th><th>台廠供應鏈位置</th></tr></thead><tbody><tr><td><strong>GaN</strong></td><td><strong>增量最大：</strong>傳統 AC 伺服器幾乎不用，Sidecar 創造「從無到有」的增量（800V→48/50V、±400V 之 650V 甜蜜點）。</td><td>800V 直降 12.5V／6V 逼出更高密度的極高頻 GaN 模組。</td><td>元件端幾乎無台廠；台積電、世界先進受惠代工題材。</td></tr><tr><td><strong>SiC</strong></td><td>溫和：1,200V SiC 成熟、供應足且競爭激烈，單一電源櫃價值僅數千美元。</td><td><strong>用量大增：</strong>相同 MW 下，SST 消耗的 SiC 價值是 Sidecar 的 7–10 倍。</td><td>前段基板（環球晶、中美晶）、磊晶（漢磊、嘉晶）；核心 800V+ 元件仍由歐美 IDM 主導。</td></tr><tr><td><strong>Si</strong></td><td>用量隨 DrMOS（20→50 顆/GPU）與相數（10→32）倍增，第三代半導體是疊上去而非取代。</td><td>板端 POL 未來 5 年仍為主流。</td><td><strong>台廠主場：</strong>強茂、富鼎、大中、尼克森、杰力、台半、世界代工。</td></tr></tbody></table></div>'
+      }
+    ];
+
+    let activeIdx = -1;
+    const grid = document.getElementById('rtChoicesGrid');
+    const panel = document.getElementById('rtInspector');
+    const counter = document.getElementById('rtChoiceCounter');
+    const filterBar = document.getElementById('rtMatrixFilters');
+    const matrixBody = document.getElementById('rtMatrixBody');
+
+    function renderInspector(idx, force) {
+      if (idx < 0 || idx >= CHOICES.length) return;
+      if (!force && idx === activeIdx) return;
+      activeIdx = idx;
+      const data = CHOICES[idx];
+      if (!panel || !data) return;
+
+      if (grid) {
+        grid.querySelectorAll('.rt-choice').forEach((btn, i) => {
+          const isCur = i === idx;
+          btn.classList.toggle('is-active', isCur);
+          btn.setAttribute('aria-selected', isCur ? 'true' : 'false');
+        });
+      }
+      if (counter) counter.textContent = '目前檢視：' + data.index + ' / 05';
+      panel.setAttribute('aria-labelledby', 'rtTab' + idx);
+
+      const contendersHtml = data.contenders.map(c => {
+        const itemsHtml = c.points.map(pt =>
+          '<li><span class="rt-item-k">' + pt.k + '：</span>' + pt.v + '</li>'
+        ).join('');
+        return '<section class="rt-contender"><div class="rt-contender-h"><h4 class="rt-contender-name">' + c.name + '</h4><span class="rt-contender-sub">' + c.sub + '</span></div><ul class="rt-contender-ul">' + itemsHtml + '</ul></section>';
+      }).join('');
+
+      panel.innerHTML =
+        '<div class="rt-insp-head">' +
+          '<div class="rt-insp-tg">' +
+            '<div class="rt-insp-kick"><span class="rt-idx">技術選擇 ' + data.index + '</span><span class="rt-tag rt-tag-slate">' + data.category + '</span></div>' +
+            '<h4 class="rt-insp-title">' + data.title + '</h4>' +
+            '<p class="rt-insp-q">' + data.controversy + '</p>' +
+          '</div>' +
+          '<div class="rt-insp-lead"><span class="rt-insp-lead-lbl">目前領先／演進共識</span><span class="rt-insp-lead-txt">' + data.leadStatus + '</span></div>' +
+        '</div>' +
+        '<div class="rt-insp-body">' +
+          '<div class="rt-contenders">' + contendersHtml + '</div>' +
+          data.extraHtml +
+          '<div class="rt-insp-call">' + data.callout + '</div>' +
+        '</div>';
+
+      if (window.hvdcAnnotate) window.hvdcAnnotate(panel);
+    }
+
+    if (grid) {
+      grid.querySelectorAll('.rt-choice').forEach(btn => {
+        const idx = parseInt(btn.dataset.rtIdx, 10);
+        btn.addEventListener('mouseenter', () => renderInspector(idx, false));
+        btn.addEventListener('focus', () => renderInspector(idx, false));
+        btn.addEventListener('click', () => renderInspector(idx, false));
+        btn.addEventListener('keydown', e => {
+          let next = idx;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % CHOICES.length;
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + CHOICES.length) % CHOICES.length;
+          else return;
+          e.preventDefault();
+          const t = document.getElementById('rtTab' + next);
+          if (t) t.focus();
+          renderInspector(next, false);
+        });
+      });
+    }
+
+    if (filterBar && matrixBody) {
+      filterBar.addEventListener('click', e => {
+        const btn = e.target.closest('.rt-fbtn');
+        if (!btn) return;
+        const cat = btn.dataset.rtCat || 'all';
+        filterBar.querySelectorAll('.rt-fbtn').forEach(b => {
+          const on = b === btn;
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        matrixBody.querySelectorAll('tr').forEach(row => {
+          const match = cat === 'all' || row.dataset.rtCat === cat;
+          row.classList.toggle('rt-row-hide', !match);
+        });
+      });
+    }
+
+    window.hvdcRefreshRoutes = () => renderInspector(activeIdx < 0 ? 0 : activeIdx, true);
+    renderInspector(0, true);
   })();
   </script>
   <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
@@ -3172,31 +3619,253 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
   </div>
   <p class="lede">當 AI 運算機櫃功耗由百千瓦（kW）邁向兆瓦（MW）級，傳統 54V 直流與中低壓交流遭遇不可逆的電氣物理極限。資料中心轉向 800V HVDC 不只是系統拓撲重組，更在底層對電子零組件發動規格重寫革命。本章依據最新產業查證與實測技術資料，從<b>主動元件（Active）</b>與<b>被動元件（Passive）</b>雙視角橫向對照 <b>Station 1 至 Station 8</b> 的對應核心設備與供應商商機，協助讀者直接交叉核對各站零組件升級價值。</p>
 
+  <div class="comp-method rv" aria-labelledby="compMethodH">
+    <h3 id="compMethodH" class="sub">研究主軸：由設備往下拆解電子元件<span class="tag-en">TOP-DOWN RESEARCH METHODOLOGY</span></h3>
+    <div class="comp-flow" role="list" aria-label="由設備往下拆解電子元件之四層研究架構">
+      <div class="comp-tier comp-tier-sys comp-tier-l1" id="compTierL1" role="listitem" tabindex="0" aria-expanded="false" aria-controls="compTierL1Body">
+        <div class="comp-l1-head">
+          <div class="comp-tier-t">第一層：設備與系統</div>
+          <div class="comp-tier-d">第 3～7 站的設備、子系統、功能、架構與主要供應商</div>
+          <span class="comp-l1-hint"><span class="comp-l1-open-lbl">點擊展開第 3～7 站電力鏈路表 ▾</span><span class="comp-l1-close-lbl">收合電力鏈路表 ▴</span></span>
+        </div>
+        <div class="comp-l1-body" id="compTierL1Body" hidden>
+          <p class="comp-l1-intro">第 3 站至第 7 站涵蓋了從機房端交流轉高壓直流，一路延伸至 GPU 核心板端微電壓轉換的關鍵電力鏈路：</p>
+          <div class="comp-tier-tbl-wrap">
+            <table class="comp-tier-tbl">
+              <thead>
+                <tr>
+                  <th>站別</th>
+                  <th>名稱與環節</th>
+                  <th>電壓轉換／配電任務</th>
+                  <th>涵蓋核心設備與技術關鍵字</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="comp-st-tag">第 3 站</span></td>
+                  <td><strong>整流器／SST</strong></td>
+                  <td class="comp-volt">AC → 800V DC</td>
+                  <td>整流器、固態變壓器（SST）</td>
+                </tr>
+                <tr>
+                  <td><span class="comp-st-tag">第 4 站</span></td>
+                  <td><strong>HVDC Busway／Protection</strong></td>
+                  <td class="comp-volt">800V DC 配電</td>
+                  <td>高壓直流母線槽（Busway）、直流保護系統</td>
+                </tr>
+                <tr>
+                  <td><span class="comp-st-tag">第 5 站</span></td>
+                  <td><strong>Power Rack／Sidecar</strong></td>
+                  <td class="comp-volt">獨立集中電源側櫃供電</td>
+                  <td>電源層架（Power Shelf）、電池備援單元（BBU）、超級電容（CBU）</td>
+                </tr>
+                <tr>
+                  <td><span class="comp-st-tag">第 6 站</span></td>
+                  <td><strong>DC-DC Conversion</strong></td>
+                  <td class="comp-volt">800V → 50V／12V</td>
+                  <td>直流對直流降壓轉換設備</td>
+                </tr>
+                <tr>
+                  <td><span class="comp-st-tag">第 7 站</span></td>
+                  <td><strong>Board-level Power</strong></td>
+                  <td class="comp-volt">12V／50V → GPU 核心電壓</td>
+                  <td>電壓調節模組（VRM）、DrMOS、TLVR、垂直供電（VPD）、功率電感（Power Inductor）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="comp-arrow" aria-hidden="true">↓</div>
+      <div class="comp-tier comp-tier-sys" role="listitem">
+        <div class="comp-tier-t">第二層：主動與被動電子元件</div>
+        <div class="comp-tier-d">逐項辨識設備內部的關鍵電子元件及其使用位置</div>
+      </div>
+      <div class="comp-arrow" aria-hidden="true">↓</div>
+      <div class="comp-tier-split" role="listitem">
+        <div class="comp-tier comp-tier-focus">
+          <div class="comp-tier-t">第三層 A：保護元件</div>
+          <div class="comp-tier-d">Fuse、TVS、MOV、Surge Protection、eFuse、Current Sensing、Overcurrent Protection 等。</div>
+        </div>
+        <div class="comp-tier comp-tier-focus">
+          <div class="comp-tier-t">第三層 B：磁性元件</div>
+          <div class="comp-tier-d">Power Inductor、TLVR、Coupled Inductor、Common-mode Choke、Differential-mode Choke、Planar Transformer 等。</div>
+        </div>
+      </div>
+      <div class="comp-arrow" aria-hidden="true">↓</div>
+      <div class="comp-tier comp-tier-biz" role="listitem">
+        <div class="comp-tier-t">第四層：供應鏈與商業開發</div>
+        <div class="comp-tier-d">台灣供應商、商用型號、規格、量產驗證、供應鏈缺口與今展科技切入機會</div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      const card=document.getElementById('compTierL1');
+      const body=document.getElementById('compTierL1Body');
+      if(!card||!body)return;
+      const toggle=()=>{
+        const open=card.getAttribute('aria-expanded')==='true';
+        card.setAttribute('aria-expanded',open?'false':'true');
+        card.classList.toggle('is-open',!open);
+        body.hidden=open;
+      };
+      card.addEventListener('click',e=>{
+        if(card.classList.contains('is-open')&&e.target.closest('.comp-tier-tbl-wrap'))return;
+        if(e.target.closest('.term,.gloss-link'))return;
+        toggle();
+      });
+      card.addEventListener('keydown',e=>{
+        if(e.key==='Enter'||e.key===' '){
+          if(e.target!==card)return;
+          e.preventDefault();
+          toggle();
+        }
+      });
+    })();
+    </script>
+  </div>
+
   <h3 class="sub">一、800V HVDC 電力革命與零組件演進的物理邊界<span class="tag-en">PHYSICAL BOUNDARIES &amp; ROLLOUT CADENCE</span></h3>
-  <div class="ampgrid rv">
-    <div class="ampbox">
-      <div class="an">1</div>
-      <div class="at">梯次導入節奏與 TCO 降本目標</div>
-      <p>800 VDC 全面規模量產預計於 <b>2027 年</b>與 NVIDIA Kyber 世代同步落地，支援 <b>1 MW</b> 高密度運算機櫃並使整體擁有成本（TCO）最多降低 <b>30%</b>：<b>2026H2</b> 由 660kW 集中電源櫃打頭陣 → <b>2027 Q3</b> 推進至 2MW 列級電源中心（Row Power Center）→ <b>2029 年前後</b>逐步實現 SST 與廠區級 Power Block 部署。</p>
+  <div class="ampgrid comp-phys-grid rv" id="compPhysGrid">
+    <div class="ampbox comp-phys-card" tabindex="0" aria-expanded="false">
+      <div class="comp-phys-head">
+        <div class="an">1</div>
+        <div class="at">梯次導入節奏與 TCO 降本目標</div>
+        <span class="comp-phys-chev" aria-hidden="true">▾</span>
+      </div>
+      <div class="comp-phys-body" hidden>
+        <p>800 VDC 全面規模量產預計於 <b>2027 年</b>與 NVIDIA Kyber 世代同步落地，支援 <b>1 MW</b> 高密度運算機櫃並使整體擁有成本（TCO）最多降低 <b>30%</b>：<b>2026H2</b> 由 660kW 集中電源櫃打頭陣 → <b>2027 Q3</b> 推進至 2MW 列級電源中心（Row Power Center）→ <b>2029 年前後</b>逐步實現 SST 與廠區級 Power Block 部署。</p>
+      </div>
     </div>
-    <div class="ampbox">
-      <div class="an">2</div>
-      <div class="at">無過零點滅弧與 <i>V</i> = <i>L</i> · (d<i>i</i>/d<i>t</i>) 反電動勢</div>
-      <p>直流無自然過零點，短路電弧持續燃燒，迫使保護開關全面「半導體化」，於微秒（μs）至數百奈秒完成無弧切斷。極速切斷引發極端 <b>d<i>i</i>/d<i>t</i></b>：</p>
-      <div class="comp-eq"><i>V</i> = <i>L</i> · (d<i>i</i> / d<i>t</i>)</div>
-      <p>僅 <b>1 nH</b> 雜散電感遇 <b>12 A/ns</b> 電流瞬變即感應出 <b>12 V</b> 破壞性突波，大幅拉升高能 MOV、TVS 與高壓緩衝電容的動態耐量門檻。</p>
+    <div class="ampbox comp-phys-card" tabindex="0" aria-expanded="false">
+      <div class="comp-phys-head">
+        <div class="an">2</div>
+        <div class="at"><i>V</i> = <i>L</i> · (<a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt">d<i>i</i>/d<i>t</i></a>) 反電動勢的突波衝擊</div>
+        <span class="comp-phys-chev" aria-hidden="true">▾</span>
+      </div>
+      <div class="comp-phys-body" hidden>
+        <div class="comp-eq"><i>V</i> = <i>L</i> · (<a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt">d<i>i</i> / d<i>t</i></a>)</div>
+        <p>直流匯流排（Busbar）與長距離線纜皆存在雜散電感（<i>L</i>）。當固態斷路器（<span class="term" data-k="SSCB" tabindex="0">SSCB</span>）在數微秒內強行切斷數百安培短路電流時，極高的電流變化率（<a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt">d<i>i</i>/d<i>t</i></a>）會激發出高達 <b>1,200V～1,600V</b> 以上的反向突波電壓（<i>V</i>）。若無抑制機制，此能量反撲將直接擊穿剛關斷的功率半導體並引發強烈 EMI 干擾，必須透過 <b>SiC 軟關斷控制（Soft Turn-Off）</b>、<b>TVS／MOV 箝位吸收</b>與<b>疊層匯流排低電感設計</b>協同解決。</p>
+        <div class="comp-phys-supp">
+          <span class="comp-phys-supp-k">補充說明 · 三層協同防護</span>
+          <p>疊層匯流排把本地迴路電感降到最低，讓突波「沒那麼大」；SiC 軟關斷把故障電流變化率壓低，讓突波「沒那麼猛」；TVS／MOV 箝位則在最後一刻把電壓「壓在安全線內」。三者不是替代關係，而是分別從<b>路徑、控制與吸收</b>三個層面共同保護 800V SSCB。</p>
+        </div>
+      </div>
     </div>
-    <div class="ampbox">
-      <div class="an">3</div>
-      <div class="at">浮地安規對稱倍增（±400V / 800V）</div>
-      <p>800V 系統採取雙極性（±400V）或單極性<b>浮地安規（Floating Ground）</b>，要求正負兩極均須對稱配置斷路與熔斷保護元件，直接推升每座機櫃的高壓熔斷器與磁吹接觸器配置用量。</p>
+    <div class="ampbox comp-phys-card" tabindex="0" aria-expanded="false">
+      <div class="comp-phys-head">
+        <div class="an">3</div>
+        <div class="at">浮地安規對稱倍增（±400V / 800V）</div>
+        <span class="comp-phys-chev" aria-hidden="true">▾</span>
+      </div>
+      <div class="comp-phys-body" hidden>
+        <p>800V 系統採取雙極性（±400V）或單極性<b>浮地安規（Floating Ground）</b>，要求正負兩極均須對稱配置斷路與熔斷保護元件，直接推升每座機櫃的高壓熔斷器與磁吹接觸器配置用量。</p>
+      </div>
     </div>
-    <div class="ampbox">
-      <div class="an">4</div>
-      <div class="at">機櫃內材料階梯與垂直供電（VPD）</div>
-      <p>800V 直降至次 1V（Sub-1V）的懸殊降壓比促使高頻軟開關 <b>LLC 諧振拓撲</b>取代硬切換，確立 <b>SiC（高壓側）／GaN（高頻諧振側）／Si（低壓側）</b>分工；晶片端破千安培電流與 HBM 空間擠壓則迫使水平供電轉向 <b>VPD 垂直供電</b>、<b>TLVR 雙繞組耦合電感</b>與內埋電容載板。</p>
+    <div class="ampbox comp-phys-card" tabindex="0" aria-expanded="false">
+      <div class="comp-phys-head">
+        <div class="an">4</div>
+        <div class="at">機櫃內材料階梯與垂直供電（VPD）</div>
+        <span class="comp-phys-chev" aria-hidden="true">▾</span>
+      </div>
+      <div class="comp-phys-body" hidden>
+        <p>800V 直降至次 1V（Sub-1V）的懸殊降壓比促使高頻軟開關 <b>LLC 諧振拓撲</b>取代硬切換，確立 <b>SiC（高壓側）／GaN（高頻諧振側）／Si（低壓側）</b>分工；晶片端破千安培電流與 HBM 空間擠壓則迫使水平供電轉向 <b>VPD 垂直供電</b>、<b>TLVR 雙繞組耦合電感</b>與內埋電容載板。</p>
+      </div>
     </div>
   </div>
+  <script>
+  (function(){
+    const grid=document.getElementById('compPhysGrid');
+    if(!grid)return;
+    const cards=[...grid.querySelectorAll('.comp-phys-card')];
+    const timers=new WeakMap();
+    const suppressHover=new WeakSet();
+
+    const syncCard=card=>{
+      const body=card.querySelector('.comp-phys-body');
+      if(!body)return;
+      const open=card.classList.contains('is-pinned')||card.classList.contains('is-hover');
+      card.setAttribute('aria-expanded',open?'true':'false');
+      card.classList.toggle('is-open',open);
+      body.hidden=!open;
+    };
+
+    const clearTimer=card=>{
+      const t=timers.get(card);
+      if(t){clearTimeout(t);timers.delete(card);}
+    };
+
+    const closeHover=card=>{
+      clearTimer(card);
+      card.classList.remove('is-hover');
+      syncCard(card);
+    };
+
+    cards.forEach(card=>{
+      card.addEventListener('mouseenter',()=>{
+        if(suppressHover.has(card))return;
+        clearTimer(card);
+        cards.forEach(other=>{if(other!==card)closeHover(other);});
+        if(!card.classList.contains('is-pinned')){
+          card.classList.add('is-hover');
+          syncCard(card);
+        }
+      });
+
+      card.addEventListener('mouseleave',e=>{
+        suppressHover.delete(card);
+        if(card.classList.contains('is-pinned'))return;
+        const rel=e.relatedTarget;
+        const tip=document.getElementById('tip');
+        if(rel&&tip&&(rel===tip||tip.contains(rel))){
+          const onTipLeave=()=>{
+            tip.removeEventListener('mouseleave',onTipLeave);
+            if(!card.matches(':hover')&&!card.classList.contains('is-pinned'))closeHover(card);
+          };
+          tip.addEventListener('mouseleave',onTipLeave);
+          return;
+        }
+        clearTimer(card);
+        timers.set(card,setTimeout(()=>{
+          timers.delete(card);
+          if(!card.matches(':hover')&&!card.classList.contains('is-pinned')){
+            if(tip&&tip.classList.contains('on')&&tip.matches(':hover'))return;
+            closeHover(card);
+          }
+        },90));
+      });
+    });
+
+    const togglePin=card=>{
+      clearTimer(card);
+      const pinned=card.classList.contains('is-pinned');
+      if(pinned){
+        card.classList.remove('is-pinned','is-hover');
+        suppressHover.add(card);
+      }else{
+        card.classList.add('is-pinned');
+        card.classList.remove('is-hover');
+        suppressHover.delete(card);
+      }
+      syncCard(card);
+    };
+
+    grid.addEventListener('click',e=>{
+      if(e.target.closest('.term,.gloss-link'))return;
+      const card=e.target.closest('.comp-phys-card');
+      if(card)togglePin(card);
+    });
+
+    grid.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){
+        const card=e.target.closest('.comp-phys-card');
+        if(!card||e.target!==card)return;
+        e.preventDefault();
+        togglePin(card);
+      }
+    });
+  })();
+  </script>
 
   <h3 id="comp-master" class="sub">二、全鏈路主／被動零組件、對應設備與查證商用產品主對照大表<span class="tag-en">MASTER MATRIX · 41 COMPONENTS · STATIONS 1–8</span></h3>
   <p class="lede" style="margin-top:2px">系統化梳理 Station 1 至 Station 8 共 <b>41 項</b>核心零組件（18 項主動元件、23 項被動元件），可依「主動／被動屬性」、「站別」或「供應商／型號關鍵字」即時交叉篩選核對商機。</p>
@@ -3274,7 +3943,7 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
       <tr data-type="active" data-st="7"><td><span class="ctag act">主動元件</span></td><td><b>多相數位 PWM 控制器 IC</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>多相電壓調節模組 (VRM, 12V/50V→0.8V)</td><td>核心供電大腦，即時偵測次 1V 微電壓波動，動態調配 16～32 相功率級並執行相位切除</td><td>MPS (芯源系統 MPWR)、Infineon、Renesas、Texas Instruments</td></tr>
       <tr data-type="active" data-st="7"><td><span class="ctag act">主動元件</span></td><td><b>智慧功率級模組 (Smart Power Stage / DrMOS)</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>GPU 核心多相供電迴路</td><td>整合驅動 IC 與上下橋低壓大電流 MOSFET，高密度並聯以分攤千安培運算電流</td><td>MPS、Infineon、onsemi、ROHM</td></tr>
       <tr data-type="active" data-st="7"><td><span class="ctag act">主動元件</span></td><td><b>板端多點獨立供電 TVS 陣列</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>CPU、GPU、NPU、HBM 獨立電源軌</td><td>奈秒級瞬態抑制防護，防止瞬態突波擊穿昂貴的運算晶片，受惠多相多軌供電用量倍增</td><td>德微 (3675)、Littelfuse、Diodes</td></tr>
-      <tr data-type="passive" data-st="7"><td><span class="ctag pas">被動元件</span></td><td><b>TLVR 電感 (雙繞組耦合電感)</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>GPU 核心多相 VRM 輸出端</td><td>跨電感穩壓架構；各相次級繞組串聯外加補償電感 Lc，實現全相瞬態聯動響應（抗極端 d<i>i</i>/d<i>t</i>）</td><td>臺慶科 (3357，已切入 GB200/GB300 與美系 CSP，訂單能見度至 2027 上半年)、台達電 (乾坤)、Eaton</td></tr>
+      <tr data-type="passive" data-st="7"><td><span class="ctag pas">被動元件</span></td><td><b>TLVR 電感 (雙繞組耦合電感)</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>GPU 核心多相 VRM 輸出端</td><td>跨電感穩壓架構；各相次級繞組串聯外加補償電感 Lc，實現全相瞬態聯動響應（抗極端 <a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt" title="前往名詞速查：di/dt">d<i>i</i>/d<i>t</i></a>）</td><td>臺慶科 (3357，已切入 GB200/GB300 與美系 CSP，訂單能見度至 2027 上半年)、台達電 (乾坤)、Eaton</td></tr>
       <tr data-type="passive" data-st="7"><td><span class="ctag pas">被動元件</span></td><td><b>內埋電容先進載板 (iPaS Substrate)</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>垂直供電 (VPD) 先進封裝載板</td><td>將高容去耦電容直接埋入處理器封裝基板內部，由晶片正下方垂直供電縮短 90% 走線路徑</td><td>村田製作所 (Murata iPaS 技術)</td></tr>
       <tr data-type="passive" data-st="7"><td><span class="ctag pas">被動元件</span></td><td><b>超微型大容量去耦陶瓷電容 (Decoupling MLCC)</b></td><td><span class="cst">Station 7</span><span class="cst-sub">板上電源 VRM／VPD</span></td><td>GPU 與 HBM 晶片周邊、垂直供電面</td><td>高頻濾波與就近補充電流，抑制電源軌彈跳（Ground bounce），單機櫃配置規模龐大</td><td>村田 (Murata)、國巨 (2327)、太誘 (Taiyo Yuden)</td></tr>
       <tr data-type="active" data-st="8"><td><span class="ctag act">主動元件</span></td><td><b>1,200V/1,700V 雙向能量回生 SiC 模組</b></td><td><span class="cst">Station 8</span><span class="cst-sub">GPU 晶片／整機與測試</span></td><td>100kW～1.8MW 雙向直流電源測試機台</td><td>在兆瓦級整櫃動態負載測試中，將極限抽載測試電能以高達 94% 回饋效率逆變回生電網</td><td>致茂 (2360，型號 62450D-2000HL 1.8MW 測試系統)、Infineon、Wolfspeed</td></tr>
@@ -3316,7 +3985,7 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
     <div class="card" style="--cc:#b8863b"><span class="corner"></span>
       <h4>③ 磁性元件高頻扁平化與抗瞬態 TLVR 電感</h4><div class="tagline">Planar Transformer · Dual-Winding TLVR + Lc</div>
       <p>Station 6 64:1 LLC 模組全面改採多層 PCB 埋入超薄鐵氧體磁芯的<b>平面變壓器（Planar Transformer）</b>，解決高頻集膚效應與散熱極限。</p>
-      <p style="margin-top:6px">Station 7 面對 GPU 極端 d<i>i</i>/d<i>t</i> 瞬態，正式界定為<b>「TLVR 電感（雙繞組耦合電感加補償電感 <i>L</i><sub>c</sub>）」</b>，各相次級繞組串聯實現全相聯動響應、抑制核心電壓跌落（Voltage Droop）。</p>
+      <p style="margin-top:6px">Station 7 面對 GPU 極端 <a class="gloss-link" href="#gloss-didt" data-open-gloss="di/dt" title="前往名詞速查：di/dt">d<i>i</i>/d<i>t</i></a> 瞬態，正式界定為<b>「TLVR 電感（雙繞組耦合電感加補償電感 <i>L</i><sub>c</sub>）」</b>，各相次級繞組串聯實現全相聯動響應、抑制核心電壓跌落（Voltage Droop）。</p>
       <div class="kd"><b>臺慶科（3357）</b>已供應 GB200／GB300 並切入兩家美系 CSP，ASIC 小量出貨並預計明年顯著放量，訂單能見度直達明年上半年。</div>
     </div>
   </div>
@@ -3343,6 +4012,144 @@ a.btn-gtc:hover{background:#efe0c4;border-color:var(--copper-d);color:var(--ink)
       <h4>兆瓦級測試設備與整機組裝樞紐</h4><div class="tagline">致茂 2360 · 鴻海 2317 · 廣達 2382 · 緯穎 6669</div>
       <p>致茂推出 <b>62450D-2000HL</b> 1.8MW 雙向直流測試系統（800VDC、<b>94%</b> 能量回生），後續規劃 3.6MW 電網模擬器與 2.7MW 直流負載；鴻海、廣達、緯穎以 L11 整機櫃整合能力擔綱最終交付樞紐。</p>
     </div>
+  </div>
+
+  <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
+</section>
+
+<!-- ══════════ 09 · H ══════════ -->
+<section id="aivsev">
+  <div class="ch-head rv">
+    <div class="ch-no">H</div>
+    <div class="ch-tt"><div class="en">CROSS-DOMAIN BENCHMARK · AI DATA CENTER 800 VDC VS. EV 800V</div><h2>AI 800V vs. EV 800V：兆瓦級設施配電與千瓦級車載平台對照</h2></div>
+  </div>
+  <p class="lede rv">兩者雖採用相同的 <b>800V</b> 電壓等級，但 <b>AI 資料中心 800 VDC</b> 是運行於<b>兆瓦（MW）級</b>的全設施配電骨幹（從電網到 GPU），而<b>電動車 800V 平台</b>則是運行於<b>千瓦（kW）級</b>的車載電池匯流排（從電池到馬達）。</p>
+
+  <div class="aev-hero rv" aria-label="AI 800 VDC 與 EV 800V 規模總覽對照">
+    <article class="aev-col aev-col-ai">
+      <div class="aev-col-meta">AI DATA CENTER · MW 級全設施骨幹 · 從電網到 GPU</div>
+      <h3 class="aev-col-title">AI 資料中心 800 VDC</h3>
+      <div class="aev-metric-row">
+        <div class="aev-metric"><span class="aev-mk">單機櫃目標功率</span><strong class="aev-mv">1 MW</strong></div>
+        <div class="aev-metric"><span class="aev-mk">集中電源櫃規模</span><strong class="aev-mv">~660 kW</strong></div>
+        <div class="aev-metric"><span class="aev-mk">SST 轉換效率</span><strong class="aev-mv">98.5%</strong></div>
+      </div>
+      <dl class="aev-facts">
+        <div><dt>配電鏈路</dt><dd>13.8–35 kV AC 電網 → 800 VDC（單極／±400V 雙極）→ 64:1 LLC / 54V → GPU 負載點</dd></div>
+        <div><dt>導入節奏</dt><dd>電源櫃 2026 下半年 · 機櫃列 2027 · SST 2028（OCP／UL／IEC 24/7 運轉）</dd></div>
+      </dl>
+    </article>
+
+    <article class="aev-col aev-col-ev">
+      <div class="aev-col-meta">ELECTRIC VEHICLE · kW 級車載匯流排 · 從電池到馬達</div>
+      <h3 class="aev-col-title">電動車 800V 平台</h3>
+      <div class="aev-metric-row">
+        <div class="aev-metric"><span class="aev-mk">牽引逆變器功率</span><strong class="aev-mv">30–400 kW</strong></div>
+        <div class="aev-metric"><span class="aev-mk">輔助 DC-DC</span><strong class="aev-mv">3–7 kW</strong></div>
+        <div class="aev-metric"><span class="aev-mk">商業量產起點</span><strong class="aev-mv">2019</strong></div>
+      </div>
+      <dl class="aev-facts">
+        <div><dt>配電鏈路</dt><dd>車載電池（標稱 650–800V、最高 900–1000V）→ 1200V SiC 逆變器 → 交流馬達＋OBC</dd></div>
+        <div><dt>驗證標準</dt><dd>AEC-Q100／Q101／Q200（-40 至 150°C、耐振動、15 年車規壽命，Porsche Taycan 起量產）</dd></div>
+      </dl>
+    </article>
+  </div>
+
+  <div class="aev-head-bar rv">
+    <h3 class="sub">一、精簡比較表：AI 資料中心 800 VDC vs. 電動車 800V 平台<span class="tag-en">SEVEN-DIMENSION BENCHMARK MATRIX</span></h3>
+    <div class="aev-filters" id="aevFilters" role="tablist" aria-label="比較面向篩選">
+      <button type="button" class="aev-fbtn on" data-aev-cat="all" role="tab" aria-selected="true">全部面向（7）</button>
+      <button type="button" class="aev-fbtn" data-aev-cat="sys" role="tab" aria-selected="false">系統與拓樸（3）</button>
+      <button type="button" class="aev-fbtn" data-aev-cat="ops" role="tab" aria-selected="false">設備與負載（2）</button>
+      <button type="button" class="aev-fbtn" data-aev-cat="comp" role="tab" aria-selected="false">元件與認證（2）</button>
+    </div>
+  </div>
+
+  <div class="aev-tbl-wrap rv">
+    <table class="tbl aev-tbl" id="aevTable">
+      <thead>
+        <tr>
+          <th class="aev-col-dim">比較面向</th>
+          <th class="aev-col-ai-th">AI 資料中心 800 VDC</th>
+          <th class="aev-col-ev-th">電動車 800V 平台</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-aev-cat="sys">
+          <td class="aev-dim">角色與功率規模</td>
+          <td>全設施配電供計算機櫃使用；<b>2027 年起支援 1 MW IT 機櫃</b>，電源櫃每座約 <b>660 kW</b></td>
+          <td>車載電池包標稱電壓；牽引逆變器 <b>30–400 kW</b>、輔助 DC-DC <b>3–7 kW</b></td>
+        </tr>
+        <tr data-aev-cat="sys">
+          <td class="aev-dim">電源與電壓拓樸</td>
+          <td>電網 <b>13.8–35 kV AC → 800 VDC</b>；採 800V 單極（NVIDIA）或 ±400V 雙極（OCP Mt. Diablo v1.0）</td>
+          <td>車載電池（標稱 <b>650–800V</b>、最高 <b>900–1000V</b>）；採 <b>150–350 kW+</b> 直流快充或 OBC 交流充電</td>
+        </tr>
+        <tr data-aev-cat="sys">
+          <td class="aev-dim">轉換鏈與半導體</td>
+          <td>800 VDC → <b>64:1 LLC → 12V（面積少 26%）</b>或 54/12V → 負載點；SiC／GaN 供應鏈</td>
+          <td>電池 DC → 逆變器 → 交流馬達＋高壓 DC-DC＋OBC；以 <b>1200V SiC MOSFET</b> 為主流</td>
+        </tr>
+        <tr data-aev-cat="ops">
+          <td class="aev-dim">關鍵設備與儲能</td>
+          <td>電源櫃（Sidecar）、機櫃列電力中心、SST（台達達 <b>98.5% 效率</b>）；超級電容（ms–s）＋設施級 BESS</td>
+          <td>SiC 逆變器、800V OBC、整合 OBC＋DC-DC＋PDU；動力電池本身</td>
+        </tr>
+        <tr data-aev-cat="ops">
+          <td class="aev-dim">負載與相容性</td>
+          <td>功率於<b>毫秒間在 30%–100% 擺盪</b>；交流設施過渡期電源櫃免改動建築電力系統</td>
+          <td>隨駕駛與動能回收變化；使用 400V 充電樁需車載升壓器（<b>損失 3–5%</b>）或分組電池</td>
+        </tr>
+        <tr data-aev-cat="comp">
+          <td class="aev-dim">被動與磁性元件</td>
+          <td>評估：<b>高變比 LLC 變壓器、12V 負載點大電流電感、SST 高頻磁性元件、DC-link 薄膜電容</b></td>
+          <td>SiC 高頻化使 DC-link 電容、電感與 EMI 濾波器縮小；OBC 被動元件需更高耐壓</td>
+        </tr>
+        <tr data-aev-cat="comp">
+          <td class="aev-dim">認證與導入時程</td>
+          <td><b>OCP／UL／IEC</b>（24/7 運轉、MTBF、液冷相容性）；電源櫃 <b>2026 下半年</b>、機櫃列 <b>2027</b>、SST <b>2028</b></td>
+          <td><b>AEC-Q100／Q101／Q200</b>（-40 至 150°C、振動、15 年壽命）；自 <b>2019 年 Porsche Taycan</b> 起量產</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <script>
+  (function(){
+    const bar=document.getElementById('aevFilters');
+    const tbl=document.getElementById('aevTable');
+    if(!bar||!tbl)return;
+    const btns=[...bar.querySelectorAll('.aev-fbtn')];
+    const rows=[...tbl.querySelectorAll('tbody tr')];
+    bar.addEventListener('click',e=>{
+      const btn=e.target.closest('.aev-fbtn');
+      if(!btn)return;
+      const cat=btn.dataset.aevCat||'all';
+      btns.forEach(b=>{
+        const on=b===btn;
+        b.classList.toggle('on',on);
+        b.setAttribute('aria-selected',on?'true':'false');
+      });
+      rows.forEach(r=>{
+        r.hidden=cat!=='all'&&r.dataset.aevCat!==cat;
+      });
+    });
+  })();
+  </script>
+
+  <h3 class="sub">二、生態系延伸與零組件切入意涵<span class="tag-en">ECOSYSTEM TRANSFER &amp; ARLITECH CROSSOVER</span></h3>
+  <div class="aev-takeaways rv">
+    <article class="aev-note aev-note-eco">
+      <div class="aev-note-idx">01 · 生態系移轉</div>
+      <h4>成熟生態系直接移轉</h4>
+      <p>電動車與太陽能領域的 800V 生態系已趨成熟，其中 <b>SiC、接觸器、保險絲與高壓連接器</b>可直接延伸應用至資料中心基礎設施。</p>
+      <div class="aev-note-foot">直接受惠延伸品項：SiC 功率開關 · 高壓直流接觸器 · 高壓熔斷器 · 高壓連接器</div>
+    </article>
+    <article class="aev-note aev-note-arlitech">
+      <div class="aev-note-idx">02 · 跨界切入點</div>
+      <h4>Arlitech 跨界切入點</h4>
+      <p>電動車被動元件著重於耐振、耐溫與 <b>AEC-Q200</b> 規範；相對地，AI 資料中心的需求高度集中於<b>「800V 轉 12V 的高變比磁性元件」</b>與<b>「GPU 旁的大電流電感」</b>，這兩者是車用功率電感最直接的跨界切入機會。</p>
+      <div class="aev-note-foot">核心切入焦點：800V → 12V 高變比 LLC 磁性元件 · GPU 旁大電流功率電感</div>
+    </article>
   </div>
 
   <div class="gtc-foot"><a class="btn-gtc" href="#plab" data-back-gtc><img class="gtc-logo" src="/assets/aistudio/Arlitech_460x98_Transparent_33c14dfc.png" alt="Arlitech"><span>↑ Back to Top</span></a></div>
@@ -4268,7 +5075,7 @@ table.tbl.brk td:nth-child(5){margin-top:4px}
 .wrap{padding:0 16px}
 [id]{scroll-margin-top:60px}
 section,section.layer,section.xsec{margin-top:44px;scroll-margin-top:60px}
-#why,#routes,#road,#value,#risk,#comp{scroll-margin-top:60px}
+#why,#routes,#road,#value,#risk,#comp,#aivsev{scroll-margin-top:60px}
 .main>section:first-child{margin-top:22px}
 
 /* ── 卷首 ── */
@@ -4607,6 +5414,251 @@ details.more-brk summary .s-no small{font-size:11.5px}
 /* 按下去要有回饋 */
 button:active,.rail a:active,summary:active,a.goto:active{opacity:.65}
 }
+
+/* ===== Section A (#routes): Refined Briefing Layout ===== */
+#routes{
+  --rt-slate:#1f4e5f;
+  --rt-slate-soft:#e6eff2;
+  --rt-gold:#d99000;
+  --rt-gold-d:#785008;
+  --rt-gold-soft:#f5e6c4;
+  --rt-gold-pill:#f2b705;
+  --rt-pine:#2b6e52;
+  --rt-pine-soft:#e6f2ec;
+  --rt-warn:#b42318;
+  --rt-warn-soft:#fbeae8;
+  --rt-surf:#f2ece1;
+  --rt-mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+}
+#routes .rt-standfirst{font-size:16px;font-weight:700;color:var(--rt-slate);line-height:1.6;margin:14px 0 8px;max-width:74ch}
+#routes .rt-lede{margin:0 0 18px;max-width:78ch}
+#routes .rt-idx{display:inline-block;font-family:var(--rt-mono);font-size:11px;font-weight:700;color:var(--rt-slate);background:var(--rt-surf);padding:2px 6px;border-radius:3px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+#routes .rt-tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:4px;line-height:1.45;white-space:nowrap}
+#routes .rt-tag-slate{background:var(--rt-slate-soft);color:var(--rt-slate)}
+#routes .rt-tag-gold{background:var(--rt-gold-soft);color:var(--rt-gold-d)}
+#routes .rt-tag-pine{background:var(--rt-pine-soft);color:var(--rt-pine)}
+#routes .rt-tag-warn{background:var(--rt-warn-soft);color:var(--rt-warn);margin:0 4px}
+#routes .rt-tag-solid-gold{background:var(--rt-gold-pill);color:var(--ink)}
+
+/* Executive KPI Strip */
+#routes .rt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 32px}
+#routes .rt-kpi-card{background:var(--panel);border:1px solid var(--rule2);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:5px}
+#routes .rt-kpi-label{font-family:var(--rt-mono);font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#routes .rt-kpi-val{font-family:var(--serif);font-weight:800;font-size:19px;line-height:1.25;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+#routes .rt-kpi-note{font-size:12.5px;color:var(--mut);line-height:1.5}
+
+/* Part dividers */
+#routes .rt-part{margin-top:34px}
+#routes .rt-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid var(--ink);padding-bottom:7px;margin-bottom:12px}
+#routes .rt-bar-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#routes .rt-pill{background:var(--rt-gold-pill);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 8px;border-radius:3px;text-transform:uppercase}
+#routes .rt-bar-meta{font-family:var(--rt-mono);font-size:11.5px;color:var(--mut);letter-spacing:.04em}
+#routes .rt-sub-title{font-family:var(--serif);font-weight:800;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:var(--ink);margin:0}
+#routes .rt-sub-standfirst{font-size:14px;font-weight:600;color:var(--rt-slate);margin:6px 0 0;line-height:1.65;max-width:74ch}
+
+/* Part 01: Three Routes Grid */
+#routes .rt-3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+#routes .rt-rcard{background:var(--panel);border:1px solid var(--rule2);border-top:3px solid var(--rt-slate);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px}
+#routes .rt-rcard[data-route="2"]{border-top-color:var(--rt-gold)}
+#routes .rt-rcard[data-route="3"]{border-top-color:var(--rt-pine)}
+#routes .rt-rhead{display:flex;flex-direction:column;gap:5px}
+#routes .rt-rtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#routes .rt-rname{font-family:var(--serif);font-weight:800;font-size:18px;line-height:1.3;margin:0;color:var(--ink)}
+#routes .rt-rspec{font-family:var(--rt-mono);font-size:11.5px;color:var(--rt-slate);font-weight:600}
+#routes .rt-rdiag{background:var(--rt-surf);border-radius:6px;padding:8px}
+#routes .rt-rdiag svg{width:100%;height:auto;display:block}
+#routes .rt-rdl{margin:0;display:grid;gap:10px;font-size:13px}
+#routes .rt-rdl-item{border-top:1px solid var(--rule);padding-top:9px}
+#routes .rt-rdl-item dt{font-family:var(--rt-mono);font-size:11px;font-weight:700;color:var(--mut);margin-bottom:4px;letter-spacing:.04em}
+#routes .rt-rdl-item dd{margin:0;color:var(--body);line-height:1.6}
+#routes .rt-callout-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-top:16px}
+#routes .rt-aside{background:var(--rt-surf);border-top:2px solid var(--ink);border-radius:0 0 8px 8px;padding:14px 18px}
+#routes .rt-aside-warn{background:#faf2e6;border-top-color:var(--rt-gold-d)}
+#routes .rt-aside h4{font-family:var(--sans);font-weight:800;font-size:14px;color:var(--ink);margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#routes .rt-aside p{margin:0;font-size:13px;color:var(--body);line-height:1.65}
+
+/* Part 02: Interactive 5-Choice Grid + Live Inspector */
+#routes .rt-hint-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding:9px 14px;background:var(--rt-surf);border:1px solid var(--rule);border-radius:6px;font-size:12.5px;color:var(--mut)}
+#routes .rt-counter{font-family:var(--rt-mono);font-size:12px;color:var(--rt-slate);font-weight:700}
+#routes .rt-choices-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+#routes .rt-choice{position:relative;text-align:left;background:var(--panel);border:1px solid var(--rule2);border-radius:8px;padding:13px 13px 12px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:152px;color:var(--ink);font-family:inherit;transition:box-shadow .18s ease,transform .12s ease,border-color .18s ease}
+#routes .rt-choice:hover{border-color:var(--rt-slate);box-shadow:0 6px 16px rgba(34,31,27,.08);transform:translateY(-2px)}
+#routes .rt-choice:focus-visible{outline:2px solid var(--rt-slate);outline-offset:2px}
+#routes .rt-choice.is-active{border-color:var(--rt-slate);box-shadow:0 0 0 2px var(--rt-slate),0 6px 18px rgba(31,78,95,.12)}
+#routes .rt-choice.is-active::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--rt-gold-pill);border-radius:2px}
+#routes .rt-choice-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+#routes .rt-choice-cat{font-family:var(--rt-mono);font-size:11px;color:var(--mut)}
+#routes .rt-choice-title{font-family:var(--serif);font-weight:800;font-size:14.5px;line-height:1.35;color:var(--ink);margin:0 0 5px}
+#routes .rt-choice-q{font-size:12px;line-height:1.5;color:var(--mut);margin:0}
+#routes .rt-choice-foot{font-family:var(--rt-mono);font-size:11px;font-weight:700;color:var(--rt-slate);display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:7px;border-top:1px solid var(--rule)}
+
+#routes .rt-inspector{margin-top:14px;background:var(--panel);border:1px solid var(--rule2);border-top:3px solid var(--rt-slate);border-radius:8px;padding:20px 22px;min-height:380px}
+#routes .rt-insp-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+#routes .rt-insp-tg{display:flex;flex-direction:column;gap:5px;flex:1;min-width:260px}
+#routes .rt-insp-kick{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#routes .rt-insp-title{font-family:var(--serif);font-weight:800;font-size:20px;line-height:1.3;margin:0;color:var(--ink)}
+#routes .rt-insp-q{margin:0;color:var(--rt-slate);font-weight:600;font-size:13.5px;line-height:1.55;max-width:72ch}
+#routes .rt-insp-lead{background:var(--rt-surf);border:1px solid var(--rule2);border-radius:6px;padding:9px 13px;max-width:340px;flex-shrink:0}
+#routes .rt-insp-lead-lbl{font-family:var(--rt-mono);font-size:10.5px;color:var(--mut);display:block;margin-bottom:3px;font-weight:700}
+#routes .rt-insp-lead-txt{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.5}
+#routes .rt-insp-body{margin-top:16px;display:flex;flex-direction:column;gap:16px;animation:rtFadeSlide .2s ease}
+@keyframes rtFadeSlide{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+#routes .rt-contenders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px}
+#routes .rt-contender{background:#fcfaf5;border:1px solid var(--rule2);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:9px}
+#routes .rt-contender-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+#routes .rt-contender-name{font-family:var(--serif);font-weight:800;font-size:15.5px;margin:0;color:var(--ink)}
+#routes .rt-contender-sub{font-family:var(--rt-mono);font-size:11px;color:var(--rt-slate);font-weight:700}
+#routes .rt-contender-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px}
+#routes .rt-contender-ul li{line-height:1.6;color:var(--body)}
+#routes .rt-item-k{font-weight:800;color:var(--rt-slate)}
+#routes .rt-insp-call{background:var(--rt-surf);border-left:3.5px solid var(--rt-gold-pill);padding:12px 16px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.65;color:var(--body)}
+#routes .rt-pen-box{background:#fcfaf5;border:1px solid var(--rule2);border-radius:8px;padding:14px 16px}
+#routes .rt-pen-title{font-family:var(--serif);font-weight:800;font-size:15px;margin:0 0 3px;color:var(--ink)}
+#routes .rt-pen-sub{font-family:var(--rt-mono);font-size:11px;color:var(--mut);margin:0 0 10px}
+
+/* Part 03: Supply Chain Matrix & Tables */
+#routes .rt-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#routes .rt-fbtn{background:var(--panel);border:1px solid var(--rule2);color:var(--ink);padding:7px 14px;min-height:38px;border-radius:6px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:background-color .14s ease,color .14s ease,border-color .14s ease}
+#routes .rt-fbtn:hover{background:var(--rt-surf);border-color:var(--ink)}
+#routes .rt-fbtn:focus-visible{outline:2px solid var(--rt-slate);outline-offset:2px}
+#routes .rt-fbtn.is-selected{background:var(--ink);color:#fffdf9;border-color:var(--ink)}
+#routes .rt-tbl-wrap{overflow-x:auto;border:1px solid var(--rule2);border-radius:8px;background:var(--panel)}
+#routes .rt-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+#routes .rt-table th{background:var(--rt-surf);font-family:var(--rt-mono);font-size:11.5px;font-weight:700;color:var(--ink);padding:10px 13px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+#routes .rt-table td{padding:11px 13px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.6;color:var(--body)}
+#routes .rt-table tr:last-child td{border-bottom:none}
+#routes .rt-row-hide{display:none}
+
+@media(max-width:1060px){
+  #routes .rt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #routes .rt-3grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #routes .rt-choices-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #routes .rt-callout-pair{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  #routes .rt-kpis,#routes .rt-3grid,#routes .rt-choices-grid{grid-template-columns:1fr}
+  #routes .rt-choice{min-height:auto}
+  #routes .rt-inspector{padding:14px;min-height:auto}
+  #routes .rt-insp-lead{max-width:none;width:100%}
+}
+
+/* ===== Section G (#comp): Top-Down Research Methodology Flow ===== */
+#comp .comp-method{margin:18px 0 28px}
+#comp .comp-method>h3.sub{margin-top:8px}
+#comp .comp-method-lead{font-size:14px;color:var(--body);margin:0 0 14px;line-height:1.7}
+#comp .comp-flow{background:var(--panel);border:1px solid var(--rule2);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+#comp .comp-tier{border-radius:9px;padding:14px 18px;text-align:center}
+#comp .comp-tier-sys{background:#eef3f6;border:1px solid #d5e0e8}
+#comp .comp-tier-biz{background:#edf4ef;border:1px solid #cce0d2}
+#comp .comp-tier-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#comp .comp-tier-focus{background:#fffdf9;border:1.5px solid var(--copper);text-align:left;padding:15px 18px}
+#comp .comp-tier-t{font-family:var(--serif);font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.35;margin-bottom:4px}
+#comp .comp-tier-d{font-size:13.5px;color:var(--mut);line-height:1.65}
+#comp .comp-tier-l1{padding:14px 18px;cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+#comp .comp-tier-l1:hover{border-color:#1f4e5f;background:#e6eff4;box-shadow:0 4px 14px rgba(31,78,95,.09)}
+#comp .comp-tier-l1:focus-visible{outline:2px solid #1f4e5f;outline-offset:2px}
+#comp .comp-tier-l1.is-open{padding:16px 18px;border-color:#1f4e5f;background:#eaf1f5}
+#comp .comp-l1-head{display:flex;flex-direction:column;align-items:center}
+#comp .comp-l1-hint{display:inline-flex;align-items:center;margin-top:8px;font-size:11.5px;font-weight:700;color:#1f4e5f;background:#fffdf9;border:1px solid #bfd2df;border-radius:999px;padding:3px 12px;transition:background-color .15s ease,color .15s ease}
+#comp .comp-tier-l1:hover .comp-l1-hint{background:#1f4e5f;color:#fff;border-color:#1f4e5f}
+#comp .comp-l1-close-lbl{display:none}
+#comp .comp-tier-l1.is-open .comp-l1-open-lbl{display:none}
+#comp .comp-tier-l1.is-open .comp-l1-close-lbl{display:inline}
+#comp .comp-l1-body{margin-top:12px;padding-top:12px;border-top:1px dashed #c4d5e0;animation:rtFadeSlide .18s ease}
+#comp .comp-l1-body[hidden]{display:none}
+#comp .comp-l1-intro{margin:0 0 10px;font-size:13px;color:var(--body);text-align:left;line-height:1.6}
+#comp .comp-tier-tbl-wrap{overflow-x:auto;background:#fffdf9;border:1px solid #d5e0e8;border-radius:8px;text-align:left;cursor:default}
+#comp .comp-tier-tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55}
+#comp .comp-tier-tbl th{background:#e4edf3;color:#1f4e5f;font-weight:800;font-size:11.5px;padding:8px 11px;border-bottom:1px solid #c9d8e2;white-space:nowrap;text-align:left}
+#comp .comp-tier-tbl td{padding:8px 11px;border-bottom:1px solid #e7eff4;color:var(--body);vertical-align:top}
+#comp .comp-tier-tbl tr:last-child td{border-bottom:none}
+#comp .comp-tier-tbl .comp-volt{font-weight:700;color:#1f4e5f;white-space:nowrap}
+#comp .comp-st-tag{display:inline-block;background:#1f4e5f;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap}
+#comp .comp-arrow{text-align:center;font-size:15px;font-weight:700;color:var(--faint);line-height:1;user-select:none}
+@media(max-width:700px){
+  #comp .comp-flow{padding:14px}
+  #comp .comp-tier-l1{padding:13px 12px}
+  #comp .comp-tier-split{grid-template-columns:1fr}
+}
+
+/* Section G (#comp): Hover-Preview & Click-to-Pin 4 Physical Boundary Cards */
+#comp .comp-phys-grid{align-items:start}
+#comp .comp-phys-card{cursor:pointer;padding:14px 16px;transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+#comp .comp-phys-card:hover,#comp .comp-phys-card.is-hover{border-color:var(--copper);box-shadow:0 4px 14px rgba(34,31,27,.07);background:#fffdf9}
+#comp .comp-phys-card:focus-visible{outline:2px solid var(--copper-d);outline-offset:2px}
+#comp .comp-phys-card.is-pinned{border-color:var(--copper-d);box-shadow:0 0 0 1px var(--copper-d),0 6px 18px rgba(154,90,42,.12);background:#fffdf9}
+#comp .comp-phys-head{display:flex;align-items:center;gap:10px}
+#comp .comp-phys-head .an{margin:0;flex-shrink:0;line-height:1}
+#comp .comp-phys-head .at{margin:0;flex:1;line-height:1.4}
+#comp .comp-phys-chev{flex-shrink:0;width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--copper-d);background:#f5ede0;border:1px solid var(--rule2);transition:transform .18s ease,background-color .15s ease,color .15s ease}
+#comp .comp-phys-card.is-open .comp-phys-chev{transform:rotate(180deg);border-color:var(--copper)}
+#comp .comp-phys-card.is-pinned .comp-phys-chev{background:var(--copper-d);color:#fff;border-color:var(--copper-d)}
+#comp .comp-phys-body{margin-top:11px;padding-top:11px;border-top:1px dashed var(--rule2);animation:rtFadeSlide .18s ease}
+#comp .comp-phys-card.is-pinned .comp-phys-body{border-top-style:solid;border-top-color:var(--rule2)}
+#comp .comp-phys-body[hidden]{display:none}
+#comp .comp-phys-body p:last-child{margin-bottom:0}
+#comp .comp-phys-supp{margin-top:10px;padding:9px 12px;background:#f8f2e7;border-left:3px solid var(--copper);border-radius:0 6px 6px 0}
+#comp .comp-phys-supp-k{display:block;font-size:11.5px;font-weight:800;color:var(--copper-d);letter-spacing:.03em;margin-bottom:4px}
+#comp .comp-phys-supp p{margin:0;font-size:13px;line-height:1.68;color:var(--body)}
+
+/* ===== Section H (#aivsev): AI 800V vs EV 800V Editorial Benchmark ===== */
+#aivsev{margin-top:56px}
+#aivsev .aev-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 28px;align-items:stretch}
+#aivsev .aev-col{background:var(--panel);border:1px solid var(--rule2);border-top:2px solid var(--copper-d);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column}
+#aivsev .aev-col-ev{border-top-color:#2f5d50}
+#aivsev .aev-col-meta{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+#aivsev .aev-col-title{font-family:var(--serif);font-size:20px;font-weight:800;color:var(--ink);margin:0 0 14px;line-height:1.3;text-wrap:balance}
+#aivsev .aev-metric-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:14px}
+#aivsev .aev-metric{display:flex;flex-direction:column;gap:3px}
+#aivsev .aev-mk{font-size:11.5px;color:var(--mut)}
+#aivsev .aev-mv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:16px;font-weight:800;color:var(--ink);line-height:1.2}
+#aivsev .aev-col-ai .aev-mv{color:var(--copper-d)}
+#aivsev .aev-col-ev .aev-mv{color:#2f5d50}
+#aivsev .aev-facts{margin:0;display:flex;flex-direction:column;gap:8px;flex:1}
+#aivsev .aev-facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;font-size:13px;line-height:1.6}
+#aivsev .aev-facts dt{font-weight:700;color:var(--mut)}
+#aivsev .aev-facts dd{margin:0;color:var(--body)}
+
+#aivsev .aev-head-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:28px 0 14px}
+#aivsev .aev-head-bar>h3.sub{margin:0}
+#aivsev .aev-filters{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#efe9dd;border:1px solid var(--rule2);border-radius:8px}
+#aivsev .aev-fbtn{appearance:none;border:none;background:transparent;color:var(--mut);font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+#aivsev .aev-fbtn:hover{color:var(--ink)}
+#aivsev .aev-fbtn.on{background:#fffdf9;color:var(--ink);box-shadow:0 1px 3px rgba(34,31,27,.08)}
+#aivsev .aev-fbtn:focus-visible{outline:2px solid var(--copper-d);outline-offset:1px}
+
+#aivsev .aev-tbl-wrap{background:var(--panel);border:1px solid var(--rule2);border-radius:10px;overflow-x:auto;margin-bottom:28px}
+#aivsev .aev-tbl{width:100%;border-collapse:collapse;margin:0;font-size:13.5px;line-height:1.68;font-variant-numeric:tabular-nums}
+#aivsev .aev-tbl thead th{background:#f3ede1;color:var(--ink);font-weight:800;font-size:12.5px;padding:12px 15px;border-bottom:1.5px solid var(--rule2);text-align:left;white-space:nowrap}
+#aivsev .aev-tbl thead th.aev-col-ai-th{color:var(--copper-d)}
+#aivsev .aev-tbl thead th.aev-col-ev-th{color:#2f5d50}
+#aivsev .aev-tbl tbody td{padding:13px 15px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--body)}
+#aivsev .aev-tbl tbody tr:last-child td{border-bottom:none}
+#aivsev .aev-tbl tbody tr:hover td{background:#fcf9f3}
+#aivsev .aev-tbl tbody tr[hidden]{display:none}
+#aivsev .aev-tbl td.aev-dim{font-weight:800;color:var(--ink);width:155px;white-space:nowrap;background:#faf6ee}
+#aivsev .aev-tbl tbody tr:hover td.aev-dim{background:#f6efe2}
+
+#aivsev .aev-takeaways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px;align-items:stretch}
+#aivsev .aev-note{background:var(--panel);border:1px solid var(--rule2);border-top:2px solid var(--rule2);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column}
+#aivsev .aev-note-eco{border-top-color:#2f5d50}
+#aivsev .aev-note-arlitech{border-top-color:var(--copper-d);background:#fffdf9}
+#aivsev .aev-note-idx{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--mut);margin-bottom:6px}
+#aivsev .aev-note-arlitech .aev-note-idx{color:var(--copper-d)}
+#aivsev .aev-note-eco .aev-note-idx{color:#2f5d50}
+#aivsev .aev-note h4{font-family:var(--serif);font-size:17.5px;font-weight:800;color:var(--ink);margin:0 0 10px;line-height:1.35}
+#aivsev .aev-note p{margin:0 0 14px;font-size:14px;line-height:1.75;color:var(--body);flex:1}
+#aivsev .aev-note-foot{font-size:12px;color:var(--mut);padding-top:10px;border-top:1px solid var(--rule);line-height:1.55}
+
+@media(max-width:860px){
+  #aivsev .aev-hero,#aivsev .aev-takeaways{grid-template-columns:1fr}
+  #aivsev .aev-metric-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #aivsev .aev-tbl td.aev-dim{white-space:normal;width:auto}
+}
+@media(max-width:520px){
+  #aivsev .aev-metric-row{grid-template-columns:1fr;gap:8px}
+  #aivsev .aev-facts>div{grid-template-columns:1fr;gap:2px}
+}
 </style>
 
 <div id="lb"><span class="x">×</span><img alt=""><div class="cap"></div></div>
@@ -4824,8 +5876,8 @@ const G={/*BS-G*/'管理層':'公司的經營團隊：董事長、執行長、�
 '匯流排':'送大電流用的粗銅排或鋁排（Busbar／母排）；800V 讓它可以變細，>4,000A 時要液冷。',
 'Busway':'母線槽。裝在機櫃列上方、可插接分電的母排系統，像「電的軌道」。',
 'Power Whip':'從母線槽或配電盤拉到機櫃的一段電纜＋接頭，可以想成機櫃的「電源延長線」。',
-'SSCB':'固態斷路器。直流電弧不會自己熄滅，機械斷路器來不及，要用半導體做的斷路器，微秒級切斷。',
-'e-Fuse':'電子保險絲。用半導體偵測過電流並切斷，比傳統熔絲快、可重複使用。',
+'SSCB':'Solid-State Circuit Breaker（固態斷路器），以 MOSFET、SiC 等功率半導體取代傳統機械式斷路器觸點的電子保護開關，能在微秒級內無電弧切斷過載或短路電流，特別適用於高壓直流（如 800V HVDC）的 AI 伺服器供電架構。<span class="g-ext"><span class="g-sub">為什麼 AI 伺服器電源需要 SSCB？</span>隨著 AI 機櫃功率密度攀升、配電架構往高壓直流（如 ±400V / 800V）演進，傳統機械斷路器（毫秒級切斷）與一般保險絲的痛點被放大：<ul class="g-ul"><li><span class="g-em">保住整排母線電壓：</span>直流母線發生局部短路時，電流上升極快。SSCB 可在數十微秒內隔離故障支路，避免共用直流母線電壓大幅跌落，讓其他正常運作的機櫃不會跟著掉電重啟。</li><li><span class="g-em">高壓直流無電弧切斷：</span>直流電沒有交流電的「過零點」，傳統機械接點分離時容易拉出電弧並造成磨損。SSCB 透過半導體閘極控制關斷，無機械觸點磨損與電弧問題。</li><li><span class="g-em">智慧監控與遠端復歸：</span>可整合電流／電壓感測、故障紀錄與通訊介面，支援遠端重設與系統狀態監測，不像傳統塑殼斷路器（MCCB）常需人工現場復歸。</li></ul><span class="g-sub">常見應用位置與同義／相關稱呼</span><ul class="g-ul"><li><span class="g-em">常見應用位置：</span>多部署於高壓直流配電路徑中，例如機櫃／電源櫃（Power Shelf / Power Rack）輸入端、直流母線（DC Bus）分支保護，或與固態變壓器（SST）、儲能／BBU 支路搭配做快速故障隔離。</li><li><span class="g-em">常見稱呼與相關詞：</span>中文多稱固態斷路器，英文除 SSCB 外，也常見 Solid-State Breaker 或搭配半導體材料稱為 SiC SSCB；實務上常與 eFuse（電子保險絲，多見於板端較低功率／特定路徑）、SST（固態變壓器）及 HVDC 一起被討論。</li></ul></span>',
+'eFuse':'電子保險絲（Electronic Fuse），整合功率 MOSFET、電流檢測、控制邏輯與多重保護電路的智慧電源保護晶片，可於微秒級時間內處理過流、過壓、過溫與熱插拔浪湧保護。<span class="g-ext"><span class="g-sub">核心功能與運作方式</span><ul class="g-ul"><li><span class="g-em">智慧多重保護：</span>整合過流保護（OCP）、過壓保護（OVP）、過溫關斷（OTP）、反向電流阻斷與軟啟動，能在故障發生時快速限流或切斷電源，避免後端負載或 PCB 銅箔受損。</li><li><span class="g-em">可重置與高可維運性：</span>不像傳統保險絲熔斷後需人工更換，eFuse 排除異常後可自動或透過指令恢復，大幅減少資料中心停機與維護成本。</li><li><span class="g-em">熱插拔與浪湧控制：</span>在系統帶電插拔板卡或電源模組時，透過可控的軟啟動抑制突波電流，防止主電源匯流排受到衝擊。</li><li><span class="g-em">AI 伺服器進階特性：</span>針對 AI 負載瞬態跳動劇烈的特性，新世代 48V 伺服器 eFuse 常具備消隱定時器（Blanking Timer，避免短暫峰值誤觸發）、電流遙測回報，以及多顆並聯／堆疊時的動態電流分載功能。根據德州儀器（TI）的 48V 熱插拔 eFuse 技術文章，這類整合方案可縮減高達 50% 解決方案尺寸並平衡多顆元件的熱應力。</li></ul><span class="g-sub">在 AI 伺服器供電中的常見應用場景</span><ul class="g-ul"><li><span class="g-em">48V / 54V 中間匯流排與板端配電：</span>出現在伺服器機板、PDB（電源分配板）或下游轉換級前端，負責低壓大電流軌道的快速保護與熱插拔管理。</li><li><span class="g-em">12V 電源軌與儲存／I/O 模組：</span>用於保護特定系統匯流排與熱插拔周邊裝置，避免單一負載異常拖垮整條電源線。</li></ul><span class="g-sub">常見別名與相關稱呼</span><ul class="g-ul"><li><span class="g-em">中文常見稱呼：</span>電子保險絲、電子式熔斷器、智慧電源開關／保護 IC。</li><li><span class="g-em">英文與相近概念：</span>Electronic Fuse、Smart Fuse、Hot-Swap eFuse；實務上常與 Hot-Swap Controller（熱插拔控制器）一起討論，差別在於 eFuse 多將功率開關與控制邏輯高度整合於單一晶片，而傳統熱插拔控制器常搭配外部 MOSFET 使用。</li></ul></span>',
 '電弧':'開關斷開時空氣被擊穿的電火花。交流每秒有上百次電壓歸零（過零點）電弧會自熄；直流沒有，會一直燒，是 800V 安全設計最大的難題。',
 'Sidecar':'邊櫃。800V 世代把電源從 GPU 機櫃搬出來，獨立成一座「電源櫃」放旁邊，裡面是 Power Shelf＋BBU＋超級電容，供 1～4 個運算櫃。',
 'Power Shelf':'電源層架。一層裝 6 顆 PSU 的抽屜式模組，660kW 電源櫃裝 6 層。',
@@ -4879,6 +5931,7 @@ const G={/*BS-G*/'管理層':'公司的經營團隊：董事長、執行長、�
 '過零點':'交流電壓每秒上百次歸零的瞬間。有過零點電弧會自己熄滅；直流沒有，這是 800V 直流保護最難的地方。',
 '磁吹接觸器':'用磁場把電弧「吹」開拉長、強迫熄滅的高壓直流開關。',
 'TVS':'瞬態電壓抑制二極體，吸收突波、保護後面的電路不被打壞。',
+'MOV':'Metal Oxide Varistor（金屬氧化物壓敏電阻／壓敏電阻），是一種用來防突波、吸收瞬間高壓的並聯過電壓保護元件。<span class="g-ext"><span class="g-sub">怎麼運作？</span><ul class="g-ul"><li><span class="g-em">正常電壓下：</span>電阻非常高，幾乎像斷路一樣，不影響主電路運作，只有極小的漏電流。</li><li><span class="g-em">遇到突波或高壓尖峰時：</span>電阻會迅速大幅下降，把多餘的突波電流分流、吸收掉，並把電壓「箝位」在安全範圍內，避免後級元件被高壓打穿。</li><li><span class="g-em">材料與結構：</span>主體多以氧化鋅（ZnO）等金屬氧化物陶瓷燒結而成，具有非線性伏安特性（雙向導通）。</li></ul></span>',
 '抽載':'負載突然大量抽電。GPU 一算起來用電瞬間暴衝，母排電壓會被拉低，要靠超級電容補。',
 '托盤':'機櫃裡一層可抽出的運算單元（compute tray），上面裝 GPU 與 CPU；Kyber 把 800V 直接送進托盤。',
 '64:1':'降壓比例：輸入電壓是輸出的 64 倍，例如 800V 一次降到 12.5V。',
@@ -4940,7 +5993,7 @@ const G={/*BS-G*/'管理層':'公司的經營團隊：董事長、執行長、�
 'BofA':'Bank of America 美國銀行（美銀），美系券商。',
 'Ted Yu':'Substack 作者，寫半導體與 AI 硬體供應鏈分析（本頁引用 EP21、EP54 兩篇）。',
 'FOMO 研究院':'Substack 投資研究電子報，本頁引用其第 46、50、52 期（看錯樓層、台達電 HVDC、功率半導體）。',
-'ORW':'AMD 的開放機櫃規格（Open Rack Wide）：寬 120cm、高 44OU，Helios 機櫃用它，走 50V 匯流排與全機直接液冷。',
+'ORW':'Open Rack Wide（ORW）是由 Meta 提出、透過 Open Compute Project（OCP）推動的新一代雙寬（Double-Width）大尺寸 AI 伺服器機架規格，在 Open Rack V3（ORV3）HPR 基礎上擴充寬度、承重與液冷高功耗能力。<span class="g-ext"><span class="g-sub">兩層規格架構</span><ul class="g-ul"><li><span class="g-em">ORW Base Specification（基礎規格，如 V1.0.0 / V1.0.1）：</span>定義關鍵介面、公差、匯流排安裝特徵、48mm OpenU 與 44.45mm EIA310-D RU 間距等共用介面，不強制限制各家外部尺寸與最大承重。</li><li><span class="g-em">ORW Meta Design Specification（Meta 設計規格，如 V1.0.0 / V1.0.1）：</span>定義具體參考機櫃尺寸、承重上限與底座結構。</li></ul><span class="g-sub">核心規格與對比（以 Meta 設計規格 vs. ORV3 為例）</span><ul class="g-ul"><li><span class="g-em">機櫃尺寸：</span>寬度約 1,200 mm（為 ORV3 600 mm 的兩倍）、深度約 1,219 mm（ORV3 Meta 框為 1,068 mm）、高度約 2,390 mm（比 ORV3 2,286 mm 高約 100 mm，主因改用固定底座而非腳輪）。</li><li><span class="g-em">U 位容量：</span>維持 44 OpenU 或 47 RU。</li><li><span class="g-em">承重能力：</span>IT 設備最大承重提升至 4,700 kg（部分早期／一般版本標示 3,500 kg，遠高於 ORV3 的 1,400 kg；含機架總重可達約 5.2 噸）。</li><li><span class="g-em">滑軌承重：</span>新滑軌支援單托盤最高 125 kg（ORV3 HPR 為 80 kg）。</li><li><span class="g-em">供電與散熱：</span>搭配液冷匯流排（Liquid-Cooled Bus Bar）支援更高整櫃功耗（提案階段提及可達數百 kW 甚至 700 kW 級別，並可搭配機架內電源層架或旁掛電源櫃／高壓直流方案）。</li><li><span class="g-em">機構與搬運：</span>改採無腳輪底座（便於堆高機／油壓拖板車作業），機頂增設吊掛點（如 M24 螺紋吊點），並採用螺栓組裝設計以利製造與塗裝擴充。</li></ul><span class="g-sub">採用與生態現況</span><ul class="g-ul"><li><span class="g-em">代表平台：</span>如 AMD Helios 機架級 AI 解決方案即採用雙寬 ORW 搭配液冷與垂直匯流排架構。</li></ul></span>',
 'iPaS':'村田把電容整合進基板的技術，供電改由晶片正下方垂直進入，2027 年量產；是「縮短供電路徑」這條路線的代表。',
 'Power Stamp':'Bloom Energy 的標準化電力單元：10 台 325kW Energy Server 組成一組 3.25MW，8 組再成 26MW 的 Power Block。',
 'CHP':'汽電共生（Combined Heat and Power）：發電同時回收廢熱再利用，燃料電池配 CHP 總效率最高可達約 90%。',
@@ -4963,14 +6016,14 @@ const G={/*BS-G*/'管理層':'公司的經營團隊：董事長、執行長、�
 'HBM4':'第四代高頻寬記憶體，堆在 GPU 旁邊，把封裝周邊空間佔滿，逼得電源改走垂直供電。',
 'di/dt':'電流變化率，是指電流隨時間變化的快慢，也就是電路中的電流在極短時間內「暴增」或「驟降」的速度，常見單位為安培每微秒（A/μs）或安培每奈秒（A/ns）。<span class="g-ext"><span class="g-sub">為什麼 di/dt 很重要？</span><ul class="g-ul"><li><span class="g-em">產生電壓突波（<i>V</i> = <i>L</i> · d<i>i</i>/d<i>t</i>）：</span>電線或 PCB 走線上即使只有極微小的雜散電感（寄生電感），只要電流變化夠快，就會感應出巨大的電壓突波。例如，只要 1 nH（奈亨利）的電感搭配 12 A/ns 的電流變化，就會產生高達 12 V 的電壓突波。</li><li><span class="g-em">電磁干擾（EMI）與電源雜訊：</span>劇烈的電流變化會產生高頻磁場與切換雜訊，造成電磁干擾（EMI），也會在高速切換晶片或電源轉換器中引發電源軌彈跳（Power-rail bounce / Ground bounce）。</li><li><span class="g-em">元件應力與局部過熱（Hotspots）：</span>在功率開關（如 MOSFET、IGBT）、繼電器或閘流體（SCR）中，如果 di/dt 超過元件的額定承受值，可能導致晶片內部來不及均勻導通而產生局部過熱、反向恢復應力（Reverse-recovery stress），甚至燒毀元件。</li></ul><span class="g-sub">工程師如何抑制過高的 di/dt？</span><ul class="g-ul"><li><span class="g-em">降低迴路電感：</span>縮短高頻電流迴路路徑，並採用低電感 PCB 佈局或匯流排（Busbar）設計。</li><li><span class="g-em">適度放慢開關切換速度：</span>調整閘極驅動電阻（Gate resistor），或在必要時串聯小型電感、緩衝電路（Snubber），將 di/dt 限制在安全範圍內。</li><li><span class="g-em">在負載端就近配置去耦電容：</span>將去耦電容（Decoupling capacitor）盡量貼近高速切換晶片擺放，由電容在第一時間就近提供瞬間的大電流需求。</li></ul></span>'
 };
-const AL={/*BS-AL*/'法說會':'法說','經營團隊':'管理層','營業利益率':'營益率','淨負債':'淨現金','有息負債':'淨現金','預估本益比':'PE',/*BS-AL-END*/'dI/dt':'di/dt','電流變化率':'di/dt','Behind-the-Meter':'表後儲能','BTM':'表後儲能','C0G':'NP0','鐵氟龍':'PTFE','汽電共生':'CHP','鈧':'scandium','Oberon':'Oberon 架構','2025E':'2026E','2027E':'2026E','2028E':'2026E','2029E':'2026E','2030E':'2026E','相數':'多相','大摩':'Morgan Stanley','高盛':'GS','花旗':'Citi','摩根大通':'JPM','美銀':'BofA','麥格理':'Macquarie','瑞銀':'UBS','集邦':'TrendForce','本益比':'PE','估計值':'2026E','液對液':'L2L','64U':'U','42U':'U','電流 ÷15':'800V','過零':'過零點','高盛':'GS','摩根士丹利':'Morgan Stanley','Diablo 400':'Mt. Diablo','Diablo':'Mt. Diablo','法國巴黎銀行':'BNP','蘇黎世':'ETH','800VDC':'800V','800 VDC':'800V','48V':'54V','固態變壓器':'SST','母排':'匯流排','Busbar':'匯流排','busbar':'匯流排','母線槽':'Busway','busway':'Busway','電源櫃':'Sidecar','Power Rack':'Sidecar','邊櫃':'Sidecar','Vera Rubin':'Rubin','Rubin Ultra':'Rubin','GB300':'GB200','NVL144':'NVL72','燃料電池':'SOFC','垂直供電':'VPD','固態斷路器':'SSCB','斷路器':'SSCB','Primary Power':'Bridge Power','PDU':'配電盤','整流器':'整流','磁性元件':'電感','雲端業者':'CSP','代工廠':'ODM','電源供應器':'PSU','不斷電系統':'UPS','電源層架':'Power Shelf','電子保險絲':'e-Fuse','碳化矽':'SiC','氮化鎵':'GaN','寬能隙半導體':'寬能隙','高壓直流':'HVDC'};
+const AL={/*BS-AL*/'法說會':'法說','經營團隊':'管理層','營業利益率':'營益率','淨負債':'淨現金','有息負債':'淨現金','預估本益比':'PE',/*BS-AL-END*/'Open Rack Wide':'ORW','ORW 規格':'ORW','Metal Oxide Varistor':'MOV','金屬氧化物壓敏電阻':'MOV','壓敏電阻':'MOV','Solid-State Circuit Breakers':'SSCB','Solid-State Circuit Breaker':'SSCB','Solid-State Breaker':'SSCB','SiC SSCB':'SSCB','e-Fuse':'eFuse','Electronic Fuse':'eFuse','Electronic Fuses':'eFuse','Smart Fuse':'eFuse','Hot-Swap eFuse':'eFuse','dI/dt':'di/dt','電流變化率':'di/dt','Behind-the-Meter':'表後儲能','BTM':'表後儲能','C0G':'NP0','鐵氟龍':'PTFE','汽電共生':'CHP','鈧':'scandium','Oberon':'Oberon 架構','2025E':'2026E','2027E':'2026E','2028E':'2026E','2029E':'2026E','2030E':'2026E','相數':'多相','大摩':'Morgan Stanley','高盛':'GS','花旗':'Citi','摩根大通':'JPM','美銀':'BofA','麥格理':'Macquarie','瑞銀':'UBS','集邦':'TrendForce','本益比':'PE','估計值':'2026E','液對液':'L2L','64U':'U','42U':'U','電流 ÷15':'800V','過零':'過零點','高盛':'GS','摩根士丹利':'Morgan Stanley','Diablo 400':'Mt. Diablo','Diablo':'Mt. Diablo','法國巴黎銀行':'BNP','蘇黎世':'ETH','800VDC':'800V','800 VDC':'800V','48V':'54V','固態變壓器':'SST','母排':'匯流排','Busbar':'匯流排','busbar':'匯流排','母線槽':'Busway','busway':'Busway','電源櫃':'Sidecar','Power Rack':'Sidecar','邊櫃':'Sidecar','Vera Rubin':'Rubin','Rubin Ultra':'Rubin','GB300':'GB200','NVL144':'NVL72','燃料電池':'SOFC','垂直供電':'VPD','固態斷路器':'SSCB','斷路器':'SSCB','Primary Power':'Bridge Power','PDU':'配電盤','整流器':'整流','磁性元件':'電感','雲端業者':'CSP','代工廠':'ODM','電源供應器':'PSU','不斷電系統':'UPS','電源層架':'Power Shelf','電子保險絲':'eFuse','碳化矽':'SiC','氮化鎵':'GaN','寬能隙半導體':'寬能隙','高壓直流':'HVDC'};
 const canon=k=>AL[k]||k;
 const keys=Object.keys(G).concat(Object.keys(AL)).sort((a,b)=>b.length-a.length);
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const isLat=s=>/^[A-Za-z0-9±\-\s]+$/.test(s);
 const RX=new RegExp(keys.map(k=>isLat(k)?'(?<![A-Za-z0-9])'+esc(k)+'(?![A-Za-z0-9])':esc(k)).join('|'),'g');
 const SKIP='a,button,h1,h2,h3,th,svg,code,.tk,.term,.rail,summary,.byline,.kick,.ln,.lk,.volt,.tag-en,.src,.ch-head,.sk,.chips,.twc,.num,.plain';
-const HOSTSEL='.mast .standfirst,.mast .kp .lbl,.stage .s3>div,main .lbox,main .s-ds,main .painbar .pt,main .lede,main .callout,main p,main table:not(.suptbl) td,main li,main .kp .lbl,main .sx3>div,main .cx-list li,main .kpis3 .lbl';
+const HOSTSEL='.mast .standfirst,.mast .kp .lbl,.stage .s3>div,main .lbox,main .s-ds,main .painbar .pt,main .lede,main .callout,main p,main .kd,main .r-row .v,main .rt-rdl dd,main .aev-facts dd,main .comp-tier-d,main table:not(.suptbl) td,main li,main .kp .lbl,main .sx3>div,main .cx-list li,main .kpis3 .lbl';
 let wrapped=0;
 /* 卡片內遇「；」換行（卷首 8 站卡、各站「做什麼／改了什麼」卡） */
 const breakSemi=root=>root.querySelectorAll('.stage .s3>div,.lbox.what,.lbox.change').forEach(h=>{const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(n=>{const t=n.nodeValue;if(!t.includes('；')||n.parentElement.closest('.chips,i'))return;const parts=t.split('；');const frag=document.createDocumentFragment();parts.forEach((x,i)=>{frag.appendChild(document.createTextNode(i<parts.length-1?x+'；':x));if(i<parts.length-1)frag.appendChild(document.createElement('br'))});n.parentNode.replaceChild(frag,n)})});
@@ -5002,15 +6055,16 @@ const placeTip=el=>{const {L,T,W,H}=visRect();
   const r=el.getBoundingClientRect(), tw=tr.width, th=tr.height;
   const x=Math.max(L+8,Math.min(r.left,L+W-tw-8)); let y=r.bottom+8; if(y+th>T+H-8)y=Math.max(T+8,r.top-th-8);
   tip.style.left=x/z+'px'; tip.style.top=y/z+'px'};
-const showTip=el=>{const k=el.dataset.k; const def=el.dataset.def||G[k]; if(!def)return; tip.innerHTML='<b>'+k+'</b>'+def+(el.dataset.def?'':'<span class="tg" data-open-gloss>全部名詞 →</span>'); tip.classList.add('on'); tipFor=el; el.classList.add('on'); placeTip(el)};
+const showTip=el=>{const k=el.dataset.k||el.dataset.openGloss; const def=el.dataset.def||G[k]; if(!def)return; tip.innerHTML='<b>'+k+'</b>'+def+(el.dataset.def?'':'<span class="tg" data-open-gloss="'+k+'">全部名詞 →</span>'); tip.classList.add('on'); tipFor=el; el.classList.add('on'); placeTip(el)};
 const hideTip=()=>{tip.classList.remove('on'); if(tipFor)tipFor.classList.remove('on'); tipFor=null};
+tip.addEventListener('mouseleave',()=>{if(tipFor&&!tipFor.dataset.pin)hideTip()});
 let lastScrollT=0; addEventListener('scroll',()=>{lastScrollT=Date.now()},{passive:true});
-document.addEventListener('mouseover',e=>{if(Date.now()-lastScrollT<300)return; const t=e.target.closest('.term,.hasrole'); if(t&&t!==tipFor&&!document.querySelector('[data-pin]'))showTip(t)});
-document.addEventListener('mouseout',e=>{const t=e.target.closest('.term,.hasrole'); const to=e.relatedTarget; if(t&&!t.dataset.pin&&!(to&&to.closest&&to.closest('#tip')))hideTip()});
-document.addEventListener('click',e=>{const t=e.target.closest('.term,.hasrole'); if(t){e.preventDefault(); if(tipFor===t&&t.dataset.pin){delete t.dataset.pin;hideTip()}else{document.querySelectorAll('[data-pin]').forEach(x=>delete x.dataset.pin);showTip(t);t.dataset.pin='1'} return}
-  if(e.target.closest('[data-open-gloss]')){e.preventDefault();openGloss();return}
+document.addEventListener('mouseover',e=>{if(Date.now()-lastScrollT<300)return; const t=e.target.closest('.term,.hasrole,.gloss-link'); if(t&&t!==tipFor&&!document.querySelector('[data-pin]'))showTip(t)});
+document.addEventListener('mouseout',e=>{const t=e.target.closest('.term,.hasrole,.gloss-link'); const to=e.relatedTarget; if(t&&!t.dataset.pin&&!(to&&to.closest&&to.closest('#tip')))hideTip()});
+document.addEventListener('click',e=>{const og=e.target.closest('[data-open-gloss]'); if(og){e.preventDefault();openGloss(og.dataset.openGloss||'');return}
+  const t=e.target.closest('.term,.hasrole'); if(t){e.preventDefault(); if(tipFor===t&&t.dataset.pin){delete t.dataset.pin;hideTip()}else{document.querySelectorAll('[data-pin]').forEach(x=>delete x.dataset.pin);showTip(t);t.dataset.pin='1'} return}
   if(!e.target.closest('#tip')){document.querySelectorAll('[data-pin]').forEach(x=>delete x.dataset.pin);hideTip()}});
-document.addEventListener('focusin',e=>{const t=e.target.closest('.term,.hasrole'); if(t)showTip(t)});
+document.addEventListener('focusin',e=>{const t=e.target.closest('.term,.hasrole,.gloss-link'); if(t)showTip(t)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('[data-pin]').forEach(x=>delete x.dataset.pin);hideTip();closeGloss()}});
 /* 捲動或 pinch 平移：沒釘住就收；釘住的跟著字走，字離開可視範圍才收 */
 const onViewMove=()=>{if(!tipFor)return; if(!tipFor.dataset.pin){hideTip();return}
@@ -5020,12 +6074,12 @@ addEventListener('scroll',onViewMove,{passive:true});
 if(window.visualViewport){visualViewport.addEventListener('scroll',onViewMove);visualViewport.addEventListener('resize',onViewMove)}
 /* 名詞速查面板 */
 const gl=document.createElement('div'); gl.id='gloss';
-gl.innerHTML='<div class="gp"><span class="gx" title="關閉">×</span><h3>名詞速查</h3><p class="gsub">'+Object.keys(G).length+' 個詞。全頁看到<span class="term" style="pointer-events:none">虛線底的字</span>，滑過去或點一下就有解釋。</p><input type="search" placeholder="輸入關鍵字，例如 BBU、SST、電弧"><dl>'+Object.keys(G).sort((a,b)=>a.localeCompare(b,'zh-Hant')).map(k=>'<dt>'+k+'</dt><dd>'+G[k]+'</dd>').join('')+'</dl></div>';
+gl.innerHTML='<div class="gp"><span class="gx" title="關閉">×</span><h3>名詞速查</h3><p class="gsub">'+Object.keys(G).length+' 個詞。全頁看到<span class="term" style="pointer-events:none">虛線底的字</span>，滑過去或點一下就有解釋。</p><input type="search" placeholder="輸入關鍵字，例如 BBU、SST、電弧"><dl>'+Object.keys(G).sort((a,b)=>a.localeCompare(b,'zh-Hant')).map(k=>'<dt data-term="'+k.replace(/"/g,'&quot;')+'">'+k+'</dt><dd>'+G[k]+'</dd>').join('')+'</dl></div>';
 document.body.appendChild(gl);
-const openGloss=()=>{gl.classList.add('on');document.body.style.overflow='hidden';hideTip();setTimeout(()=>gl.querySelector('input').focus(),50)};
+const openGloss=(focusTerm)=>{gl.classList.add('on');document.body.style.overflow='hidden';hideTip();const inp=gl.querySelector('input');gl.querySelectorAll('.g-focus').forEach(el=>el.classList.remove('g-focus'));if(focusTerm){if(inp){inp.value='';gl.querySelectorAll('dt').forEach(dt=>{dt.hidden=false;if(dt.nextElementSibling)dt.nextElementSibling.hidden=false})}const target=[...gl.querySelectorAll('dt')].find(dt=>dt.dataset.term===focusTerm);if(target){target.classList.add('g-focus');if(target.nextElementSibling)target.nextElementSibling.classList.add('g-focus');setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),60);return}}setTimeout(()=>{if(inp)inp.focus()},50)};
 const closeGloss=()=>{gl.classList.remove('on');document.body.style.overflow=''};
 gl.addEventListener('click',e=>{if(e.target===gl||e.target.closest('.gx'))closeGloss()});
-gl.querySelector('input').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(); gl.querySelectorAll('dt').forEach(dt=>{const dd=dt.nextElementSibling; const ok=!q||dt.textContent.toLowerCase().includes(q)||dd.textContent.toLowerCase().includes(q); dt.hidden=dd.hidden=!ok})});
+gl.querySelector('input').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(); gl.querySelectorAll('.g-focus').forEach(el=>el.classList.remove('g-focus')); gl.querySelectorAll('dt').forEach(dt=>{const dd=dt.nextElementSibling; const ok=!q||dt.textContent.toLowerCase().includes(q)||dd.textContent.toLowerCase().includes(q); dt.hidden=dd.hidden=!ok})});
 
 /* ===== reveal ===== */
 try{
