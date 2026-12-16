@@ -7,7 +7,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
-const PORT = Number(process.env.PORT) || 3000;
+const rawPort = Number(process.env.PORT);
+const nginxPort = Number(process.env.NGINX_PORT);
+const PORT =
+  rawPort && rawPort !== nginxPort
+    ? rawPort
+    : Number(process.env.DEFAULT_APP_PORT) || 3000;
 const HOST = '0.0.0.0';
 
 const BLOCKED_PATHS = new Set([
@@ -63,6 +68,11 @@ function resolveSafeFile(baseDir, relPath) {
 }
 
 const server = http.createServer((req, res) => {
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, { Allow: 'GET, HEAD, OPTIONS' });
+    res.end();
+    return;
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Method Not Allowed');

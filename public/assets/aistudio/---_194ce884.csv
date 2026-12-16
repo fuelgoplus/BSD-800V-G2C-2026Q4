@@ -1,0 +1,7 @@
+"類別與名稱","對應核心設備","主要供應商","已查證型號／系列（本次線上驗證）"
+"半導體／HVDC 高速熔斷器","配電櫃、PSU 與模組級保護","Eaton Bussmann","170M1742（350A，690VAC／800VDC，aR）eaton。170M 系列 IGBT 熔斷器為 750VDC（IEC）／800VDC（UL），25～630A 。"
+"800VDC 匯流排熔斷器","±400V／800V 匯流排、下游 DC-DC 模組","Littelfuse","DCD 系列（800VDC，1～630A）、DCM 系列（1000VDC，80～200A）rs-online。"
+"車規小型 800VDC 熔斷器","OBC、PDU","Littelfuse","827 系列，例如 0827050.P（50A，800VDC，10×38mm，AEC-Q200）。"
+"固態斷路器 SSCB","DC 配電主幹","ABB","SACE Infinitus：IEC 60947-2 認證，最高 2,500A panhao。ABB 的 EPD 新聞稿寫 1,000VDC 額定、絕緣 1,250VDC littelfuse。分斷時間最低 15µs panhao。"
+"隔離式熱插拔控制器／eFuse","800V 伺服器機櫃電源路徑","TI","LMI800PS，orderable 型號 PLMI800PSDVVR（SSOP-40）abb。支援 ±400V／800V、5kVrms 隔離 new.abb。目前仍是 PREVIEW 狀態，未量產 new.abb。"
+"高壓直流接觸器","機櫃 HVDC 分斷","松川精密","225A 產品已小量出貨 ti，有報導寫 225A／900V ti。這是系列層級，未見具體型號。"

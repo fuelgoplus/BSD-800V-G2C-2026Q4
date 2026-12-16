@@ -1,0 +1,5 @@
+"類別與名稱","對應核心設備","主要供應商","查證狀態"
+"TLVR 電感","GPU／ASIC 電壓調節（VR）模組","臺慶科","臺慶科自家頁面寫 TLVR 採磁耦合結構，對應 VR13／VR14 與 GB200 technews。TLVR 今年已供應 GB200 與 GB300，並切入兩家美系 CSP today.line。具體料號未公開，只能確認到「系列」層級。"
+"TLVR 電感","同上","三集瑞-KY","Intel／AMD 伺服器 CPU 平台的 TLVR 已量產。NVIDIA Rubin Ultra／Feynman 的低高度 TLVR 已完成開發，目前送測 tai-tech。"
+"其他 TLVR 供應商","同上","乾坤（台達）、新聿科、Pulse（國巨）","市場文章列為競爭者 ttv.com，未見原廠型號。"
+"SST 高頻變壓器、平面變壓器、EMI 扼流圈","SST、LLC 48V／12V 轉換、輸入濾波","臺慶科、三集瑞-KY、TDK（待查）","附檔將這幾項標為 ❓。三集瑞-KY 也在開發 800V／1.5kV 高壓應用 ctee.com。這次沒有找到型號。"
